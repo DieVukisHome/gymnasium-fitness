@@ -188,6 +188,48 @@ details.plan summary{cursor:pointer;font-weight:700}
 details.plan .tab{margin-top:8px}
 .tab.wl{width:100%;margin-top:8px}.tab.wl td{vertical-align:top;padding:6px 14px 6px 0}.tab.wl td:last-child{color:var(--leise);font-size:.92rem}
 .tab.wl.links{margin:0 auto;text-align:left;width:auto}
+
+/* ---- Teil 2: Schularbeit 4.12. ---- */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+.grid4 .karte-box{padding:13px 14px}.grid4 .kopf .ico{font-size:1.4rem}
+.plan tr.heute td{background:var(--orange2)}
+.therebild{display:inline-flex;flex-direction:column;align-items:center;background:#f3efe4;border-radius:14px;padding:12px 20px;margin:8px 0}
+.tb-dinge{font-size:2.4rem;line-height:1.1;display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.tb-e{position:relative;display:inline-block}
+.tb-x{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:2.6rem;opacity:.85}
+.tb-ort{margin-top:6px;font-weight:600;color:var(--teal)}
+.lesetext{background:#fffaf0;border:1.5px solid var(--linie);border-radius:14px;padding:6px 20px;font-size:1.05rem;line-height:1.6;margin:10px 0}
+.spieler{background:var(--teal2);border-radius:14px;padding:12px 16px;margin:10px 0}
+.playstand{margin-top:8px;font-size:.92rem;color:var(--teal);min-height:1.2em}
+h3.teil{color:var(--teal);font-size:1.02rem;margin:22px 0 8px}
+.tfzeile{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 10px;border-radius:10px}
+.tfzeile:nth-child(odd){background:#f8f5ee}
+.tfbtns button{padding:5px 14px;margin-left:6px;font-weight:700}
+.tfbtns button.gew{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tfzeile.ok{background:var(--gruen2)}.tfzeile.bad{background:var(--rot2)}
+.lsg{width:100%;font-size:.88rem;color:var(--leise);margin-top:4px}
+.lzeile,.fzeile{margin:8px 0}
+.fzeile input{margin-top:6px}
+input.luecke.fast{border-color:var(--orange);background:var(--orange2)}
+.skript{margin-top:10px}.skript p{margin:4px 0}
+.auftrag{background:var(--teal2);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.tipps{margin:10px 0;line-height:2.1}.tipps .chip{cursor:default;padding:4px 10px;font-size:.88rem}
+.checkvorab{font-size:.9rem;color:var(--leise)}.checkvorab ul{margin:4px 0 10px;padding-left:20px}
+.schreibfeld{width:100%;min-height:230px;font:inherit;font-size:1.05rem;line-height:1.6;padding:14px;border:1.5px solid var(--linie);border-radius:14px;background:#fff;resize:vertical}
+.schreibfeld:focus{outline:none;border-color:var(--teal)}
+.wz{margin-top:6px;color:var(--leise)}.wz.gut{color:var(--gruen)}
+.rueck{background:var(--karte);border:1.5px solid var(--linie);border-radius:16px;padding:6px 18px 12px;margin-top:14px}
+.rueck.gut{background:var(--gruen2);border-color:#b7dcc6}
+.rueck h4{margin:12px 0 4px}.rueck ul{margin:4px 0;padding-left:20px}.rz{margin:4px 0}
+.klein{font-size:.85rem;color:var(--leise)}
+.muster{background:#fffaf0;border:1.5px dashed #e3c99a;border-radius:16px;padding:6px 18px;margin-top:14px;line-height:1.6}
+.piraten{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
+.pirat{background:#f3efe4;border-radius:14px;padding:10px 16px;text-align:center}
+.pdinge{display:flex;gap:8px;margin-top:6px;font-size:1.7rem}
+.pding{display:flex;flex-direction:column;align-items:center}.pding b{font-size:.9rem}.pding.ja b{color:var(--gruen)}.pding.nein b{color:var(--rot)}
+.schreibtipp{background:var(--teal2);border-radius:12px;padding:10px 14px;margin:12px 0}
 </style>
 </head>
 <body>
@@ -249,7 +291,7 @@ const REGELN = {
     text: "Endet ein Nomen auf <b>s, ss, sh, ch</b> oder <b>x</b>, hängt man <b>-es</b> an – sonst könnte man es nicht aussprechen.", bsp: ["bus → bus<b>es</b>", "box → box<b>es</b>", "sandwich → sandwich<b>es</b>"] },
   "pl.irr": { thema: "plural", name: "Ausnahmen (irregular plurals)",
     text: "Diese Wörter bekommen kein -s – sie muss man auswendig lernen. Die ersten vier stehen in deinem Buch.",
-    tab: [["a child", "five children"], ["a fish", "three fish"], ["one foot", "two feet"], ["one tooth", "five teeth"], ["a man", "men"], ["a woman", "women"], ["a mouse", "mice"]] },
+    tab: [["a child", "five children"], ["a fish", "three fish"], ["one foot", "two feet"], ["one tooth", "five teeth"], ["a man", "men"], ["a woman", "women"], ["a mouse", "mice"], ["a sheep", "sheep"], ["a person", "people"]] },
   "num.bis12": { thema: "num", name: "Zahlen 0–12",
     text: "Diese Zahlen muss man auswendig können – und richtig schreiben.",
     tab: [["0", "zero"], ["1", "one"], ["2", "two"], ["3", "three"], ["4", "four"], ["5", "five"], ["6", "six"], ["7", "seven"], ["8", "eight"], ["9", "nine"], ["10", "ten"], ["11", "eleven"], ["12", "twelve"]],
@@ -322,7 +364,7 @@ const PLURAL = [
   ["bus", "buses", "pl.es", "🚌"], ["box", "boxes", "pl.es", "📦"], ["watch", "watches", "pl.es", "⌚"], ["sandwich", "sandwiches", "pl.es", "🥪"],
   ["glass", "glasses", "pl.es", "🥛"], ["paintbrush", "paintbrushes", "pl.es", "🖌️"], ["fox", "foxes", "pl.es", "🦊"],
   ["child", "children", "pl.irr", "🧒"], ["fish", "fish", "pl.irr", "🐟"], ["foot", "feet", "pl.irr", "🦶"], ["tooth", "teeth", "pl.irr", "🦷"],
-  ["man", "men", "pl.irr", "👨"], ["woman", "women", "pl.irr", "👩"], ["mouse", "mice", "pl.irr", "🐁"],
+  ["man", "men", "pl.irr", "👨"], ["woman", "women", "pl.irr", "👩"], ["mouse", "mice", "pl.irr", "🐁"], ["sheep", "sheep", "pl.irr", "🐑"], ["person", "people", "pl.irr", "🧑"],
 ];
 const ZAHLWORT = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
@@ -380,6 +422,253 @@ const BEQ_WORT = [
   ["___ are my books? – They're under the desk.", "Where"], ["___ is Mike nervous? – Because it's the big day.", "Why"], ["___ is your email address?", "What"],
   ["___ is Greybeard's ship? – It's next to the island.", "Where"], ["___ old is your brother? – He's nine.", "How"], ["___ is it? – It's a dream!", "What"],
 ];
+
+// ===================== INHALTE TEIL 2: Schularbeit 4.12.2026 =====================
+// Neu laut Stoffangabe: possessives, there is / there are, have got – Fragen und Kurzantworten,
+// can / can't – Fragen, Plural mit Schwerpunkt Ausnahmen, Farben, Lesen, Hören, Schreiben (ca. 80 Wörter).
+
+THEMEN.splice(3, 0, { id: "poss", name: "my · your · his · her …", sub: "possessive determiners", icon: "🎒" });
+THEMEN.splice(4, 0, { id: "there", name: "there is / there are", sub: "There's a cat. · There are two dogs.", icon: "🏫" });
+THEMEN.splice(5, 0, { id: "can", name: "can / can't", sub: "Can she swim? – Yes, she can.", icon: "🏊" });
+{ const h = THEMEN.find((t) => t.id === "have"); h.sub = "positiv, verneint und Fragen"; }
+{ const p = THEMEN.find((t) => t.id === "plural"); p.sub = "Schwerpunkt: Ausnahmen (children, feet …)"; }
+
+Object.assign(REGELN, {
+  "poss.my": { thema: "poss", name: "I → my · you → your",
+    text: "Mit diesen Wörtern sagst du, <b>wem etwas gehört</b>. Sie stehen immer <b>vor</b> dem Ding.",
+    tab: [["I", "my – my bike"], ["you", "your – your bike"]], bsp: ["I've got a cat. <b>My</b> cat is black.", "Is this <b>your</b> pencil case?"],
+    falle: "<b>your</b> (dein) ≠ <b>you're</b> (= you are)" },
+  "poss.his": { thema: "poss", name: "he → his · she → her · it → its",
+    text: "Ein Bub oder Mann: <b>his</b>. Ein Mädchen oder eine Frau: <b>her</b>. Ein Tier oder Ding: <b>its</b>. (Bei Haustieren mit Namen sagt man oft auch his / her.)",
+    tab: [["he", "his – his ship"], ["she", "her – her ship"], ["it", "its – its tail"]],
+    bsp: ["Tom has got a dog. <b>His</b> dog is brown.", "Sue has got a parrot. <b>Her</b> parrot can talk.", "The monkey has got a long tail. <b>Its</b> tail is brown."],
+    falle: "<b>its</b> (sein/ihr, beim Tier) ohne Apostroph! <b>it's</b> heißt <i>it is</i>." },
+  "poss.our": { thema: "poss", name: "we → our · they → their",
+    text: "Gehört es <b>uns</b>: <b>our</b>. Gehört es <b>ihnen</b> (mehreren): <b>their</b>.",
+    tab: [["we", "our – our classroom"], ["you", "your – your classroom"], ["they", "their – their classroom"]],
+    bsp: ["We've got a dog. <b>Our</b> dog is very big.", "Rahim and Sue are from Manchester. <b>Their</b> school is big."],
+    falle: "<b>their</b> (ihr) ≠ <b>there</b> (dort) ≠ <b>they're</b> (= they are)" },
+
+  "there.is": { thema: "there", name: "there is = es gibt (eins)",
+    text: "Für <b>ein</b> Ding oder Tier: <b>There is</b> … Kurzform: <b>There's</b>. Danach kommt meistens <b>a</b> / <b>an</b>.",
+    bsp: ["<b>There's</b> a book on my desk.", "<b>There is</b> a big clock on the wall."] },
+  "there.are": { thema: "there", name: "there are = es gibt (mehrere)",
+    text: "Für <b>mehrere</b> Dinge oder Tiere: <b>There are</b> … – und das Nomen steht in der Mehrzahl.",
+    bsp: ["<b>There are</b> three books on my desk.", "<b>There are</b> five children in the room."],
+    falle: "Falsch: <s>There is three books.</s> · <s>There are a book.</s>" },
+  "there.not": { thema: "there", name: "there isn't / there aren't",
+    text: "Verneint: <b>There isn't a</b> … (eins) · <b>There aren't any</b> … (mehrere). <b>any</b> heißt hier <i>keine</i>.",
+    bsp: ["<b>There isn't a</b> computer in our classroom.", "<b>There aren't any</b> monkeys in the tree."] },
+  "there.frage": { thema: "there", name: "Is there …? / Are there …?",
+    text: "Bei der Frage kommt <b>Is / Are</b> nach vorne. Die Kurzantwort hat auch <b>there</b>.",
+    tab: [["Is there a cat …?", "Yes, there is. / No, there isn't."], ["Are there any dogs …?", "Yes, there are. / No, there aren't."]],
+    falle: "Bei <b>Yes</b> keine Kurzform: <b>Yes, there is.</b> – nicht <s>Yes, there's.</s>" },
+
+  "have.frage": { thema: "have", name: "Fragen: Have … got? / Has … got?",
+    text: "Bei der Frage kommt <b>Have / Has</b> nach vorne. Das <b>got</b> bleibt hinter der Person.",
+    bsp: ["She has got a cat. → <b>Has</b> she <b>got</b> a cat?", "You have got a pet. → <b>Have</b> you <b>got</b> a pet?", "Tom and Lisa have got a dog. → <b>Have</b> Tom and Lisa <b>got</b> a dog?"],
+    falle: "Falsch: <s>Does she have got a cat?</s> · <s>Has she a cat?</s> · <s>She has got a cat?</s>" },
+  "have.antwort": { thema: "have", name: "Kurzantworten mit have got",
+    text: "Kurzantwort: <b>Yes / No</b> + Fürwort + <b>have / has</b> (oder haven't / hasn't). <b>Kein got!</b>",
+    tab: [["Have you got …?", "Yes, I have. / No, I haven't."], ["Has he / she / it got …?", "Yes, she has. / No, she hasn't."], ["Have they got …?", "Yes, they have. / No, they haven't."]],
+    falle: "Falsch: <s>Yes, she has got.</s> · <s>Yes, she's.</s>" },
+
+  "can.pos": { thema: "can", name: "can = können (für alle gleich)",
+    text: "<b>can</b> ist für alle Personen gleich – auch bei he / she / it <b>kein -s</b>. Danach kommt die <b>Grundform</b> (ohne to, ohne -s).",
+    bsp: ["I <b>can</b> swim.", "She <b>can</b> sing very well.", "Parrots <b>can</b> talk."],
+    falle: "Falsch: <s>She cans swim.</s> · <s>She can swims.</s> · <s>She can to swim.</s>" },
+  "can.neg": { thema: "can", name: "can't = cannot",
+    text: "Verneint: <b>can't</b> oder <b>cannot</b> (in einem Wort!). Auch hier: für alle gleich, Grundform danach.",
+    bsp: ["I <b>can't</b> play the guitar.", "Penguins <b>cannot</b> fly."],
+    falle: "Falsch: <s>She doesn't can swim.</s> · <s>She can't swims.</s>" },
+  "can.frage": { thema: "can", name: "Can …? – Yes, … can. / No, … can't.",
+    text: "Bei der Frage kommt <b>Can</b> nach vorne – kein do! Kurzantwort mit <b>can</b> / <b>can't</b>.",
+    tab: [["Can you swim?", "Yes, I can. / No, I can't."], ["Can she sing?", "Yes, she can. / No, she can't."], ["Can they dance?", "Yes, they can. / No, they can't."]],
+    falle: "Falsch: <s>Do you can swim?</s> · <s>Can she swims?</s>" },
+});
+
+// ---------- possessives ----------
+const POSS = { I: "my", you: "your", he: "his", she: "her", it: "its", we: "our", they: "their" };
+const POSS_REGEL = { I: "poss.my", you: "poss.my", he: "poss.his", she: "poss.his", it: "poss.his", we: "poss.our", they: "poss.our" };
+// Besitzer: [wie im Satz, Fürwort, have/has, Bild]
+const BESITZER = [
+  ["I", "I", "have", "🙋"], ["You", "you", "have", "🫵"], ["We", "we", "have", "👫"],
+  ["Tom", "he", "has", "👦"], ["Mike", "he", "has", "👦"], ["Mr Nibbs", "he", "has", "👨"], ["My brother", "he", "has", "👦"], ["Greybeard", "he", "has", "🧔"],
+  ["Sue", "she", "has", "👧"], ["Lena", "she", "has", "👧"], ["Miss Baker", "she", "has", "👩"], ["My sister", "she", "has", "👧"], ["Tamara", "she", "has", "👩‍🦰"],
+  ["Rahim and Sue", "they", "have", "👦👧"], ["Fred and Frank", "they", "have", "🧔🧔"], ["My friends", "they", "have", "👧👦"], ["The children", "they", "have", "🧒🧒"],
+];
+// Ding (mit a/an), was man darüber sagt
+const BESITZ_DINGE = [["a cat", "cat", "is black", "🐈‍⬛"], ["a dog", "dog", "is brown", "🐕"], ["a bike", "bike", "is red", "🚲"], ["a parrot", "parrot", "is green", "🦜"],
+  ["a ship", "ship", "is very big", "🚢"], ["a schoolbag", "schoolbag", "is blue", "🎒"], ["a pencil case", "pencil case", "is purple", "👝"], ["a ball", "ball", "is yellow", "⚽"],
+  ["a car", "car", "is new", "🚗"], ["a hat", "hat", "is black", "🎩"], ["a room", "room", "is small", "🛏️"], ["a tablet", "tablet", "is new", "📱"]];
+// Tiere mit Körperteil → its
+const ITS_SAETZE = [["The monkey has got a long tail.", "tail is brown.", "🐒"], ["The parrot is beautiful.", "wings are blue and yellow.", "🦜"],
+  ["The dog is hungry.", "bowl is empty.", "🐕"], ["The giraffe is very tall.", "neck is very long.", "🦒"], ["Look at the cat!", "eyes are green.", "🐈"],
+  ["The penguin is small.", "name is Pingu.", "🐧"], ["The car is old.", "door is red.", "🚗"], ["The frog is in the water.", "legs are very long.", "🐸"]];
+// typische Verwechslungen als Auswahl-Fallen
+const POSS_FALLEN = { my: ["I", "me", "your"], your: ["you", "you're", "my"], his: ["he", "her", "he's"], her: ["she", "his", "she's"], its: ["it's", "it", "his"],
+  our: ["we", "us", "their"], their: ["there", "they're", "they"] };
+
+// ---------- there is / there are ----------
+// [Emoji, Einzahl, Mehrzahl, Orte]
+const THERE_DINGE = [
+  ["📕", "book", "books", ["on the desk", "in my schoolbag", "on the table"]], ["🪑", "chair", "chairs", ["in the classroom", "in the room", "next to the desk"]],
+  ["🪟", "window", "windows", ["in the classroom", "in my room"]], ["✏️", "pencil", "pencils", ["in my pencil case", "on the desk", "under the chair"]],
+  ["📏", "ruler", "rulers", ["in my pencil case", "on the desk"]], ["🎒", "schoolbag", "schoolbags", ["under the desk", "next to the door", "in the classroom"]],
+  ["🐈", "cat", "cats", ["under the bed", "on the chair", "in the room"]], ["🐕", "dog", "dogs", ["in front of the door", "under the table", "in the garden"]],
+  ["🍎", "apple", "apples", ["on the table", "in my schoolbag", "in the box"]], ["🍌", "banana", "bananas", ["on the table", "in the box"]],
+  ["⚽", "ball", "balls", ["under the bed", "in the box", "behind the door"]], ["🐒", "monkey", "monkeys", ["in the tree", "at the zoo"]],
+  ["🦜", "parrot", "parrots", ["in the tree", "on the car", "at the zoo"]], ["📱", "tablet", "tablets", ["in the cupboard", "on the desk"]],
+  ["🧒", "child", "children", ["in the classroom", "at the zoo", "in the room"]], ["🐁", "mouse", "mice", ["under the bed", "in the box", "behind the cupboard"]],
+  ["🐟", "fish", "fish", ["in the water", "in the lake"]], ["👨", "man", "men", ["in front of the school", "on the train", "at the zoo"]],
+  ["👩", "woman", "women", ["on the train", "at the zoo", "in front of the school"]], ["🐑", "sheep", "sheep", ["next to the tree", "in the field"]],
+];
+const ZAHL_KLEIN = ["", "one", "two", "three", "four", "five", "six"];
+
+// ---------- can ----------
+// [Emoji, Tätigkeit (Grundform …), deutsch]
+// [Emoji, Tätigkeit ({p} = my/his/her …), deutsch] – aus MORE! 1, Unit 5 (WB S. 40–46)
+const CAN_TUN = [["🎸", "play the guitar", "Gitarre spielen"], ["🥁", "play the drums", "Schlagzeug spielen"], ["🎹", "play the keyboard", "Keyboard spielen"],
+  ["🎷", "play the saxophone", "Saxophon spielen"], ["🎤", "sing", "singen"], ["💃", "dance", "tanzen"], ["🌳", "climb a tree", "auf einen Baum klettern"],
+  ["🤹", "juggle", "jonglieren"], ["🤸", "walk on {p} hands", "auf den Händen gehen"], ["🙃", "stand on {p} head", "auf dem Kopf stehen"],
+  ["👂", "wiggle {p} ears", "mit den Ohren wackeln"], ["👅", "touch {p} nose with {p} tongue", "mit der Zunge die Nase berühren"],
+  ["🏊", "swim", "schwimmen"], ["🎾", "play tennis", "Tennis spielen"], ["🏐", "play volleyball", "Volleyball spielen"]];
+const CAN_LEUTE = [["Tom", "👦", "he"], ["Lena", "👧", "she"], ["Mike", "👦", "he"], ["Sue", "👧", "she"], ["Mr Nibbs", "👨", "he"], ["Miss Baker", "👩", "she"],
+  ["Greybeard", "🧔", "he"], ["Tamara", "👩‍🦰", "she"], ["Rahim and Sue", "👦👧", "they"], ["Fred and Frank", "🧔🧔", "they"], ["Jessica", "👧", "she"], ["James", "👦", "he"]];
+// Tiere: was sie (nicht) können – echtes Weltwissen
+const TIER_KANN = [["Penguins", "🐧", ["swim"], ["fly"]], ["Parrots", "🦜", ["fly", "talk"], ["swim"]], ["Fish", "🐟", ["swim"], ["walk", "fly", "talk"]],
+  ["Monkeys", "🐒", ["climb trees", "jump"], ["fly", "talk"]], ["Dogs", "🐕", ["run fast", "swim"], ["fly", "climb trees"]], ["Frogs", "🐸", ["jump", "swim"], ["fly", "talk"]],
+  ["Cats", "🐈", ["climb trees", "jump"], ["fly", "talk"]], ["Giraffes", "🦒", ["run fast"], ["fly", "jump", "swim"]]];
+
+// =====================================================================
+// LESEN – wie in der Schule: True or false? · Fill in the words · Answer the questions
+// muss: jede Gruppe braucht mindestens eines ihrer Wörter in der Antwort
+// =====================================================================
+const LESETEXTE = [
+  { id: "l1", titel: "My classroom", icon: "🏫", text:
+`Hi! I'm Lena and I'm in class 1B. This is my classroom. It's big and the walls are yellow. There are twenty-two desks and twenty-two chairs. The teacher's desk is in front of the board. There's a big clock on the wall behind the teacher's desk. My desk is next to the window. My friend Emma is next to me. Our schoolbags are under our desks. There isn't a computer in our classroom, but there are four tablets in the cupboard. My favourite colour is green, so my pencil case is green too!`,
+    tf: [["Lena is in class 1C.", false], ["The walls of the classroom are yellow.", true], ["There are twenty-two desks.", true], ["The clock is on the door.", false], ["There is a computer in the classroom.", false]],
+    luecken: [["The teacher's desk is ___ the board.", ["in front of"]], ["Lena's desk is next to the ___.", ["window"]], ["There are four ___ in the cupboard.", ["tablets"]]],
+    fragen: [["Where are the schoolbags?", [["under"], ["desk", "desks"]], "They're under the desks."], ["What is Lena's favourite colour?", [["green"]], "It's green."]] },
+  { id: "l2", titel: "Captain Redbeard", icon: "🏴‍☠️", text:
+`This is Captain Redbeard. He's a famous pirate. He has got red hair and a long red beard. He hasn't got a wooden leg, but he has got a parrot. Its name is Polly. Polly is green and yellow and it can talk! Redbeard has got a big ship. Its name is The Black Fish. Redbeard can't swim, so he is scared of the water. His brother Bluebeard has got a small ship and two cats. Bluebeard can swim very well. Their ships are next to a small island.`,
+    tf: [["Redbeard has got a wooden leg.", false], ["The parrot can talk.", true], ["Redbeard can swim.", false], ["Bluebeard has got two cats.", true], ["The ships are next to an island.", true]],
+    luecken: [["The parrot's name is ___.", ["Polly"]], ["Redbeard is scared of the ___.", ["water"]], ["Bluebeard has got a ___ ship.", ["small"]]],
+    fragen: [["What colour is Redbeard's hair?", [["red"]], "It's red."], ["What can Polly do?", [["talk"]], "It can talk."]] },
+  { id: "l3", titel: "A day at the zoo", icon: "🦒", text:
+`Today class 1C is at the zoo. Their guide is Mr Brown. "Welcome to the zoo!" he says. First the children go to the monkeys. There are six monkeys. Two monkeys are in a tree and one monkey is under the tree. Next to the monkeys there's a big lake with lots of fish. Then the children feed the penguins. The penguins are very hungry! There are also three mice in the zoo. They are in a small house behind the giraffes. "Don't run around!" says Miss Baker. At lunchtime the children are tired but happy.`,
+    tf: [["The guide is Miss Baker.", false], ["There are six monkeys.", true], ["Two monkeys are under the tree.", false], ["The mice are behind the giraffes.", true], ["The children are sad at lunchtime.", false]],
+    luecken: [["There's a big lake with lots of ___.", ["fish"]], ["The children feed the ___.", ["penguins"]], ["\"Don't ___ around!\" says Miss Baker.", ["run"]]],
+    fragen: [["Where is one monkey?", [["under"], ["tree"]], "It's under the tree."], ["How many mice are there?", [["three", "3"]], "There are three mice."]] },
+  { id: "l4", titel: "Tom's week", icon: "📅", text:
+`Hi! I'm Tom and I'm twelve. My week is very busy! On Monday I've got football after school. On Tuesday I go swimming with my sister Kate. Wednesday is my favourite day, because we've got art at school and I love drawing. On Thursday I help my mum at home. On Friday I meet my friends in the park. On Saturday I sleep late, and on Sunday we visit my grandma. She has got a big dog. Its name is Rex and it can run very fast.`,
+    tf: [["Tom has got football on Tuesday.", false], ["Tom's favourite day is Wednesday.", true], ["Tom meets his friends on Friday.", true], ["Grandma has got a cat.", false], ["Rex can run very fast.", true]],
+    luecken: [["On Tuesday Tom goes swimming with his sister ___.", ["Kate"]], ["On ___ Tom helps his mum.", ["Thursday"]], ["The dog's name is ___.", ["Rex"]]],
+    fragen: [["Why is Wednesday Tom's favourite day?", [["art", "drawing"]], "Because he's got art at school."], ["When does Tom visit his grandma?", [["sunday"]], "On Sunday."]] },
+  { id: "l5", titel: "Our pets", icon: "🐾", text:
+`My name is Sophie. I've got a brother, Ben, and a sister, Lucy. We've got three pets: a dog, a cat and a parrot. Our dog is brown and white. His name is Max and he can run very fast. The cat is black. Her name is Luna. She can climb trees, but she can't swim. The parrot is Ben's. Its name is Kiwi. It's green and it can say "Hello!" Lucy hasn't got a pet, because she's only three. Her favourite animal is the penguin.`,
+    tf: [["Sophie has got two brothers.", false], ["The dog's name is Max.", true], ["Luna can swim.", false], ["The parrot is Ben's.", true], ["Lucy is three.", true]],
+    luecken: [["Our dog is brown and ___.", ["white"]], ["The parrot can say \"___!\"", ["Hello"]], ["Lucy's favourite animal is the ___.", ["penguin"]]],
+    fragen: [["How many pets have they got?", [["three", "3"]], "They've got three pets."], ["What colour is the cat?", [["black"]], "It's black."]] },
+  { id: "l6", titel: "Can you do it?", icon: "🤸", text:
+`Hi, I'm Rahim and this is my friend Sue. We're eleven and we're from Manchester. Sue can do lots of things. She can swim, she can ride a bike and she can play the guitar. But she can't sing! I can sing very well, but I can't play the guitar. I can play football and I can run fast. We can't cook, but our mums can. Sue has got a little brother, Sam. He's four. He can't read and he can't write, but he can draw beautiful pictures.`,
+    tf: [["Rahim and Sue are from London.", false], ["Sue can play the guitar.", true], ["Sue can sing very well.", false], ["Rahim can run fast.", true], ["Sam can read.", false]],
+    luecken: [["Sue can ride a ___.", ["bike"]], ["Rahim can play ___.", ["football"]], ["Sam can draw beautiful ___.", ["pictures"]]],
+    fragen: [["How old is Sam?", [["four", "4"]], "He's four."], ["Can Rahim and Sue cook?", [["no", "can't", "cannot"]], "No, they can't."]] },
+];
+
+// =====================================================================
+// HÖREN – die App liest vor (britische Stimme). A und B sind zwei Sprecher.
+// =====================================================================
+const HOERTEXTE = [
+  { id: "h1", titel: "Where's my schoolbag?", icon: "🎒", sprecher: { A: "Ben", B: "Mum" }, zeilen: [
+    ["A", "Mum, where's my schoolbag?"], ["B", "It's under your bed, Ben."], ["A", "And where are my books?"], ["B", "They're on your desk, next to the lamp."],
+    ["A", "Where's my pencil case?"], ["B", "Is it in your schoolbag?"], ["A", "No, it isn't."], ["B", "Look! It's behind the door."],
+    ["A", "Thanks, Mum! And where's my cat?"], ["B", "Your cat is on your bed. She's asleep."], ["A", "Oh no! It's eight o'clock. I'm late!"], ["B", "Run, Ben, run!"]],
+    tf: [["The schoolbag is under the bed.", true], ["The books are on the chair.", false], ["The pencil case is in the schoolbag.", false], ["The cat is asleep.", true]],
+    luecken: [["The books are next to the ___.", ["lamp"]], ["The pencil case is ___ the door.", ["behind"]], ["It's ___ o'clock.", ["eight", "8"]]],
+    fragen: [["Where is the cat?", [["bed"]], "It's on the bed."]] },
+  { id: "h2", titel: "An interview", icon: "🎤", sprecher: { A: "Reporter", B: "Mia" }, zeilen: [
+    ["A", "Hello! What's your name?"], ["B", "My name is Mia."], ["A", "How old are you, Mia?"], ["B", "I'm eleven."],
+    ["A", "Can you swim?"], ["B", "Yes, I can. I can swim very well."], ["A", "Can you play the guitar?"], ["B", "No, I can't. But I can sing."],
+    ["A", "Have you got a pet?"], ["B", "Yes, I have. I've got a rabbit."], ["A", "What's its name?"], ["B", "Its name is Snowy, because it's white."],
+    ["A", "Have you got a brother or a sister?"], ["B", "I've got a sister. Her name is Emma. She's fifteen."]],
+    tf: [["Mia is twelve.", false], ["Mia can swim very well.", true], ["Mia can play the guitar.", false], ["Mia has got a rabbit.", true]],
+    luecken: [["The rabbit's name is ___.", ["Snowy"]], ["The rabbit is ___.", ["white"]], ["Emma is ___.", ["fifteen", "15"]]],
+    fragen: [["What can Mia do?", [["swim", "sing"]], "She can swim and sing."]] },
+  { id: "h3", titel: "At the zoo", icon: "🎟️", sprecher: { A: "Miss Baker", B: "Man" }, zeilen: [
+    ["A", "Good morning! We're class 1C from Vienna."], ["B", "Welcome to the zoo! How many children are there?"], ["A", "There are twenty-three children."],
+    ["B", "And how many adults?"], ["A", "There are two adults. Me and Mr Nibbs."], ["B", "Children are seven pounds and adults are fourteen pounds."],
+    ["A", "Where are the penguins, please?"], ["B", "They're next to the lake, behind the café."], ["A", "Can the children feed the penguins?"],
+    ["B", "Yes, they can. At twelve o'clock. But don't feed the monkeys, please!"]],
+    tf: [["The class is from London.", false], ["There are two adults.", true], ["The penguins are next to the lake.", true], ["The children can feed the monkeys.", false]],
+    luecken: [["There are ___ children.", ["twenty-three", "23"]], ["Adults are ___ pounds.", ["fourteen", "14"]], ["The children can feed the penguins at ___ o'clock.", ["twelve", "12"]]],
+    fragen: [["Where are the penguins?", [["lake", "café", "cafe"]], "They're next to the lake, behind the café."]] },
+  { id: "h4", titel: "Kate's week", icon: "🗓️", sprecher: { A: "Kate" }, zeilen: [
+    ["A", "Hi, I'm Kate. Listen to my week!"], ["A", "On Monday I've got piano lessons."], ["A", "On Tuesday I go swimming with my brother Tom."],
+    ["A", "Wednesday is a bad day. We've got a lot of homework."], ["A", "On Thursday I play football with my friends."], ["A", "Friday is my favourite day, because there's a party at school."],
+    ["A", "On Saturday I help my dad, and on Sunday we visit our grandma. She's got a big garden with three cats."]],
+    tf: [["Kate has got piano lessons on Monday.", true], ["Kate plays football on Tuesday.", false], ["Kate's favourite day is Friday.", true], ["Grandma has got three dogs.", false]],
+    luecken: [["On ___ Kate goes swimming.", ["Tuesday"]], ["On Wednesday they've got a lot of ___.", ["homework"]], ["On Saturday Kate helps her ___.", ["dad"]]],
+    fragen: [["Why is Friday Kate's favourite day?", [["party"]], "Because there's a party at school."]] },
+  { id: "h5", titel: "Two pirates", icon: "🏴‍☠️", sprecher: { A: "Greybeard", B: "Tamara" }, zeilen: [
+    ["A", "Hello! I'm Greybeard. I'm a pirate."], ["B", "And I'm Tamara. I'm a pirate too!"], ["A", "I've got a grey beard and a big black hat."],
+    ["A", "I haven't got a parrot, but I've got a monkey. His name is Bongo."], ["B", "I've got red hair. I haven't got a hat."],
+    ["B", "I've got a parrot. Her name is Rosie and she can talk."], ["A", "My ship is very big. It's blue."], ["B", "My ship isn't big. It's small and fast."],
+    ["A", "I can't swim!"], ["B", "I can swim very well!"]],
+    tf: [["Greybeard has got a parrot.", false], ["Tamara has got red hair.", true], ["Greybeard's ship is blue.", true], ["Tamara can't swim.", false]],
+    luecken: [["Greybeard has got a big black ___.", ["hat"]], ["The monkey's name is ___.", ["Bongo"]], ["Tamara's ship is small and ___.", ["fast"]]],
+    fragen: [["What has Tamara got?", [["parrot", "red hair", "ship"]], "She's got red hair, a parrot and a small ship."]] },
+];
+
+// =====================================================================
+// SCHREIBEN – ca. 80 Wörter. Checkliste wie bei der Schularbeit + Mustertext
+// =====================================================================
+const SCHREIB = [
+  { id: "s1", titel: "My classroom", icon: "🏫",
+    auftrag: "Beschreib dein Klassenzimmer: Was gibt es dort? Wo ist was? Welche Farben haben die Dinge?",
+    tipps: ["There is a … / There are …", "in · on · under · next to · behind · in front of", "My desk is …", "The walls are …", "There isn't a … / There aren't any …"],
+    check: [["mindestens 2 × <b>there is / there's</b>", /\bthere(?: is|'s)\b/gi, 2], ["mindestens 2 × <b>there are</b>", /\bthere are\b/gi, 2],
+      ["mindestens 3 Präpositionen (in, on, under, next to …)", /\b(?:in front of|next to|behind|under|on|in)\b/gi, 3], ["mindestens 2 Farben", /\b(?:red|blue|green|yellow|orange|purple|pink|brown|black|white|grey)\b/gi, 2]],
+    muster: `This is my classroom. It's on the first floor. The walls are white and the door is blue. There are twenty-five desks and twenty-five chairs. There's a big board in front of the desks. The teacher's desk is next to the board. There's a clock on the wall. My desk is next to the window. There are two plants on the windowsill. Our schoolbags are under our desks. There isn't a computer, but there are tablets in the cupboard. I like my classroom!` },
+  { id: "s2", titel: "My week", icon: "📅",
+    auftrag: "Was machst du an welchem Wochentag? Schreib über deine Woche.",
+    tipps: ["On Monday I …", "On Tuesday I've got …", "My favourite day is … because …", "after school · at home · with my friends"],
+    check: [["mindestens 4 Wochentage – groß geschrieben!", /\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/g, 4], ["mindestens 3 × <b>On …day</b>", /\bon (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi, 3],
+      ["sag, welcher Tag dein Lieblingstag ist", /\bfavourite day\b/gi, 1], ["mit <b>because</b> begründen", /\bbecause\b/gi, 1]],
+    muster: `My week is very busy. On Monday I've got English and maths at school. After school I play with my friends. On Tuesday I go swimming with my brother. On Wednesday I've got a lot of homework. That's a bad day! On Thursday I play the piano. Friday is my favourite day, because we've got art at school and I love drawing. On Saturday I help my mum at home. On Sunday I visit my grandma. She has got a cat and a big garden.` },
+  { id: "s3", titel: "Two pirates", icon: "🏴‍☠️",
+    auftrag: "Schau dir die zwei Piraten an. Schreib, was sie haben (✓) und was sie nicht haben (✗).",
+    bild: [["Captain Blackbeard", "🧔", [["🦜", "a parrot", 1], ["🎩", "a hat", 1], ["🦵", "a wooden leg", 0], ["🚢", "a big ship", 1], ["🐒", "a monkey", 0]]],
+      ["Pirate Polly", "👩‍🦰", [["🦜", "a parrot", 0], ["🎩", "a hat", 0], ["🗡️", "a sword", 1], ["🚤", "a small boat", 1], ["🐈", "a cat", 1]]]],
+    tipps: ["He has got … / He's got …", "He hasn't got …", "She has got … / She hasn't got …", "His … is … · Her … is …", "They have both got …"],
+    check: [["mindestens 3 × <b>has got</b> / <b>'s got</b>", /\b(?:has|'s) got\b/gi, 3], ["mindestens 2 × <b>hasn't got</b>", /\bhas(?:n't| not) got\b/gi, 2],
+      ["<b>his</b> oder <b>her</b> verwendet", /\b(?:his|her)\b/gi, 1]],
+    muster: `This is Captain Blackbeard. He has got a parrot and a big black hat. He hasn't got a wooden leg and he hasn't got a monkey. He's got a big ship. His ship is blue. This is Pirate Polly. She has got red hair. She hasn't got a parrot and she hasn't got a hat. She has got a sword and a small boat. Her boat is very fast. She has got a cat too. Her cat is black. Polly and Blackbeard are famous pirates.` },
+  { id: "s4", titel: "What can you do?", icon: "🤸",
+    auftrag: "Was kannst du, was kannst du nicht? Und deine Familie oder deine Freunde?",
+    tipps: ["I can … very well.", "I can't …", "My brother / My friend can …", "… but I can't …", "Can you …?"],
+    check: [["mindestens 3 × <b>can</b>", /\bcan\b(?!'t|not)/gi, 3], ["mindestens 2 × <b>can't</b> / <b>cannot</b>", /\bcan(?:'t|not)\b/gi, 2],
+      ["mit <b>but</b> verbinden", /\bbut\b/gi, 1], ["auch über eine andere Person schreiben (he / she / my …)", /\b(?:he|she|they|my (?:mum|dad|brother|sister|friend|friends))\b/gi, 1]],
+    muster: `My name is Bianca and I'm ten. I can do lots of things. I can swim and I can ride a bike. I can speak English and German. I can draw, but I can't sing very well. I can't play the guitar. My friend Anna can play the piano and she can dance. She can't swim very well. My dad can cook. His pizza is fantastic! My mum can't cook, but she can run very fast. What can you do?` },
+  { id: "s5", titel: "My room", icon: "🛏️",
+    auftrag: "Beschreib dein Zimmer: Was gibt es? Wo ist was? Was hast du in deinem Zimmer?",
+    tipps: ["In my room there is …", "There are …", "My bed is next to …", "I've got a …", "My favourite colour is …"],
+    check: [["<b>there is</b> und <b>there are</b> verwendet", /\bthere (?:is|are|'s)\b/gi, 2], ["mindestens 3 Präpositionen", /\b(?:in front of|next to|behind|under|on|in)\b/gi, 3],
+      ["<b>have got</b> / <b>'ve got</b> verwendet", /\b(?:have|'ve) got\b/gi, 1], ["<b>my</b> verwendet", /\bmy\b/gi, 2]],
+    muster: `This is my room. It's small but beautiful. The walls are light blue. There's a bed next to the window. My cat is often on my bed. There's a desk in front of the window and there are lots of books on my desk. My schoolbag is under the desk. There are two pictures on the wall. I've got a big cupboard behind the door. I haven't got a TV in my room. My favourite thing is my lamp. It's purple!` },
+];
+
+// ---------- Zahlen bis 100 (Unit 5: hundred, „count from 1 to 100“) ----------
+{ const zehner = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+  for (let n = 31; n <= 99; n++) ZAHLEN[n] = zehner[Math.floor(n / 10)] + (n % 10 ? "-" + ZAHLEN[n % 10] : "");
+  ZAHLEN[100] = "a hundred"; }
+Object.assign(ZAHL_FALLEN, { 40: ["fourty", "fourteen"], 50: ["fivety", "fifteen"], 60: ["sixteen", "sixdy"], 80: ["eighteen", "eightty"], 90: ["nineteen", "ninty"], 100: ["a hundret", "one houndred"] });
+{ const t = THEMEN.find((x) => x.id === "num"); t.name = "Numbers 0–100"; t.sub = "thirteen ≠ thirty · forty ohne u"; }
+REGELN["num.hundert"] = { thema: "num", name: "Zahlen 40–100",
+  text: "Die Zehner enden auf <b>-ty</b>. Dazwischen wie bei 21: Zehner, <b>Bindestrich</b>, Einer.",
+  tab: [["40", "forty"], ["50", "fifty"], ["60", "sixty"], ["70", "seventy"], ["80", "eighty"], ["90", "ninety"], ["100", "a hundred / one hundred"], ["47", "forty-seven"], ["99", "ninety-nine"]],
+  falle: "<b>forty</b> hat <b>kein u</b> (aber four, fourteen) · <b>fifty</b> (nicht fivety) · <b>eighty</b> mit nur einem t" };
 
 // ===================== VOKABELN: MORE! 1, Workbook „MORE Words and Phrases“, Unit 1–4 =====================
 // [Unit, fett (1 = aktiv, selbst schreiben können), Englisch, Deutsch (Anzeige), erlaubte deutsche Antworten (|),
@@ -545,9 +834,165 @@ const VOKABELN = [
   [4, 0, "What's happening?", "Was ist (hier) los?", "Was ist los|Was ist hier los|Was passiert", "What's happening|What is happening", ""],
 ];
 
+// ===================== VOKABELN TEIL 2: Unit 5, Word files 1–5, Farben =====================
+// Unit 5 = Workbook S. 48 „MORE Words and Phrases“. Word files = Bildseiten im Workbook (S. 12, 20, 29/30, 38, 48).
+// Wörter, die schon in den Wortlisten Unit 1–5 stehen, kommen in den Word files nicht noch einmal (sonst doppelt).
+VOKABELN.push(
+  // ---------- Unit 5 (WB S. 48) ----------
+  [5, 0, "boyfriend", "fester Freund", "fester Freund|Freund", "", "Jack is her boyfriend."],
+  [5, 1, "its", "sein/e; ihr/e", "sein|seine|ihr|ihre|sein/e|ihr/e", "", "This is my band. Its name is Project 11."],
+  [5, 1, "to play", "spielen", "spielen", "", "They play the guitar."],
+  [5, 1, "sister", "Schwester", "Schwester", "", "Jessica is my sister."],
+  [5, 1, "can; cannot / can't", "können; nicht können", "können|nicht können|können; nicht können|kann", "can|can't|cannot|can / can't|can, can't|can; can't|can; cannot", "She can play the drums. He can't sing."],
+  [5, 1, "concert", "Konzert", "Konzert", "", "Let's go to the concert tomorrow."],
+  [5, 1, "to dance", "tanzen", "tanzen", "", "Let's dance to the music!"],
+  [5, 0, "Don't worry.", "Keine Sorge.", "Keine Sorge|Mach dir keine Sorgen|Keine Angst", "Don't worry|Do not worry", ""],
+  [5, 0, "job", "Arbeit; Aufgabe", "Arbeit|Aufgabe|Job|Beruf", "", "She has a good job."],
+  [5, 0, "perfect", "perfekt", "perfekt", "", "The job is perfect for you."],
+  [5, 1, "to carry", "tragen", "tragen", "", "Can you carry my guitar?"],
+  [5, 1, "to stand on", "auf etwas stehen", "auf etwas stehen|stehen auf|stehen", "", "I can stand on my head."],
+  [5, 0, "tongue", "Zunge", "Zunge", "", "He can touch his nose with his tongue."],
+  [5, 1, "to touch", "berühren", "berühren|angreifen", "", "Please don't touch my guitar."],
+  [5, 1, "to walk on", "auf etwas gehen", "auf etwas gehen|gehen auf|gehen", "", "Can you walk on your hands?"],
+  [5, 0, "to wiggle", "wackeln", "wackeln|wackeln mit", "", "He can wiggle his ears."],
+  [5, 1, "a can", "Dose", "Dose|eine Dose|Getränkedose", "can|cans", "Look, he carries fifteen cans."],
+  [5, 1, "to drink", "trinken", "trinken", "", "I can't drink fifteen cans."],
+  [5, 1, "hundred", "hundert", "hundert|einhundert", "a hundred|one hundred", "Can you eat a hundred apples?"],
+  [5, 0, "in one go", "in einem Zug, auf einmal", "in einem Zug|auf einmal", "", "Can you drink five cans in one go?"],
+  [5, 0, "Is that so?", "Ach wirklich?", "Ach wirklich|Wirklich|Ach so|Ist das so", "Is that so", ""],
+  [5, 1, "This is me.", "Das bin ich.", "Das bin ich", "This is me|That's me|That is me", ""],
+  [5, 0, "economy", "Wirtschaft", "Wirtschaft", "", "The economy is the world of money."],
+  [5, 0, "hospital", "Krankenhaus", "Krankenhaus|Spital", "", "The Clown Doctors go to hospitals and help children."],
+  [5, 1, "to laugh", "lachen", "lachen", "", "They make children laugh."],
+  [5, 1, "(pocket) money", "(Taschen-)Geld", "Geld|Taschengeld|(Taschen-)Geld", "money|pocket money", "I get my pocket money from my mum and dad."],
+  [5, 1, "pound", "Pfund", "Pfund", "", "A cup of apple juice is 2 pounds."],
+  [5, 0, "profit", "Gewinn, Profit", "Gewinn|Profit", "", "It's 120 pounds. That's my profit."],
+  [5, 0, "school canteen", "Schulkantine", "Schulkantine|Kantine|Schulbuffet|Buffet", "", "We have apple juice in our school canteen."],
+  [5, 1, "table", "Tisch", "Tisch", "", "I put a table in our playground."],
+  [5, 1, "teacher", "Lehrer/Lehrerin", "Lehrer|Lehrerin|Lehrer/Lehrerin|Lehrer/in", "", "Mr Davis is my teacher at school."],
+  [5, 1, "uncle", "Onkel", "Onkel", "", "My uncle is my dad's brother."],
+  [5, 1, "to wash", "waschen", "waschen", "", "I wash my mum's car."],
+  [5, 1, "nothing", "nichts", "nichts", "", "There's nothing in the garden."],
+  [5, 1, "Sorry?", "Entschuldigung?, Wie bitte?", "Entschuldigung|Wie bitte", "Sorry", ""],
+
+  // ---------- Word file 1 (WB S. 12): In the classroom · Cool clothes ----------
+  [11, 1, "sound system", "Lautsprecher, Musikanlage", "Lautsprecher|Musikanlage|Soundanlage|Anlage|Boxen", "", ""],
+  [11, 1, "projector", "Beamer, Projektor", "Beamer|Projektor", "", ""],
+  [11, 1, "board", "Tafel", "Tafel|Whiteboard", "", "Clean the board."],
+  [11, 1, "window", "Fenster", "Fenster", "", "Open the window."],
+  [11, 1, "door", "Tür", "Tür", "", "Close the door."],
+  [11, 1, "desk", "Schreibtisch, Pult", "Schreibtisch|Pult|Tisch|Schultisch|Schulbank|Bank", "", "There's a book on my desk."],
+  [11, 1, "scissors", "Schere", "Schere", "", "Take out your scissors."],
+  [11, 1, "ruler", "Lineal", "Lineal", "", ""],
+  [11, 1, "floor", "Fußboden", "Fußboden|Boden", "", ""],
+  [11, 1, "tablet", "Tablet", "Tablet", "", "Switch on your tablets."],
+  [11, 1, "chair", "Sessel, Stuhl", "Sessel|Stuhl", "", "The chair is behind the desk."],
+  [11, 1, "pencil case", "Federpennal", "Federpennal|Federschachtel|Pennal|Mäppchen|Federmäppchen|Federtasche", "", "Here's your pencil case."],
+  [11, 1, "watercolours", "Wasserfarben", "Wasserfarben|Wasserfarbe|Malfarben|Farbkasten|Malkasten", "watercolour|watercolors", ""],
+  [11, 1, "paintbrush", "Pinsel", "Pinsel|Malpinsel", "", ""],
+  [11, 1, "school bag", "Schultasche", "Schultasche|Schulranzen|Schulrucksack|Rucksack", "schoolbag", "Give me your school bag."],
+  [11, 1, "pencil", "Bleistift", "Bleistift|Stift", "", ""],
+  [11, 1, "glue stick", "Klebestift", "Klebestift|Klebstift|Kleber|Uhu", "", ""],
+  [11, 1, "pen", "Kugelschreiber, Füllfeder", "Kugelschreiber|Kuli|Füllfeder|Füller|Stift", "", ""],
+  [11, 1, "exercise book", "Heft", "Heft|Schulheft|Übungsheft", "", ""],
+  [11, 1, "pencil sharpener", "Spitzer", "Spitzer|Bleistiftspitzer", "sharpener", ""],
+  [11, 1, "rubber", "Radiergummi", "Radiergummi|Radierer", "eraser", ""],
+  [11, 1, "hairband", "Haarreifen, Haarband", "Haarreifen|Haarband|Stirnband", "", ""],
+  [11, 1, "sunglasses", "Sonnenbrille", "Sonnenbrille", "", ""],
+  [11, 1, "shirt", "Hemd, Bluse", "Hemd|Bluse", "", ""],
+  [11, 1, "hat", "Hut, Mütze", "Hut|Mütze|Haube|Kappe", "", ""],
+  [11, 1, "school tie", "Schulkrawatte", "Schulkrawatte|Krawatte", "", "Can you find my school tie?"],
+  [11, 1, "sweater", "Pullover", "Pullover|Pulli", "", ""],
+  [11, 1, "skirt", "Rock", "Rock", "", ""],
+  [11, 1, "socks", "Socken", "Socken|Socke|Strümpfe", "sock", ""],
+  [11, 1, "shoe", "Schuh", "Schuh|Schuhe", "shoes", ""],
+
+  // ---------- Word file 2 (WB S. 20): At the wildlife park · Prepositions ----------
+  [12, 1, "monkey", "Affe", "Affe", "", "The parrot is next to the monkeys."],
+  [12, 1, "parrot", "Papagei", "Papagei", "", "The parrot is blue and yellow."],
+  [12, 1, "giraffe", "Giraffe", "Giraffe", "", "There's a big giraffe."],
+  [12, 1, "penguin", "Pinguin", "Pinguin", "", "Let's go and feed the penguins."],
+  [12, 1, "lion", "Löwe", "Löwe|Löwin", "", ""],
+  [12, 1, "in", "in", "in|drinnen|im", "", "The parrot is in the car."],
+
+  // ---------- Word file 3 (WB S. 29/30): The body · Pirates ----------
+  [13, 1, "finger", "Finger", "Finger", "", ""],
+  [13, 1, "ear", "Ohr", "Ohr", "", "He can wiggle his ears."],
+  [13, 1, "nose", "Nase", "Nase", "", "He can touch his nose with his tongue."],
+  [13, 1, "hair", "Haar, Haare", "Haar|Haare", "", "Tamara has got red hair."],
+  [13, 1, "eye", "Auge", "Auge", "", ""],
+  [13, 1, "mouth", "Mund", "Mund", "", ""],
+  [13, 1, "beard", "Bart", "Bart", "", ""],
+  [13, 1, "right arm", "rechter Arm", "rechter Arm|der rechte Arm|rechte Arm", "", ""],
+  [13, 1, "shoulder", "Schulter", "Schulter", "", ""],
+  [13, 1, "left arm", "linker Arm", "linker Arm|der linke Arm|linke Arm", "", ""],
+  [13, 1, "leg", "Bein", "Bein", "", "Greybeard hasn't got a strong left leg."],
+  [13, 1, "foot", "Fuß", "Fuß", "", ""],
+  [13, 1, "feet", "Füße", "Füße", "", ""],
+  [13, 1, "tooth", "Zahn", "Zahn", "", ""],
+  [13, 1, "teeth", "Zähne", "Zähne", "", ""],
+  [13, 1, "long", "lang", "lang", "", ""],
+  [13, 1, "sea", "Meer", "Meer|See", "", ""],
+  [13, 1, "treasure", "Schatz", "Schatz", "", ""],
+  [13, 1, "pirate", "Pirat/in", "Pirat|Piratin|Pirat/in", "", "Greybeard is a famous pirate."],
+  [13, 1, "hook", "Haken", "Haken", "", ""],
+  [13, 1, "wooden leg", "Holzbein", "Holzbein", "", ""],
+
+  // ---------- Word file 4 (WB S. 38): Feelings · Times of the day · Days of the week ----------
+  [14, 1, "cold", "kalt", "kalt|mir ist kalt|frierend", "", "I'm cold."],
+  [14, 1, "angry", "wütend, böse", "wütend|böse|verärgert|zornig", "", "Is she angry?"],
+  [14, 1, "scared", "verängstigt", "verängstigt|ängstlich|erschrocken|hat Angst|Angst haben|Angst", "", ""],
+  [14, 1, "hot", "heiß", "heiß|mir ist heiß", "", "I'm hot."],
+  [14, 1, "bored", "gelangweilt", "gelangweilt|langweilig|mir ist langweilig", "", "I'm bored."],
+  [14, 1, "excited", "aufgeregt, begeistert", "aufgeregt|begeistert", "", "Are they excited?"],
+  [14, 1, "sad", "traurig", "traurig", "", ""],
+  [14, 1, "hungry", "hungrig", "hungrig|Hunger|hat Hunger|Hunger haben", "", "I'm hungry."],
+  [14, 1, "nervous", "nervös", "nervös", "", "Are you nervous?"],
+  [14, 1, "proud", "stolz", "stolz", "", ""],
+  [14, 1, "morning", "Morgen, Vormittag", "Morgen|Vormittag|Früh", "", ""],
+  [14, 1, "afternoon", "Nachmittag", "Nachmittag", "", ""],
+  [14, 1, "evening", "Abend", "Abend", "", ""],
+  [14, 1, "night", "Nacht", "Nacht", "", ""],
+  [14, 1, "Monday", "Montag", "Montag", "", "Tomorrow is Monday."],
+  [14, 1, "Tuesday", "Dienstag", "Dienstag", "", ""],
+  [14, 1, "Wednesday", "Mittwoch", "Mittwoch", "", "Is today Wednesday?"],
+  [14, 1, "Thursday", "Donnerstag", "Donnerstag", "", "Thursday and Friday aren't bad."],
+  [14, 1, "Friday", "Freitag", "Freitag", "", "Is it Friday today?"],
+  [14, 1, "Saturday", "Samstag", "Samstag", "", ""],
+  [14, 1, "Sunday", "Sonntag", "Sonntag", "", ""],
+
+  // ---------- Word file 5 (WB S. 48): Musicians and instruments ----------
+  [15, 1, "drummer", "Schlagzeuger/in", "Schlagzeuger|Schlagzeugerin|Schlagzeuger/in", "", ""],
+  [15, 1, "drums", "Schlagzeug", "Schlagzeug|Trommeln|Trommel", "", "She can play the drums."],
+  [15, 1, "saxophone", "Saxophon", "Saxophon|Saxofon", "", ""],
+  [15, 1, "saxophone player", "Saxophonist/in", "Saxophonist|Saxophonistin|Saxofonist|Saxofonistin|Saxophonspieler|Saxophonspielerin|Saxophonist/in", "", ""],
+  [15, 1, "guitar", "Gitarre", "Gitarre", "", "Can you carry my guitar?"],
+  [15, 1, "guitarist", "Gitarrist/in", "Gitarrist|Gitarristin|Gitarrist/in|Gitarrenspieler", "", ""],
+  [15, 1, "keyboard", "Keyboard", "Keyboard", "", ""],
+  [15, 1, "keyboard player", "Keyboarder/in", "Keyboarder|Keyboarderin|Keyboardspieler|Keyboardspielerin|Keyboarder/in", "", ""],
+  [15, 1, "singer", "Sänger/in", "Sänger|Sängerin|Sänger/in", "", "Our singer's great."],
+
+  // ---------- Farben (laut Stoffangabe) ----------
+  [16, 1, "colour", "Farbe", "Farbe", "color", "Green is my favourite colour."],
+  [16, 1, "red", "rot", "rot", "", "Tamara has got red hair."],
+  [16, 1, "blue", "blau", "blau", "", "I love blue."],
+  [16, 1, "green", "grün", "grün", "", "Green is my favourite colour."],
+  [16, 1, "yellow", "gelb", "gelb", "", "It's yellow."],
+  [16, 1, "orange", "orange", "orange", "", ""],
+  [16, 1, "pink", "rosa", "rosa|pink", "", "I hate pink."],
+  [16, 1, "brown", "braun", "braun", "", "I have got brown hair."],
+  [16, 1, "black", "schwarz", "schwarz", "", ""],
+  [16, 1, "white", "weiß", "weiß", "", ""],
+  [16, 1, "grey", "grau", "grau", "gray", ""],
+);
+// Gruppen für die Übersicht: [Nummer, Titel, Untertitel]
+const GRUPPEN = [[1, "Unit 1", "Workbook S. 13"], [2, "Unit 2", "Workbook S. 21"], [3, "Unit 3", "Workbook S. 30"], [4, "Unit 4", "Workbook S. 39"], [5, "Unit 5", "Workbook S. 48"],
+  [11, "Word file 1", "Classroom · Clothes"], [12, "Word file 2", "Wildlife park"], [13, "Word file 3", "Body · Pirates"], [14, "Word file 4", "Feelings · Days · Times"],
+  [15, "Word file 5", "Musicians"], [16, "Colours", "Farben"]];
+
 "use strict";
 // ===================== English Revision – App =====================
-const TESTTAG = new Date(2026, 10, 23); // Probeschularbeit: Montag, 23. November 2026
+const TESTTAG = new Date(2026, 11, 4); // Schularbeit: Freitag, 4. Dezember 2026
 const KEY = "englrev1c_v1";
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -564,7 +1009,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e
 function rec(id, ok) { const it = S.r[id] || (S.r[id] = { s: 0, ok: 0, w: 0 }); if (ok) { it.s++; it.ok++; } else { it.s = 0; it.w++; } it.t = Date.now(); save(); }
 // Grammatikregeln (mit immer neuen Aufgaben, teils Auswahl) sitzen nach 3 Treffern in Folge.
 // Eine Vokabel sitzt, sobald sie beim ersten Versuch richtig geschrieben wurde – tippen kann man nicht raten.
-const schwelle = (id) => (id.startsWith("v:") ? 1 : 3);
+const schwelle = (id) => (/^(v|lesen|hoeren):/.test(id) ? 1 : 3);
 const sitzt = (id) => (S.r[id]?.s || 0) >= schwelle(id);
 function prio(id) { const it = S.r[id]; if (!it) return 1; if (it.s === 0) return 0; return it.s >= schwelle(id) ? 3 + it.s : 2; }
 const regelnVon = (thema) => Object.keys(REGELN).filter((k) => REGELN[k].thema === thema);
@@ -650,7 +1095,7 @@ function fehlerHinweis(regel, eingabe, ctx = {}) {
     if (/^ (do|does) /.test(e)) return "Bei <b>be</b> braucht es kein do: einfach <b>Is / Are</b> nach vorne.";
     if (!/^ (is|are|am) /.test(e)) return "Bei der Frage kommt <b>is / are</b> an den Anfang.";
   }
-  if (regel.startsWith("have.")) {
+  if (regel.startsWith("have.") && regel !== "have.frage" && regel !== "have.antwort") {
     if (/ (don't|doesn't) have /.test(e)) return "Wir üben <b>have got</b>: also <b>haven't got</b> / <b>hasn't got</b>.";
     if (/ not (have|has) /.test(e)) return "Das <b>not</b> kommt hinter have / has: <b>haven't got</b>, <b>hasn't got</b>.";
     if (ctx.k === "3" && / (have|haven't) /.test(e)) return `<b>${esc(ctx.s)}</b> = ${ctx.p} → <b>has</b> got / <b>hasn't</b> got.`;
@@ -665,7 +1110,7 @@ function fehlerHinweis(regel, eingabe, ctx = {}) {
     if (ctx.ziel) { const soll = norm(ctx.ziel).toLowerCase().split(" "), ist = norm(eingabe).toLowerCase().split(" ");
       for (let i = 0; i < Math.min(soll.length, ist.length); i++) if (ist[i] === soll[i] + "s" || ist[i] === soll[i] + "es") return `Beim Imperativ steht die Grundform: <b>${soll[i]}</b>, ohne -s.`; }
   }
-  return "";
+  return fehlerHinweis2(regel, eingabe, ctx, e);
 }
 
 // ---------- Grammatik-Helfer ----------
@@ -882,7 +1327,7 @@ GEN["num.lesen"] = () => {
   const n = Math.random() < 0.5 ? pick([12, 13, 20, 30, 15, 18, 19, 3, 2]) : Math.floor(Math.random() * 31);
   return { typ: "frei", regel: "num.lesen", frage: "Schreib die Zahl als <b>Ziffer</b>:", quelle: ZAHLEN[n], accept: [String(n)], satz: false, erklaer: `${ZAHLEN[n]} = <b>${n}</b>` };
 };
-const neueAufgabe = (regel) => (regel.startsWith("v:") ? vokAufgabe(regel) : GEN[regel]());
+const neueAufgabe = (regel) => (regel.startsWith("v:") ? vokAufgabe(regel) : /^(lesen|hoeren):/.test(regel) ? textAufgabe(regel) : GEN[regel]());
 
 // ---------- Vokabeln ----------
 const VOK = VOKABELN.map(([unit, fett, en, deZeig, deAcc, enAcc, satz], i) => {
@@ -901,7 +1346,7 @@ function vokLuecke(v) {
   return re.test(v.satz) ? v.satz.replace(re, "___") : "";
 }
 function vokAufgabe(id) {
-  const [, unit, en, dir] = id.match(/^v:(\d):(.*):(de|en)$/);
+  const [, unit, en, dir] = id.match(/^v:(\d+):(.*):(de|en)$/);
   const v = VOK.find((x) => x.unit === +unit && x.en === en);
   return { typ: "vokabel", regel: id, v, dir, luecke: dir === "de" ? vokLuecke(v) : "" };
 }
@@ -957,39 +1402,6 @@ function regelKarte(id) {
   return `<div class="regel"><div class="rt">${esc(r.name)}</div><div>${r.text}</div>${r.bsp ? `<ul>${r.bsp.map((b) => `<li>${b}</li>`).join("")}</ul>` : ""}${r.tab ? `<table class="tab">${r.tab.map(([a, b]) => `<tr><td>${a}</td><td>→</td><td><b>${b}</b></td></tr>`).join("")}</table>` : ""}${r.falle ? `<div class="falle">⚠️ ${r.falle}</div>` : ""}</div>`;
 }
 
-function home() {
-  SES = null;
-  const t = tageBis();
-  const tt = t > 1 ? `Noch <b>${t} Tage</b> bis zur Probeschularbeit` : t === 1 ? `<b>Morgen</b> ist die Probeschularbeit!` : t === 0 ? `<b>Heute</b> ist die Probeschularbeit – good luck!` : `Die Probeschularbeit ist vorbei.`;
-  const heute = new Date().toDateString(), runden = S.log.filter((l) => new Date(l.t).toDateString() === heute).length;
-  const schwach = Object.keys(REGELN).filter((id) => S.r[id] && S.r[id].w > 0 && !sitzt(id)).sort((a, b) => (S.r[b].w - S.r[b].ok) - (S.r[a].w - S.r[a].ok)).slice(0, 3);
-  const schwerW = vokIds().filter((id) => S.r[id] && S.r[id].w > 0 && !sitzt(id)).length;
-  const UNITS = [[1, "Unit 1", "Workbook S. 13"], [2, "Unit 2", "Workbook S. 21"], [3, "Unit 3", "Workbook S. 30"], [4, "Unit 4", "Workbook S. 39"]];
-  zeige(`
-  <section class="hero"><div><h1>English 1C</h1><p class="datum">Probeschularbeit · Montag, 23. November 2026</p></div>
-   <div class="count">${tt}${runden ? `<div class="heute">Heute schon ${anzahl(runden, "Runde", "Runden")} geübt</div>` : ""}</div></section>
-  <details class="plan"><summary>📅 Lernplan bis Montag</summary><table class="tab">
-   <tr><td><b>Sonntag Vormittag</b></td><td>Vokabeln Unit 1 und Unit 2</td></tr>
-   <tr><td><b>Sonntag Nachmittag</b></td><td>Vokabeln Unit 3 und Unit 4, dann Numbers</td></tr>
-   <tr><td><b>Sonntag Abend</b></td><td>verb „be“ – questions, dann die Probeschularbeit</td></tr>
-   <tr><td><b>Montag früh</b></td><td>nur „Das übst du am besten noch“ – 10 Minuten</td></tr></table></details>
-  ${schwach.length || schwerW ? `<div class="schwach"><b>Das übst du am besten noch:</b> ${schwach.map((id) => esc(REGELN[id].name)).join(" · ")}${schwach.length && schwerW ? " · " : ""}${schwerW ? anzahl(schwerW, "schwieriges Wort", "schwierige Wörter") : ""} <button class="pri klein" data-go="schwach">Üben</button></div>` : ""}
-  <h2>Vocabulary – Unit 1 bis 4</h2>
-  <p class="hinweis">Jedes Wort kommt in beide Richtungen dran: Deutsch → Englisch und Englisch → Deutsch.</p>
-  <div class="grid3">${UNITS.map(([u, n, th]) => `<div class="karte-box"><div class="kopf"><span class="ico">📗</span><div><div class="kt">${n}</div><div class="ks">${th} · ${anzahl(VOK.filter((v) => v.unit === u).length, "Wort", "Wörter")}</div></div></div>${balkenW(vokIds(u))}
-    <div class="btns"><button data-go="liste:${u}">Liste</button><button class="pri" data-go="vok:${u}">Üben</button></div></div>`).join("")}
-   <div class="karte-box gemischt"><div class="kopf"><span class="ico">🔀</span><div><div class="kt">Alle Units gemischt</div><div class="ks">12 Wörter aus allen Units</div></div></div>${balkenW(vokIds())}
-    <div class="btns"><button class="pri" data-go="vok:0">Üben</button></div></div></div>
-  <h2>Grammar</h2>
-  <div class="grid3">${THEMEN.map((th) => `<button class="karte-btn" data-go="thema:${th.id}"><span class="ico">${th.icon}</span><span class="kt">${esc(th.name)}</span><span class="ks">${esc(th.sub)}</span>${balken(regelnVon(th.id))}</button>`).join("")}
-   <button class="karte-btn gemischt" data-go="mix"><span class="ico">🔀</span><span class="kt">Grammatik gemischt</span><span class="ks">12 Aufgaben aus allen Themen</span>${balken(Object.keys(REGELN))}</button></div>
-  <h2>Extra</h2>
-  <div class="grid2">
-   <div class="karte-box"><div class="kopf"><span class="ico">📒</span><div><div class="kt">Lernzettel</div><div class="ks">Alle Grammatikregeln auf einen Blick</div></div></div><div class="btns"><button class="pri" data-go="zettel">Ansehen</button></div></div>
-   <div class="karte-box test"><div class="kopf"><span class="ico">🎯</span><div><div class="kt">Probeschularbeit üben</div><div class="ks">24 Aufgaben aus dem ganzen Stoff – Vokabeln und Grammatik</div></div></div><div class="btns"><button class="pri" data-go="probetest">Starten</button></div></div>
-  </div>
-  <footer><button class="link" data-go="ton">${S.ton ? "🔊 Ton an" : "🔈 Ton aus"}</button> · <button class="link" data-go="reset">Fortschritt löschen</button></footer>`);
-}
 // Anzeige pro Wort: ganz = beide Richtungen sitzen, halb = eine Richtung. Der Balken zählt jede Richtung, damit er nach jeder Runde wächst.
 function balkenW(ids) {
   const woerter = [...new Set(ids.map((id) => id.replace(/:(de|en)$/, "")))];
@@ -999,10 +1411,10 @@ function balkenW(ids) {
 }
 function wortliste(u) {
   const liste = VOK.filter((v) => v.unit === u);
-  zeige(`<div class="leiste"><button class="zurueck" data-go="home">← Übersicht</button><h2>Wortliste Unit ${u}</h2></div>
+  zeige(`<div class="leiste"><button class="zurueck" data-go="home">← Übersicht</button><h2>Wortliste: ${esc(gruppeName(u))}</h2></div>
    <p class="hinweis">Fett = diese Wörter musst du auch selbst schreiben können. Tipp: Deck eine Spalte mit der Hand ab und prüf dich selbst.</p>
    <table class="tab wl"><tr><th>Englisch</th><th>Deutsch</th><th>Beispiel</th></tr>${liste.map((v) => `<tr><td>${v.fett ? `<b>${esc(v.en)}</b>` : esc(v.en)}${sitzt(vokId(v, "de")) && sitzt(vokId(v, "en")) ? " ✅" : ""}</td><td>${esc(v.deZeig)}</td><td><i>${esc(v.satz)}</i></td></tr>`).join("")}</table>
-   <div class="btns"><button class="pri" data-go="vok:${u}">Unit ${u} üben</button></div>`);
+   <div class="btns"><button class="pri" data-go="vok:${u}">${esc(gruppeName(u))} üben</button></div>`);
 }
 // Vokabelrunde: schwächste zuerst, fette Wörter vor den anderen, nie dasselbe Wort zweimal hintereinander in beide Richtungen
 function vokRunde(u, n = 12, nurSchwach) {
@@ -1027,6 +1439,7 @@ function themaStart(id) {
 }
 function themaAufgaben(id, n = 12) {
   const rs = regelnVon(id).map((r) => [r, prio(r) + Math.random() * 0.9]).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+  if (id === "plural") rs.splice(1, 0, "pl.irr"); // Schwerpunkt Ausnahmen (laut Lehrerin)
   const plan = [];
   for (let i = 0; plan.length < n; i++) plan.push(rs[i % rs.length]);
   return shuffle(plan).map(neueAufgabe);
@@ -1038,24 +1451,25 @@ function mixAufgaben(n = 12, nurSchwach) {
   const plan = []; for (let i = 0; plan.length < n; i++) plan.push(rs[i % rs.length]);
   return shuffle(plan).map(neueAufgabe);
 }
-function probetest() {
-  // wie eine Schularbeit: zuerst Vokabeln (4 je Richtung), dann Grammatik aus jedem Thema
-  const de = shuffle(VOK.filter((v) => v.fett)).slice(0, 4).map((v) => vokAufgabe(vokId(v, "de")));
-  const en = shuffle(VOK).filter((v) => !de.some((d) => d.v === v)).slice(0, 4).map((v) => vokAufgabe(vokId(v, "en")));
-  const gram = [];
-  const je = { be: 2, beq: 3, have: 2, plural: 2, num: 3, prep: 2, imp: 2 };
-  for (const [th, k] of Object.entries(je)) gram.push(...shuffle(regelnVon(th)).concat(shuffle(regelnVon(th))).slice(0, k).map(neueAufgabe));
-  return [...de, ...en, ...gram];
-}
 function lernzettel() {
   zeige(`<div class="leiste"><button class="zurueck" data-go="home">← Übersicht</button><h2>Lernzettel</h2></div>
    ${THEMEN.map((th) => `<h2>${th.icon} ${esc(th.name)}</h2><div class="regeln">${regelnVon(th.id).map(regelKarte).join("")}</div>${th.id === "prep" ? `<div class="bildleiste">${PREPS.map((p) => `<figure>${szene(p.id, DINGE[0], p.obj[0])}<figcaption><b>${p.wort}</b> the ${p.obj[0]}</figcaption></figure>`).join("")}</div>` : ""}`).join("")}
    <h2>📋 be – alle Formen</h2>
    <table class="tab gross"><tr><th></th><th>positiv</th><th>Kurzform</th><th>negativ</th></tr>
    ${[["I", "am", "I'm", "I'm not"], ["you", "are", "you're", "you aren't"], ["he / she / it", "is", "he's / she's / it's", "he isn't"], ["we", "are", "we're", "we aren't"], ["they", "are", "they're", "they aren't"]].map((z) => `<tr><td>${z[0]}</td><td><b>${z[1]}</b></td><td>${z[2]}</td><td>${z[3]}</td></tr>`).join("")}</table>
+   <h2>📋 my · your · his … – alle Formen</h2>
+   <table class="tab gross"><tr><th>wer?</th><th>wem gehört es?</th><th>Beispiel</th></tr>
+   ${Object.entries(POSS).map(([p, w]) => `<tr><td>${p}</td><td><b>${w}</b></td><td>${w === "its" ? "The dog is hungry. Its bowl is empty." : cap(w) + " bike is red."}</td></tr>`).join("")}</table>
+   <h2>📋 can – alle Formen</h2>
+   <table class="tab gross"><tr><th></th><th>Beispiel</th><th>Kurzantwort</th></tr>
+   <tr><td>positiv</td><td>She <b>can</b> swim.</td><td></td></tr><tr><td>negativ</td><td>She <b>can't</b> (cannot) swim.</td><td></td></tr>
+   <tr><td>Frage</td><td><b>Can</b> she swim?</td><td>Yes, she can. / No, she can't.</td></tr></table>
+   <h2>📋 Plural – die Ausnahmen</h2>
+   <table class="tab gross">${PLURAL.filter((p) => p[2] === "pl.irr").map(([sg, pl, , e]) => `<tr><td>${e} one ${sg}</td><td>→</td><td><b>${pl}</b></td></tr>`).join("")}</table>
    <h2>📋 have got – alle Formen</h2>
    <table class="tab gross"><tr><th></th><th>positiv</th><th>Kurzform</th><th>negativ</th></tr>
    ${[["I / you / we / they", "have got", "'ve got", "haven't got"], ["he / she / it", "has got", "'s got", "hasn't got"]].map((z) => `<tr><td>${z[0]}</td><td><b>${z[1]}</b></td><td>${z[2]}</td><td>${z[3]}</td></tr>`).join("")}</table>
+   <table class="tab gross"><tr><th>Frage</th><th>Kurzantwort</th></tr><tr><td><b>Have</b> you <b>got</b> a pet?</td><td>Yes, I have. / No, I haven't.</td></tr><tr><td><b>Has</b> she <b>got</b> a pet?</td><td>Yes, she has. / No, she hasn't.</td></tr></table>
    <div class="btns"><button class="pri" data-go="home">Zur Übersicht</button></div>`);
 }
 
@@ -1064,10 +1478,10 @@ function lernzettel() {
 // =====================================================
 let SES = null;
 function starte(titel, tasks, opt = {}) {
-  SES = { titel, tasks: tasks.map((t) => ({ ...t, versuch: 0 })), gesamt: tasks.length, fertig: 0, erstRichtig: 0, fehler: [], test: !!opt.test, nochmal: opt.nochmal, mod: opt.mod || titel };
+  SES = { titel, tasks: tasks.map((t) => ({ ...t, versuch: 0 })), gesamt: tasks.length, fertig: 0, erstRichtig: 0, fehler: [], test: !!opt.test, punkte: !!(opt.test || opt.punkte), pg: 0, pm: 0, nochmal: opt.nochmal, mod: opt.mod || titel };
   zeige(`<div class="leiste"><button class="zurueck" id="abbruch">✕ Beenden</button><h2>${esc(titel)}</h2><div class="stand" id="stand"></div></div>
    <div class="pbar"><div id="pb"></div></div><div id="aufgabe"></div><div id="fb"></div>`);
-  $("#abbruch").onclick = () => { if (SES && SES.fertig > 0) { S.log.push({ t: Date.now(), mod: SES.mod, r: SES.erstRichtig, g: SES.fertig }); save(); } home(); };
+  $("#abbruch").onclick = () => { sprichStopp(); if (SES && SES.fertig > 0) { S.log.push({ t: Date.now(), mod: SES.mod, r: SES.erstRichtig, g: SES.fertig }); save(); } home(); };
   weiter();
 }
 function weiter() {
@@ -1080,16 +1494,17 @@ function weiter() {
   if (SES.cur.versuch > 0) a.insertAdjacentHTML("beforeend", `<div class="nochmal">🔁 Gleiche Regel, neue Aufgabe</div>`);
   RENDER[SES.cur.typ](a, SES.cur);
 }
-function antwort(res, html, hinweis) {
-  const t = SES.cur, ok = res === "ok";
+function antwort(res, html, hinweis, pkt) {
+  const t = SES.cur, ok = pkt ? pkt.g / pkt.m >= 0.8 : res === "ok";
   // Dieselbe Vokabel direkt nach der Lösung nochmal richtig zu schreiben ist Abschreiben, kein Beleg.
   // Bei Grammatik ist die Wiederholung eine NEUE Aufgabe zur Regel – die zählt.
   if (!(ok && t.versuch > 0 && String(t.regel).startsWith("v:"))) rec(t.regel, ok);
-  if (t.versuch === 0) { SES.fertig++; if (ok) SES.erstRichtig++; else SES.fehler.push(t.regel); }
-  // Nachbessern über die Regel: neue Aufgabe zur selben Regel, nicht dieselbe Aufgabe
-  if (!ok && !SES.test && t.versuch < 2) SES.tasks.splice(Math.min(3, SES.tasks.length), 0, { ...neueAufgabe(t.regel), versuch: t.versuch + 1 });
+  if (t.versuch === 0) { SES.fertig++; if (ok) SES.erstRichtig++; else SES.fehler.push(t.regel); SES.pg += pkt ? pkt.g : ok ? 1 : 0; SES.pm += pkt ? pkt.m : 1; }
+  if (pkt) { S.tb = S.tb || {}; S.tb[t.regel] = Math.max(S.tb[t.regel] || 0, pkt.g); save(); }
+  // Nachbessern über die Regel: neue Aufgabe zur selben Regel, nicht dieselbe Aufgabe (Texte nicht – die Lösung steht schon da)
+  if (!ok && !SES.test && t.versuch < 2 && t.typ !== "text") SES.tasks.splice(Math.min(3, SES.tasks.length), 0, { ...neueAufgabe(t.regel), versuch: t.versuch + 1 });
   ton(ok);
-  const kopf = ok ? pick(["Right!", "Great!", "Well done!", "Super!", "Excellent!"]) : res === "fast" ? "Fast!" : "Leider falsch.";
+  const kopf = pkt ? (res === "ok" ? "Excellent!" : ok ? "Very good!" : res === "fast" ? "Gut!" : "Noch nicht ganz.") : ok ? pick(["Right!", "Great!", "Well done!", "Super!", "Excellent!"]) : res === "fast" ? "Fast!" : "Leider falsch.";
   $("#fb").innerHTML = `<div class="feedback ${res}"><div class="fk">${ok ? "✓" : res === "fast" ? "≈" : "✗"} ${kopf}</div><div class="ft">${hinweis ? `<div class="hinw">💡 ${hinweis}</div>` : ""}${html || ""}</div>
     <div class="fbtns">${ok || !REGELN[t.regel] ? "" : `<button id="rbtn">Regel ansehen</button>`}<button class="pri" id="wbtn">Weiter →</button></div><div id="rbox"></div></div>`;
   $("#pb").style.width = (100 * SES.fertig / SES.gesamt) + "%";
@@ -1101,12 +1516,13 @@ function antwort(res, html, hinweis) {
 }
 function ende() {
   const s = SES; S.log.push({ t: Date.now(), mod: s.mod, r: s.erstRichtig, g: s.gesamt }); save();
-  const q = s.erstRichtig / s.gesamt; if (q >= 0.8) konfetti();
+  const q = s.punkte ? s.pg / Math.max(1, s.pm) : s.erstRichtig / s.gesamt; if (q >= 0.8) konfetti();
   const satz = q === 1 ? "Alles beim ersten Versuch richtig – brilliant!" : q >= 0.8 ? "Very good!" : q >= 0.5 ? "Gut! Die schwierigen Regeln kommen in der nächsten Runde wieder." : "Dranbleiben – mit jeder Runde wird es leichter.";
   const fehl = [...new Set(s.fehler)].filter((id) => REGELN[id]);
   const fehlW = [...new Set(s.fehler.filter((id) => id.startsWith("v:")).map((id) => id.replace(/:(de|en)$/, "")))].map((w) => VOK.find((v) => `v:${v.unit}:${v.en}` === w)).filter(Boolean);
   $("#pb").style.width = "100%"; $("#fb").innerHTML = "";
-  $("#aufgabe").innerHTML = `<div class="ende"><div class="gross">${s.erstRichtig} von ${s.gesamt}</div><div>beim ersten Versuch richtig</div><p>${satz}</p>
+  $("#aufgabe").innerHTML = `<div class="ende">${s.punkte ? `<div class="gross">${s.pg} von ${anzahl(s.pm, "Punkt", "Punkten")}</div><div>${Math.round(100 * q)} %</div>` : `<div class="gross">${s.erstRichtig} von ${s.gesamt}</div><div>beim ersten Versuch richtig</div>`}<p>${satz}</p>
+   ${s.test ? `<div class="schreibtipp">✍️ Bei der Schularbeit kommt noch ein <b>Text mit etwa 80 Wörtern</b> dazu. <button class="pri klein" data-go="schreiben">Jetzt einen Text schreiben</button></div>` : ""}
    ${fehlW.length ? `<h3>Diese Wörter übst du noch:</h3><table class="tab wl links">${fehlW.map((v) => `<tr><td><b>${esc(v.en)}</b></td><td>${esc(v.deZeig)}</td></tr>`).join("")}</table>` : ""}
    ${fehl.length ? `<h3>Diese Regeln übst du noch:</h3><div class="regeln links">${fehl.map(regelKarte).join("")}</div>` : ""}
    <div class="btns mitte"><button id="nochR">Noch eine Runde</button><button class="pri" id="zurR">Zur Übersicht</button></div></div>`;
@@ -1135,14 +1551,15 @@ RENDER.luecke = (a, t) => {
   mitPruefen(a, i, (v) => {
     let r = pruefe(v, t.accept, false);
     if (t.ichLuecke && /^'m not$/i.test(norm(v))) r = { res: "ok" };
-    if (r.res === "fast" && fehlerHinweis(t.regel, t.satz.replace("___", v), t.ctx || {})) r = { ...r, res: "falsch" };
+    const c = { ...(t.ctx || {}), wert: v };
+    if (r.res === "fast" && fehlerHinweis(t.regel, t.satz.replace("___", v), c)) r = { ...r, res: "falsch" };
     i.classList.add(r.res === "ok" ? "ok" : "bad");
-    antwort(r.res, ergebnisText(r, t.erklaer), r.res === "ok" ? "" : fehlerHinweis(t.regel, t.satz.replace("___", v), t.ctx || {}));
+    antwort(r.res, ergebnisText(r, t.erklaer), r.res === "ok" ? "" : fehlerHinweis(t.regel, t.satz.replace("___", v), c));
   });
 };
 RENDER.frei = (a, t) => {
   a.insertAdjacentHTML("beforeend", `<div class="frage">${t.frage}</div>${t.beispiel ? `<div class="beispiel">Beispiel: ${esc(t.beispiel)}</div>` : ""}
-   ${t.bild ? `<div class="bildzeile">${figur(t.bild, t.bildName)}<div class="quelle">${esc(t.quelle)}</div></div>` : t.quelle ? `<div class="quelle">${esc(t.quelle)}</div>` : ""}
+   ${t.bildHtml || ""}${t.bild ? `<div class="bildzeile">${figur(t.bild, t.bildName)}<div class="quelle">${esc(t.quelle)}</div></div>` : t.quelle ? `<div class="quelle">${esc(t.quelle)}</div>` : ""}
    <div class="satzfeld">${feld(t.satz ? "Schreib den ganzen Satz …" : "", t.satz ? 40 : 14).replace('class="luecke"', 'class="luecke lang"')}</div>`);
   const i = $("input", a);
   mitPruefen(a, i, (v) => {
@@ -1159,7 +1576,7 @@ RENDER.wahl = (a, t) => {
   $$(".wahl button", a).forEach((b) => b.onclick = () => {
     const ok = b.dataset.r === "1"; b.classList.add(ok ? "ok" : "bad"); if (!ok) $(".wahl button[data-r='1']", a).classList.add("ok");
     if (t.satzLuecke) { const g = $(".gap", a); if (g) { g.textContent = t.richtig; g.classList.add("gefuellt"); } }
-    antwort(ok ? "ok" : "falsch", t.erklaer, ok ? "" : fehlerHinweis(t.regel, b.textContent.slice(1), t.ctx || {}));
+    antwort(ok ? "ok" : "falsch", t.erklaer, ok ? "" : fehlerHinweis(t.regel, b.textContent.slice(1), { ...(t.ctx || {}), wert: b.textContent.slice(1) }));
   });
 };
 RENDER.plural = (a, t) => {
@@ -1246,7 +1663,8 @@ RENDER.vokabel = (a, t) => {
     let r, notiz = "";
     if (deEn) {
       r = pruefe(eing, v.enAcc, false);
-      if (r.res !== "ok") { // anderes Wort mit derselben deutschen Bedeutung? (groß = big / tall)
+      if (r.res === "ok" && /^[A-Z][a-z]+$/.test(v.en) && /^[a-z]/.test(norm(eing))) r = { res: "fast", best: v.en, eingabe: norm(eing), grund: "Wochentage schreibt man im Englischen groß.", gross: true };
+      if (r.res !== "ok" && !r.gross) { // anderes Wort mit derselben deutschen Bedeutung? (groß = big / tall)
         const anderes = VOK.find((x) => x !== v && x.deAcc.some((d) => v.deAcc.map((y) => y.toLowerCase()).includes(d.toLowerCase())) && pruefe(eing, x.enAcc, false).res === "ok");
         if (anderes) { r = { res: "ok" }; notiz = `<br>„${esc(anderes.en)}“ passt auch – im Buch steht hier aber <b>${esc(v.en)}</b>.`; }
       }
@@ -1279,8 +1697,8 @@ RENDER.zaehlen = (a, t) => {
   });
 };
 RENDER.karte = (a, t) => {
-  a.insertAdjacentHTML("beforeend", `<div class="frage">Wer hat was? Schreib den ganzen Satz.</div><div class="beispiel">Beispiel: Sheila 🐈 ✓ → Sheila has got a cat. · Ken 🎩 ✗ → Ken hasn't got a hat.</div>
-   <div class="bildzeile">${figur(t.gesicht, t.name)}<div class="pfeil">→</div>${figur(t.emo)}<div class="haken ${t.hat ? "ja" : "nein"}">${t.hat ? "✓" : "✗"}</div></div>`);
+  a.insertAdjacentHTML("beforeend", `<div class="frage">${t.titel || "Wer hat was? Schreib den ganzen Satz."}</div><div class="beispiel">Beispiel: ${esc(t.beispiel || "Sheila 🐈 ✓ → Sheila has got a cat. · Ken 🎩 ✗ → Ken hasn't got a hat.")}</div>
+   <div class="bildzeile">${figur(t.gesicht, t.name)}<div class="pfeil">→</div>${figur(t.emo, t.unter)}<div class="haken ${t.hat ? "ja" : "nein"}">${t.hat ? "✓" : "✗"}</div></div>`);
   satzEingabe(a, t, `${t.name} …`);
 };
 RENDER.impbild = (a, t) => {
@@ -1295,13 +1713,14 @@ document.addEventListener("keydown", (e) => {
 
 // ---------- Navigation ----------
 function geh(z) {
-  const [a, b] = z.split(":");
+  const [a, b, c] = z.split(":");
+  if (geh2(a, b, c)) return;
   if (a === "home") return home();
   if (a === "thema") return themaStart(b);
   if (a === "los") { const th = THEMEN.find((x) => x.id === b); const f = () => starte(th.name, themaAufgaben(b), { nochmal: f }); return f(); }
   if (a === "mix") { const f = () => starte("Alles gemischt", mixAufgaben(12), { nochmal: f }); return f(); }
   if (a === "schwach") { const f = () => { const g = Object.keys(REGELN).some((id) => S.r[id] && S.r[id].w > 0 && !sitzt(id)) ? mixAufgaben(6, true) : []; const v = vokRunde(0, 12 - g.length, true); starte("Das übst du noch", shuffle([...g, ...v]).length ? shuffle([...g, ...v]) : mixAufgaben(10), { nochmal: f }); }; return f(); }
-  if (a === "vok") { const u = +b; const f = () => starte(u ? `Vokabeln Unit ${u}` : "Vokabeln gemischt", vokRunde(u), { nochmal: f }); return f(); }
+  if (a === "vok") { const u = +b; const f = () => starte(u ? `Vokabeln ${gruppeName(u)}` : "Vokabeln gemischt", vokRunde(u), { nochmal: f }); return f(); }
   if (a === "liste") return wortliste(+b);
   if (a === "probetest") { const f = () => starte("Probeschularbeit", probetest(), { test: true, nochmal: f }); return f(); }
   if (a === "zettel") return lernzettel();
@@ -1309,6 +1728,470 @@ function geh(z) {
   if (a === "reset") { if (confirm("Wirklich den ganzen Fortschritt löschen?")) { S = { r: {}, log: [], ton: S.ton }; save(); } return home(); }
 }
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) { e.preventDefault(); geh(b.dataset.go); } });
+
+// ===================== English 1C – Teil 2: Schularbeit 4.12.2026 =====================
+// possessives · there is/are · have got-Fragen · can · Zahlen bis 100 · Lesen · Hören · Schreiben · neue Probeschularbeit
+
+const artikel = (w) => (/^[aeiou]/i.test(w) ? "an " : "a ") + w;
+const tunMit = (t, p) => t.replace(/\{p\}/g, POSS[p] || "their");
+function verbS(tun) { const [v, ...rest] = tun.split(" "); return [v + (/(ch|sh|s|x)$/.test(v) ? "es" : "s"), ...rest].join(" "); }
+
+// ---------- possessives ----------
+function possSatz(regel) {
+  if (regel === "poss.his" && Math.random() < 0.3) {
+    const [a, b, emo] = pick(ITS_SAETZE), wer = "the " + a.match(/the (\w+)/i)[1];
+    return { satz: `${a} ___ ${b}`, w: "its", ctx: { s: wer, p: "it", w: "its" }, emo };
+  }
+  const [wer, p, hv, gesicht] = pick(BESITZER.filter((b) => POSS_REGEL[b[1]] === regel));
+  const [mitA, ding, aussage, emo] = pick(BESITZ_DINGE);
+  return { satz: `${wer} ${hv} got ${mitA}. ___ ${ding} ${aussage}.`, w: POSS[p], ctx: { s: wer, p, w: POSS[p] }, emo: gesicht + " " + emo };
+}
+const possGrund = (c) => (c.p === "I" ? `<b>I</b> → <b>my</b>` : c.s.toLowerCase() === c.p ? `<b>${c.p}</b> → <b>${c.w}</b>` : `<b>${esc(c.s)}</b> = ${c.p} → <b>${c.w}</b>`);
+for (const regel of ["poss.my", "poss.his", "poss.our"]) {
+  GEN[regel] = () => {
+    const r = Math.random();
+    if (r < 0.15) { // Tabelle im Kopf: Fürwort → besitzanzeigendes Wort
+      const p = pick(Object.keys(POSS).filter((x) => POSS_REGEL[x] === regel));
+      return { typ: "frei", regel, frage: "Welches Wort sagt, <b>wem etwas gehört</b>?", beispiel: "I → my", quelle: `${p} → ?`, accept: [POSS[p]], satz: false, ctx: { s: p, p, w: POSS[p] }, erklaer: `${p} → <b>${POSS[p]}</b>` };
+    }
+    const s = possSatz(regel), W = cap(s.w);
+    if (r < 0.55) return luecke(regel, s.satz, [W], possGrund(s.ctx), { ctx: s.ctx, bild: s.emo });
+    return wahl(regel, s.satz, W, POSS_FALLEN[s.w].map(cap), possGrund(s.ctx), { ctx: s.ctx, satzLuecke: true, emoji: s.emo });
+  };
+}
+
+// ---------- there is / there are ----------
+function thereBild(emo, n, ort, nein) {
+  const dinge = Array(Math.max(n, 1)).fill(`<span class="tb-e">${emo}${nein ? `<span class="tb-x">🚫</span>` : ""}</span>`).join("");
+  return `<div class="therebild"><div class="tb-dinge">${dinge}</div><div class="tb-ort">${esc(ort)}</div></div>`;
+}
+function thereWahl() { const [emo, sg, pl, orte] = pick(THERE_DINGE); return { emo, sg, pl, ort: pick(orte), n: 2 + Math.floor(Math.random() * 4) }; }
+GEN["there.is"] = () => {
+  const d = thereWahl(), satz = `There is ${artikel(d.sg)} ${d.ort}.`, r = Math.random(), ctx = { sg: d.sg, pl: d.pl, n: 1 };
+  if (r < 0.35) return luecke("there.is", `There ___ ${artikel(d.sg)} ${d.ort}.`, ["is"], "Ein Ding → <b>There is</b> (There's)", { ctx, bild: d.emo });
+  if (r < 0.6) return wahl("there.is", `There ___ ${artikel(d.sg)} ${d.ort}.`, "is", ["are", "am"], "Ein Ding → <b>There is</b>", { ctx, satzLuecke: true, emoji: d.emo });
+  return { typ: "frei", regel: "there.is", frage: "Schau dir das Bild an. Schreib einen Satz mit <b>There is …</b> oder <b>There are …</b>", bildHtml: thereBild(d.emo, 1, d.ort),
+    accept: [satz, `There's ${artikel(d.sg)} ${d.ort}.`], satz: true, kern: ["there is", "there's"], anfang: true, ctx, erklaer: `Richtig: <b>${esc(satz)}</b>` };
+};
+GEN["there.are"] = () => {
+  const d = thereWahl(), z = ZAHL_KLEIN[d.n], satz = `There are ${z} ${d.pl} ${d.ort}.`, r = Math.random(), ctx = { sg: d.sg, pl: d.pl, n: d.n };
+  if (r < 0.3) return luecke("there.are", `There ___ ${z} ${d.pl} ${d.ort}.`, ["are"], "Mehrere → <b>There are</b>", { ctx, bild: Array(d.n).fill(d.emo).join("") });
+  if (r < 0.5) return wahl("there.are", `There ___ ${z} ${d.pl} ${d.ort}.`, "are", ["is", "am"], "Mehrere → <b>There are</b>", { ctx, satzLuecke: true, emoji: Array(d.n).fill(d.emo).join("") });
+  return { typ: "frei", regel: "there.are", frage: "Schau dir das Bild an. Schreib einen Satz mit <b>There is …</b> oder <b>There are …</b> Schreib die Zahl als Wort.", bildHtml: thereBild(d.emo, d.n, d.ort),
+    accept: [satz, `There are ${d.n} ${d.pl} ${d.ort}.`], satz: true, kern: ["there are"], anfang: true, ctx, erklaer: `Richtig: <b>${esc(satz)}</b>${d.sg === d.pl || !d.pl.endsWith("s") ? ` – ${d.sg} → <b>${d.pl}</b> ist eine Ausnahme!` : ""}` };
+};
+GEN["there.not"] = () => {
+  const d = thereWahl(), eins = Math.random() < 0.5, r = Math.random(), ctx = { sg: d.sg, pl: d.pl, n: eins ? 1 : 2 };
+  const satz = eins ? `There isn't ${artikel(d.sg)} ${d.ort}.` : `There aren't any ${d.pl} ${d.ort}.`;
+  if (r < 0.4) return eins
+    ? luecke("there.not", `There ___ ${artikel(d.sg)} ${d.ort}.`, ["isn't", "is not"], "Eins, verneint → <b>There isn't a …</b>", { ctx, hinweis: "(not)" })
+    : luecke("there.not", `There ___ any ${d.pl} ${d.ort}.`, ["aren't", "are not"], "Mehrere, verneint → <b>There aren't any …</b>", { ctx, hinweis: "(not)" });
+  const acc = eins ? [satz, `There is not ${artikel(d.sg)} ${d.ort}.`] : [satz, `There are not any ${d.pl} ${d.ort}.`, `There are no ${d.pl} ${d.ort}.`];
+  return { typ: "frei", regel: "there.not", frage: `Das gibt es hier <b>nicht</b>. Schreib einen verneinten Satz.`, beispiel: eins ? "🐈🚫 under the bed → There isn't a cat under the bed." : "🐈🐈🚫 under the bed → There aren't any cats under the bed.",
+    bildHtml: thereBild(d.emo, eins ? 1 : 3, d.ort, true), accept: acc, satz: true, kern: eins ? ["there isn't", "there is not"] : ["there aren't", "there are not", "there are no"], anfang: true, ctx, erklaer: `Richtig: <b>${esc(satz)}</b>` };
+};
+GEN["there.frage"] = () => {
+  const d = thereWahl(), r = Math.random(), eins = Math.random() < 0.5;
+  if (r < 0.45) { // Bild + Frage → Kurzantwort
+    const ja = Math.random() < 0.5, anderes = pick(THERE_DINGE.filter((x) => x[1] !== d.sg));
+    const n = ja ? (eins ? 1 : d.n) : 0, bild = ja ? thereBild(d.emo, n, d.ort) : thereBild(anderes[0], eins ? 1 : 2, d.ort);
+    const frage = eins ? `Is there ${artikel(d.sg)} ${d.ort}?` : `Are there any ${d.pl} ${d.ort}?`;
+    const acc = eins ? (ja ? ["Yes, there is."] : ["No, there isn't.", "No, there is not."]) : (ja ? ["Yes, there are."] : ["No, there aren't.", "No, there are not."]);
+    return { typ: "kurz2", regel: "there.frage", bildHtml: bild, frage, accept: acc, ja, beispiel: "Is there a cat …? → Yes, there is. / No, there isn't.", ctx: { mehr: !eins }, erklaer: `Richtig: <b>${esc(acc[0])}</b>` };
+  }
+  if (r < 0.7) return eins ? luecke("there.frage", `___ there ${artikel(d.sg)} ${d.ort}?`, ["Is"], "Frage, eins → <b>Is there …?</b>", { ctx: {} })
+    : luecke("there.frage", `___ there any ${d.pl} ${d.ort}?`, ["Are"], "Frage, mehrere → <b>Are there …?</b>", { ctx: {} });
+  const z = ZAHL_KLEIN[d.n], aus = eins ? `There is ${artikel(d.sg)} ${d.ort}.` : `There are ${z} ${d.pl} ${d.ort}.`, fr = eins ? `Is there ${artikel(d.sg)} ${d.ort}?` : `Are there ${z} ${d.pl} ${d.ort}?`;
+  return { typ: "frei", regel: "there.frage", frage: "Mach eine <b>Frage</b> daraus:", quelle: aus, accept: [fr], satz: true, kern: [eins ? "is there" : "are there"], anfang: true, ctx: {}, erklaer: `Richtig: <b>${esc(fr)}</b>` };
+};
+
+// ---------- have got: Fragen und Kurzantworten ----------
+GEN["have.frage"] = () => {
+  const sub = pick(SUBJ.filter((x) => x.s !== "I" && x.s !== "it")), O = objekt(sub), k3 = sub.k === "3", H = k3 ? "Has" : "Have";
+  const frage = `${H} ${sub.s} got ${O}?`, aussage = cap(`${sub.s} ${k3 ? "has" : "have"} got ${O}.`), r = Math.random();
+  const g = `${grund(sub, k3 ? "has" : "have")} – <b>${esc(frage)}</b>`;
+  if (r < 0.4) return { typ: "frei", regel: "have.frage", frage: "Mach eine <b>Frage</b> daraus:", quelle: aussage, accept: [frage], satz: true, kern: [H.toLowerCase()], anfang: true, ctx: sub, erklaer: g };
+  if (r < 0.6) return { typ: "ordnen", regel: "have.frage", ziel: frage, erklaer: REGELN["have.frage"].name };
+  if (r < 0.8) return luecke("have.frage", `___ ${sub.s} got ${O}?`, [H], g, { ctx: sub });
+  return wahl("have.frage", "Welche Frage ist <b>richtig</b>?", frage, [`${k3 ? "Have" : "Has"} ${sub.s} got ${O}?`, `${k3 ? "Does" : "Do"} ${sub.s} have got ${O}?`, `${cap(sub.s)} ${k3 ? "has" : "have"} got ${O}?`], g, { ctx: sub });
+};
+function haveKurz(p, k3, ja) { return ja ? [`Yes, ${p} ${k3 ? "has" : "have"}.`] : [`No, ${p} ${k3 ? "hasn't" : "haven't"}.`, `No, ${p} ${k3 ? "has not" : "have not"}.`]; }
+GEN["have.antwort"] = () => {
+  const [name, gesicht, k, p] = pick(KARTEN_LEUTE), [emo, ding] = pick(KARTEN_DINGE), ja = Math.random() < 0.5, k3 = k === "3";
+  const acc = haveKurz(p, k3, ja), frage = `${k3 ? "Has" : "Have"} ${name} got ${ding}?`;
+  if (Math.random() < 0.3) return luecke("have.antwort", `${frage} – ${ja ? "Yes" : "No"}, ${p} ___.`, ja ? [k3 ? "has" : "have"] : [k3 ? "hasn't" : "haven't", k3 ? "has not" : "have not"], `Richtig: <b>${esc(acc[0])}</b> – ohne got!`, { ctx: { s: name, p, k } });
+  return { typ: "kurz2", regel: "have.antwort", bildHtml: `<div class="bildzeile">${figur(gesicht, name)}<div class="pfeil">→</div>${figur(emo)}<div class="haken ${ja ? "ja" : "nein"}">${ja ? "✓" : "✗"}</div></div>`,
+    frage, accept: acc, ja, beispiel: "Has Sheila got a cat? 🐈 ✓ → Yes, she has. · 🐈 ✗ → No, she hasn't.", ctx: { s: name, p, k }, erklaer: `Richtig: <b>${esc(acc[0])}</b>` };
+};
+
+// ---------- can ----------
+function canKarte(regel, kann) {
+  const [name, gesicht, p] = pick(CAN_LEUTE), [emo, t, de] = pick(CAN_TUN), tun = tunMit(t, p), P = cap(p);
+  const acc = [];
+  for (const s of [name, P]) { if (kann) acc.push(`${s} can ${tun}.`); else acc.push(`${s} can't ${tun}.`, `${s} cannot ${tun}.`); }
+  return { typ: "karte", regel, name, gesicht, emo, hat: kann, accept: acc, satz: true, ctx: { s: name, p, k: p === "they" ? "pl" : "3", tun },
+    titel: "Was kann die Person – und was nicht? Schreib den ganzen Satz.", beispiel: "Tom 🏊 ✓ → Tom can swim. · Lena 🎸 ✗ → Lena can't play the guitar.", unter: de,
+    kern: kann ? ["can"] : ["can't", "cannot"], erklaer: `Richtig: <b>${esc(acc[0])}</b>` };
+}
+function tierWahl(regel, kann) {
+  const [tiere, emo, ja, nein] = pick(TIER_KANN), tun = pick(kann ? ja : nein);
+  return wahl(regel, `${tiere} ___ ${tun}.`, kann ? "can" : "can't", kann ? ["can't", "cans"] : ["can", "doesn't can"], `${emo} ${tiere} <b>${kann ? "can" : "can't"}</b> ${tun}.`, { satzLuecke: true, emoji: emo });
+}
+GEN["can.pos"] = () => {
+  const r = Math.random();
+  if (r < 0.35) return canKarte("can.pos", true);
+  if (r < 0.55) return tierWahl("can.pos", true);
+  const [name, , p] = pick(CAN_LEUTE.filter((x) => x[2] !== "they")), [emo, t, de] = pick(CAN_TUN), tun = tunMit(t, p);
+  if (r < 0.8) return wahl("can.pos", "Welcher Satz ist <b>richtig</b>?", `${name} can ${tun}.`, [`${name} cans ${tun}.`, `${name} can ${verbS(tun)}.`, `${name} can to ${tun}.`], `${esc(name)} <b>can</b> ${esc(tun)}. – kein -s, kein to`, { ctx: { tun } });
+  return { typ: "frei", regel: "can.pos", frage: "Sag es auf <b>Englisch</b>:", quelle: `${emo} ${name} kann ${de}.`, accept: [`${name} can ${tun}.`, `${cap(p)} can ${tun}.`], satz: true, kern: ["can"], ctx: { s: name, p, k: "3", tun }, erklaer: `Richtig: <b>${esc(name)} can ${esc(tun)}.</b>` };
+};
+GEN["can.neg"] = () => {
+  const r = Math.random();
+  if (r < 0.35) return canKarte("can.neg", false);
+  if (r < 0.55) return tierWahl("can.neg", false);
+  const [name, , p] = pick(CAN_LEUTE.filter((x) => x[2] !== "they")), [, t] = pick(CAN_TUN), tun = tunMit(t, p);
+  if (r < 0.8) return { typ: "frei", regel: "can.neg", frage: "Mach den Satz <b>negativ</b>:", quelle: `${name} can ${tun}.`, accept: [`${name} can't ${tun}.`, `${name} cannot ${tun}.`], satz: true, kern: ["can't", "cannot"], ctx: { s: name, p, k: "3", tun }, erklaer: `Richtig: <b>${esc(name)} can't ${esc(tun)}.</b>` };
+  return wahl("can.neg", "Welcher Satz ist <b>richtig</b>?", `${name} can't ${tun}.`, [`${name} doesn't can ${tun}.`, `${name} can't ${verbS(tun)}.`, `${name} not can ${tun}.`], `${esc(name)} <b>can't</b> ${esc(tun)}.`, { ctx: { tun } });
+};
+GEN["can.frage"] = () => {
+  const [name, gesicht, p] = pick(CAN_LEUTE), [emo, t] = pick(CAN_TUN), tun = tunMit(t, p), r = Math.random(), frage = `Can ${name} ${tun}?`;
+  if (r < 0.45) {
+    const ja = Math.random() < 0.5, acc = ja ? [`Yes, ${p} can.`] : [`No, ${p} can't.`, `No, ${p} cannot.`];
+    return { typ: "kurz2", regel: "can.frage", bildHtml: `<div class="bildzeile">${figur(gesicht, name)}<div class="pfeil">→</div>${figur(emo)}<div class="haken ${ja ? "ja" : "nein"}">${ja ? "✓" : "✗"}</div></div>`,
+      frage, accept: acc, ja, beispiel: "Can Tom swim? 🏊 ✓ → Yes, he can. · ✗ → No, he can't.", ctx: { s: name, p, k: p === "they" ? "pl" : "3", tun }, erklaer: `Richtig: <b>${esc(acc[0])}</b>` };
+  }
+  if (r < 0.7) return { typ: "frei", regel: "can.frage", frage: "Mach eine <b>Frage</b> daraus:", quelle: `${name} can ${tun}.`, accept: [frage], satz: true, kern: ["can"], anfang: true, ctx: { s: name, p, tun }, erklaer: `Richtig: <b>${esc(frage)}</b>` };
+  if (r < 0.85) return { typ: "ordnen", regel: "can.frage", ziel: frage, erklaer: REGELN["can.frage"].name };
+  return wahl("can.frage", "Welche Frage ist <b>richtig</b>?", frage, [`Does ${name} can ${tun}?`, `Can ${name} ${verbS(tun)}?`, `${name} can ${tun}?`], `<b>Can</b> + Person + Grundform: ${esc(frage)}`, { ctx: { tun } });
+};
+
+// ---------- Zahlen bis 100 ----------
+GEN["num.hundert"] = () => { const n = Math.random() < 0.3 ? pick([40, 50, 60, 70, 80, 90, 100]) : 31 + Math.floor(Math.random() * 69); return zahlAufgabe("num.hundert", n); };
+GEN["num.lesen"] = () => {
+  const n = Math.random() < 0.5 ? pick([12, 13, 20, 30, 15, 18, 19, 40, 14, 50, 80, 90, 100, 3, 2]) : Math.floor(Math.random() * 101);
+  return { typ: "frei", regel: "num.lesen", frage: "Schreib die Zahl als <b>Ziffer</b>:", quelle: ZAHLEN[n], accept: [String(n)], satz: false, erklaer: `${ZAHLEN[n]} = <b>${n}</b>` };
+};
+
+// ---------- Fehler erkennen (neue Regeln) ----------
+function fehlerHinweis2(regel, eingabe, ctx, e) {
+  const wert = norm(ctx.wert !== undefined ? ctx.wert : eingabe).toLowerCase();
+  if (regel.startsWith("poss.")) {
+    if (wert === "it's" && ctx.w === "its") return "<b>it's</b> heißt <i>it is</i>. Gehört es dem Tier oder Ding: <b>its</b> – ohne Apostroph.";
+    if ((wert === "there" || wert === "they're") && ctx.w === "their") return "<b>there</b> heißt <i>dort</i>, <b>they're</b> = they are. Gehört es ihnen: <b>their</b>.";
+    if (wert === "you're" && ctx.w === "your") return "<b>you're</b> = you are. Gehört es dir: <b>your</b>.";
+    if (["i", "me", "you", "he", "him", "she", "it", "we", "us", "they", "them"].includes(wert)) return `<b>${esc(wert)}</b> ist das Fürwort (wer?). Hier fragt man: <b>wem gehört es?</b> → <b>${ctx.w}</b>.`;
+    if (Object.values(POSS).includes(wert) && wert !== ctx.w && ctx.s) return possGrund(ctx);
+  }
+  if (regel.startsWith("there.")) {
+    if (/ there is (two|three|four|five|six|\d)/.test(e) || / there's (two|three|four|five|six|\d)/.test(e)) return "Mehrere → <b>There are</b>.";
+    if (/ there are an? /.test(e)) return "Nur eins → <b>There is</b>.";
+    if (ctx.pl && ctx.sg !== ctx.pl && ctx.n > 1 && new RegExp(` (${ctx.sg}s|${ctx.sg}es|${ctx.pl}s) `).test(e)) return `<b>${ctx.sg}</b> ist eine Ausnahme: <b>${ctx.pl}</b>.`;
+    if (/ there aren't (two|three|four|\d)/.test(e)) return "Verneint sagt man: <b>There aren't any</b> …";
+    if (regel === "there.frage" && ctx.ja !== undefined) {
+      if (/^ yes, there's/.test(e)) return "Bei <b>Yes</b> keine Kurzform: <b>Yes, there is.</b>";
+      if (ctx.ja === true && /^ no/.test(e)) return "Schau dir das Bild genau an – das gibt es dort!";
+      if (ctx.ja === false && /^ yes/.test(e)) return "Schau dir das Bild genau an – das gibt es dort nicht.";
+      if (ctx.mehr && / (is|isn't) /.test(e)) return "Die Frage ist <b>Are there …?</b> → <b>Yes, there are.</b> / <b>No, there aren't.</b>";
+      if (!ctx.mehr && / (are|aren't) /.test(e)) return "Die Frage ist <b>Is there …?</b> → <b>Yes, there is.</b> / <b>No, there isn't.</b>";
+      if (!/ there /.test(e)) return "In die Kurzantwort gehört <b>there</b>: Yes, <b>there</b> is.";
+    }
+  }
+  if (regel === "have.frage") {
+    if (/^ (do|does) /.test(e)) return "Bei <b>have got</b> braucht man kein do: <b>Has</b> she <b>got</b> …?";
+    if (!/ got /.test(e)) return "Das <b>got</b> gehört dazu: Has she <b>got</b> …?";
+    if (ctx.k === "3" && /^ have /.test(e)) return `<b>${esc(ctx.s)}</b> = ${ctx.p} → <b>Has</b> … got?`;
+    if (ctx.k && ctx.k !== "3" && /^ has /.test(e)) return `<b>${esc(ctx.s)}</b> = ${ctx.p} → <b>Have</b> … got?`;
+    if (!/^ (has|have) /.test(e)) return "Bei der Frage kommt <b>Have / Has</b> an den Anfang.";
+  }
+  if (regel === "have.antwort") {
+    if (/ got /.test(e)) return "In der Kurzantwort steht <b>kein got</b>: Yes, she has.";
+    if (/^ yes, \w+'s /.test(e)) return "Bei <b>Yes</b> keine Kurzform: <b>Yes, she has.</b>";
+    if (ctx.ja === true && /^ no/.test(e)) return "Schau dir das Bild genau an – es stimmt (✓)!";
+    if (ctx.ja === false && /^ yes/.test(e)) return "Schau dir das Bild genau an – es stimmt nicht (✗).";
+    if (ctx.k === "3" && / (have|haven't) /.test(e)) return `<b>${esc(ctx.s)}</b> = ${ctx.p} → <b>has</b> / <b>hasn't</b>.`;
+    if (ctx.k === "pl" && / (has|hasn't) /.test(e)) return `<b>${esc(ctx.s)}</b> = ${ctx.p} → <b>have</b> / <b>haven't</b>.`;
+    if (ctx.p && !new RegExp(" " + ctx.p + " ").test(e)) return `In der Kurzantwort steht das Fürwort: <b>${ctx.p}</b> (${esc(ctx.s)} = ${ctx.p}).`;
+  }
+  if (regel.startsWith("can.")) {
+    if (/ cans /.test(e)) return "<b>can</b> bekommt nie ein -s.";
+    if (/ can(?:'t|not)? to /.test(e)) return "Nach <b>can</b> kommt kein <b>to</b>.";
+    if (/ (don't|doesn't|do not|does not) can /.test(e) || / not can /.test(e)) return "Verneint heißt es <b>can't</b> oder <b>cannot</b>.";
+    if (/^ (do|does) /.test(e)) return "Bei <b>can</b> braucht man kein do: <b>Can</b> she swim?";
+    if (ctx.tun) { const v = ctx.tun.split(" ")[0], vs = verbS(v); if (new RegExp(` ${vs} `).test(e)) return `Nach <b>can</b> steht die Grundform: <b>${v}</b> – ohne -s.`; }
+    if (/ can not /.test(e)) return "<b>cannot</b> schreibt man in einem Wort.";
+    if (regel === "can.frage" && ctx.ja !== undefined) {
+      if (/^ (yes|no), \w+ can(?:'t|not)? \w/.test(e)) return "Kurzantwort heißt: nur <b>Yes, she can.</b> / <b>No, she can't.</b>";
+      if (ctx.ja === true && /^ no/.test(e)) return "Schau dir das Bild genau an – es stimmt (✓)!";
+      if (ctx.ja === false && /^ yes/.test(e)) return "Schau dir das Bild genau an – es stimmt nicht (✗).";
+      if (ctx.p && !new RegExp(" " + ctx.p + " ").test(e)) return `In der Kurzantwort steht das Fürwort: <b>${ctx.p}</b> (${esc(ctx.s)} = ${ctx.p}).`;
+    }
+    if (ctx.tun && /\b(my|his|her|their|your|our)\b/.test(ctx.tun)) { const soll = ctx.tun.match(/\b(my|his|her|their|your|our)\b/)[1]; const ist = e.match(/ (my|his|her|their|your|our|its) /); if (ist && ist[1] !== soll) return `<b>${esc(ctx.s)}</b> = ${ctx.p} → <b>${soll}</b> hands / head / ears …`; }
+  }
+  return "";
+}
+
+// ---------- Renderer ----------
+RENDER.kurz2 = (a, t) => {
+  t.ctx = { ...t.ctx, ja: t.ja };
+  a.insertAdjacentHTML("beforeend", `<div class="frage">Schau dir das Bild an und antworte mit einer <b>Kurzantwort</b>.</div>${t.beispiel ? `<div class="beispiel">Beispiel: ${esc(t.beispiel)}</div>` : ""}
+   ${t.bildHtml}<div class="quelle">${esc(t.frage)}</div>`);
+  satzEingabe(a, t, "Yes, … / No, …");
+};
+
+// =====================================================
+// LESEN und HÖREN – eine Aufgabe mit mehreren Teilen, Punkte wie bei der Schularbeit
+// =====================================================
+const textObj = (id) => { const [art, k] = id.split(":"); return { art, T: (art === "lesen" ? LESETEXTE : HOERTEXTE).find((x) => x.id === k) }; };
+function textAufgabe(id) { const { art, T } = textObj(id); return { typ: "text", regel: id, art, T }; }
+const punkteVon = (T) => T.tf.length + T.luecken.length + T.fragen.length;
+function antwortPasst(eingabe, muss) {
+  const e = " " + norm(eingabe).toLowerCase().replace(/[.,!?;:"]/g, " ").replace(/\s+/g, " ") + " ";
+  return muss.every((gruppe) => gruppe.some((w) => e.includes(" " + w.toLowerCase() + " ")));
+}
+RENDER.text = (a, t) => {
+  const T = t.T, hoeren = t.art === "hoeren";
+  a.insertAdjacentHTML("beforeend", `<div class="frage">${T.icon} ${hoeren ? "Listening" : "Reading"}: <b>${esc(T.titel)}</b></div>
+   ${hoeren ? `<div class="spieler"><div class="hinweis">${SES.test ? "Du kannst den Text <b>zweimal</b> anhören – wie bei der Schularbeit." : "Hör dir den Text an. Du kannst ihn so oft anhören, wie du willst."}</div>
+      <div class="btns"><button class="pri" id="play">▶ Anhören</button><button id="slow">🐢 Langsamer</button><button id="stop">⏹ Stopp</button></div><div class="playstand" id="pstand"></div></div>`
+    : `<div class="lesetext">${T.text.split("\n").map((p) => `<p>${esc(p)}</p>`).join("")}</div>`}
+   <h3 class="teil">1 · True or false?</h3><div class="tfliste">${T.tf.map(([s], i) => `<div class="tfzeile" data-i="${i}"><span>${i + 1}. ${esc(s)}</span><span class="tfbtns"><button data-v="1">T</button><button data-v="0">F</button></span></div>`).join("")}</div>
+   <h3 class="teil">2 · Fill in the words.</h3><div class="lliste">${T.luecken.map(([s, acc], i) => `<div class="lzeile">${i + 1}. ${esc(s).replace("___", feld("", Math.max(...acc.map((x) => x.length)) + 4).replace('class="luecke"', `class="luecke tl" data-i="${i}"`))}</div>`).join("")}</div>
+   <h3 class="teil">3 · Answer the questions.</h3><div class="fliste">${T.fragen.map(([q], i) => `<div class="fzeile"><div>${i + 1}. ${esc(q)}</div>${feld("Antworte auf Englisch …", 40).replace('class="luecke"', `class="luecke lang tf2" data-i="${i}"`)}</div>`).join("")}</div>
+   <div class="btns"><button class="pri" id="tpruef">Prüfen</button></div>`);
+  $$(".tfzeile", a).forEach((z) => $$("button", z).forEach((b) => b.onclick = () => { $$("button", z).forEach((x) => x.classList.remove("gew")); b.classList.add("gew"); }));
+  if (hoeren) hoerSpieler(a, T, SES.test ? 2 : 0);
+  $("#tpruef", a).onclick = () => {
+    if (hoeren) sprichStopp();
+    let g = 0; const m = punkteVon(T);
+    $$(".tfzeile", a).forEach((z) => { const i = +z.dataset.i, gew = $("button.gew", z), ok = gew && (gew.dataset.v === "1") === T.tf[i][1]; if (ok) g++;
+      z.classList.add(ok ? "ok" : "bad"); if (!ok) z.insertAdjacentHTML("beforeend", `<div class="lsg">Richtig: <b>${T.tf[i][1] ? "True" : "False"}</b></div>`); });
+    $$("input.tl", a).forEach((inp) => { const i = +inp.dataset.i, r = pruefe(inp.value, T.luecken[i][1], false), ok = r.res !== "falsch"; if (ok) g++;
+      inp.classList.add(r.res === "ok" ? "ok" : ok ? "fast" : "bad"); if (r.res !== "ok") inp.parentElement.insertAdjacentHTML("beforeend", `<div class="lsg">${ok ? "Fast – schreib genau so:" : "Richtig:"} <b>${esc(T.luecken[i][1][0])}</b></div>`); });
+    $$("input.tf2", a).forEach((inp) => { const i = +inp.dataset.i, [, muss, muster] = T.fragen[i], ok = antwortPasst(inp.value, muss); if (ok) g++;
+      inp.classList.add(ok ? "ok" : "bad"); inp.parentElement.insertAdjacentHTML("beforeend", `<div class="lsg">${ok ? "Gut! So könnte man es auch schreiben:" : "Zum Beispiel:"} <b>${esc(muster)}</b></div>`); });
+    const res = g === m ? "ok" : g / m >= 0.8 ? "fast" : "falsch";
+    const skript = hoeren ? `<details class="skript"><summary>📄 Text zum Mitlesen</summary>${T.zeilen.map(([s, z]) => `<p><b>${esc(T.sprecher[s])}:</b> ${esc(z)}</p>`).join("")}</details>` : "";
+    antwort(res, `<b>${g} von ${m} Punkten.</b> ${g === m ? "Alles richtig!" : "Schau dir oben an, was falsch war."}${skript}`, "", { g, m });
+    $$("#aufgabe .tfbtns button").forEach((b) => b.disabled = true);
+  };
+};
+
+// ---------- Vorlesen (britische Stimme) ----------
+let STIMMEN = [];
+function ladeStimmen() { try { STIMMEN = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang)); } catch (e) { STIMMEN = []; } }
+if (window.speechSynthesis) { ladeStimmen(); try { speechSynthesis.addEventListener("voiceschanged", ladeStimmen); } catch (e) { } }
+const W_STIMME = /kate|serena|stephanie|martha|libby|sonia|female|fiona|moira|karen|tessa|samantha|victoria|susan|hazel|amy|emma|olivia|catherine|flo|sandy|shelley/i;
+const M_STIMME = /daniel|arthur|oliver|\bmale\b|thomas|george|ryan|rishi|aaron|fred|alex|eddy|reed|rocko|grandpa/i;
+const W_PERSON = /^(mum|mia|miss baker|kate|tamara|sue|lena|emma|lucy|sophie)$/i;
+function stimme(weiblich) {
+  const gb = STIMMEN.filter((v) => /en[-_]gb/i.test(v.lang)), pool = gb.length ? gb : STIMMEN;
+  const passt = pool.filter((v) => weiblich ? W_STIMME.test(v.name) && !M_STIMME.test(v.name) : M_STIMME.test(v.name));
+  const wahl = passt.length ? passt : pool;
+  return wahl.find((v) => v.localService) || wahl[0] || null;
+}
+function sprichStopp() { try { speechSynthesis.cancel(); } catch (e) { } }
+function hoerSpieler(a, T, max) {
+  let gespielt = 0;
+  const stand = $("#pstand", a);
+  if (!window.speechSynthesis) { stand.innerHTML = `⚠️ Dieses Gerät kann nicht vorlesen. Bitte Mama oder Papa, dir den Text vorzulesen: <details><summary>Text für Erwachsene</summary>${T.zeilen.map(([s, z]) => `<p><b>${esc(T.sprecher[s])}:</b> ${esc(z)}</p>`).join("")}</details>`; $$(".spieler button", a).forEach((b) => b.disabled = true); return; }
+  const spiel = (rate) => {
+    if (max && gespielt >= max) { stand.textContent = "Du hast den Text schon zweimal gehört – jetzt beantworte die Fragen."; return; }
+    sprichStopp(); ladeStimmen(); gespielt++;
+    if (!STIMMEN.length) stand.innerHTML = "⚠️ Keine englische Stimme gefunden – das Gerät liest vielleicht mit deutscher Aussprache vor.";
+    T.zeilen.forEach(([s, z], i) => {
+      const u = new SpeechSynthesisUtterance(z), w = W_PERSON.test(T.sprecher[s]), v = stimme(w);
+      if (v) u.voice = v; u.lang = v ? v.lang : "en-GB"; u.rate = rate; u.pitch = /^(ben|mia|sam)$/i.test(T.sprecher[s]) ? 1.25 : 1;
+      u.onstart = () => { if (STIMMEN.length) stand.textContent = `🔊 ${T.sprecher[s]} spricht … (${i + 1} von ${T.zeilen.length})${max ? ` · ${gespielt}. Mal` : ""}`; };
+      if (i === T.zeilen.length - 1) u.onend = () => { stand.textContent = max ? (gespielt < max ? "Fertig. Du kannst ihn noch einmal anhören." : "Fertig. Jetzt beantworte die Fragen.") : "Fertig. Du kannst ihn noch einmal anhören."; };
+      speechSynthesis.speak(u);
+    });
+  };
+  $("#play", a).onclick = () => spiel(0.9);
+  $("#slow", a).onclick = () => spiel(0.7);
+  $("#stop", a).onclick = () => { sprichStopp(); stand.textContent = "Gestoppt."; };
+}
+
+// =====================================================
+// SCHREIBEN – ca. 80 Wörter, Rückmeldung wie eine geduldige Lehrerin
+// =====================================================
+const GRUNDWOERTER = `a an the and or but because so too also very really not no yes i me my mine you your he him his she her it its we us our they them their this that these those there here
+is are am was were be have has had got do does don't doesn't can can't cannot isn't aren't haven't hasn't i'm you're he's she's it's we're they're i've you've we've they've
+what where when why who how many much old with of in on at to from for about after before under behind next front into up down out like love hate play plays go goes come see look make get help
+read write sing dance swim climb walk run jump talk speak listen eat drink sleep watch ride cook draw paint visit meet live lives likes loves has favourite best good bad nice big small little long short tall new
+great fantastic cool funny friend friends mum dad mother father brother sister grandma grandpa family school class classroom teacher home house room bed garden park street city lots lot some any every all
+one two three four five six seven eight nine ten first then today tomorrow week weekend day days morning afternoon evening night name years old boy girl boys girls children child people man woman
+english german maths art music sport football tennis piano guitar drums lessons lesson homework test cat cats dog dogs pet pets bike computer tv lamp plant plants picture pictures wall walls clock
+cupboard shelf door window chair chairs table desk desks book books bag pencil pen ruler things thing everything nothing something often always sometimes usually well hard fast together only other`;
+let WOERTER = null;
+function woerterbuch() {
+  if (WOERTER) return WOERTER;
+  const q = [GRUNDWOERTER, ...VOK.map((v) => v.en + " " + v.satz), ...LESETEXTE.map((t) => t.text), ...HOERTEXTE.flatMap((h) => h.zeilen.map((z) => z[1])), ...SCHREIB.map((s) => s.muster + " " + s.tipps.join(" ")),
+    ...IMP_POS, ...IMP_NEG, ...CAN_TUN.map((c) => c[1]), ...BE_PRAED, ...HAVE_OBJ, ...PLURAL.flat(), ...ZAHLEN, ...THERE_DINGE.flatMap((t) => [t[1], t[2], ...t[3]]), ...TIER_KANN.flatMap((t) => [t[0], ...t[2], ...t[3]])];
+  WOERTER = new Set(q.join(" ").toLowerCase().replace(/’/g, "'").match(/[a-z]+(?:'[a-z]+)?/g));
+  return WOERTER;
+}
+const TAGE = "monday|tuesday|wednesday|thursday|friday|saturday|sunday";
+const S_FEHLER = [
+  [/(^|[.!?]\s+)([a-z][a-z']*)/g, (m) => `„${m[2]}“ – am Satzanfang schreibt man groß.`],
+  [/(?:^|[^A-Za-z'])(i)(?=[\s'.,!?]|$)/g, () => "„i“ – <b>I</b> (ich) schreibt man im Englischen immer groß."],
+  [new RegExp(`\\b(${TAGE})\\b`, "g"), (m) => `„${m[1]}“ – Wochentage schreibt man im Englischen groß: <b>${cap(m[1])}</b>.`],
+  [/\b(english|german|austria|vienna|london|england)\b/g, (m) => `„${m[1]}“ – Sprachen, Länder und Städte schreibt man groß: <b>${cap(m[1])}</b>.`],
+  [/\b(he|she|it) have\b/gi, (m) => `„${m[0]}“ – he / she / it → <b>has</b> (got).`],
+  [/\b(?!(?:They|We|You|I|There|It|He|She)\b)([A-Z][a-z]+|[Mm]y (?:brother|sister|mum|dad|friend|uncle|teacher|grandma|grandpa|cat|dog)) (have|haven't) got\b/g, (m, t) => /\band $/i.test(t.slice(0, m.index)) ? null : `„${m[0]}“ – eine Person → <b>${m[2] === "have" ? "has" : "hasn't"} got</b>.`],
+  [/\b(i|you|we|they) has\b/gi, (m) => `„${m[0]}“ – I / you / we / they → <b>have</b> (got).`],
+  [/\b(he|she|it) are\b/gi, (m) => `„${m[0]}“ – he / she / it → <b>is</b>.`],
+  [/\b(you|we|they) is\b/gi, (m) => `„${m[0]}“ – you / we / they → <b>are</b>.`],
+  [/\bi (is|are)\b/gi, (m) => `„${m[0]}“ – I → <b>am</b> (I'm).`],
+  [/\b(?:i|you|he|she|it|we|they) cans\b/gi, (m) => `„${m[0]}“ – <b>can</b> bekommt nie ein -s.`],
+  [/\bcan(?:'t|not)? to\b/gi, (m) => `„${m[0]}“ – nach can kommt kein <b>to</b>.`],
+  [/\b(?:don't|doesn't|do not|does not) can\b/gi, (m) => `„${m[0]}“ – verneint heißt es <b>can't</b> / <b>cannot</b>.`],
+  [/\bcan(?:'t|not)? (plays|sings|dances|swims|climbs|walks|runs|jumps|juggles|stands|touches|wiggles|rides|draws|reads|writes|speaks|talks|cooks|carries|drinks)\b/gi, (m) => `„${m[0]}“ – nach can steht die Grundform: <b>${m[1].replace(/(ch|sh|s|x)es$/, "$1").replace(/s$/, "")}</b>.`],
+  [/\bthere(?: is|'s) (two|three|four|five|six|seven|eight|nine|ten|\d+|many|lots)\b/gi, (m) => `„${m[0]}“ – bei mehreren: <b>there are</b>.`],
+  [/\bthere are (a|an|one)\b/gi, (m) => `„${m[0]}“ – bei einem: <b>there is</b>.`],
+  [/\b(childs|childrens|mouses|mices|foots|feets|tooths|teeths|mans|womans|sheeps|fishs|persons)\b/gi, (m) => `„${m[0]}“ – Ausnahme! Richtig: <b>${({ childs: "children", childrens: "children", mouses: "mice", mices: "mice", foots: "feet", feets: "feet", tooths: "teeth", teeths: "teeth", mans: "men", womans: "women", sheeps: "sheep", fishs: "fish", persons: "people" })[m[0].toLowerCase()]}</b>.`],
+  [/\b(?:don't|doesn't) have got\b/gi, (m) => `„${m[0]}“ – verneint: <b>haven't got</b> / <b>hasn't got</b>.`],
+  [/\bit's (name|tail|ears|eyes|legs|nose|head|wings|neck|door|colour)\b/gi, (m) => `„${m[0]}“ – gehört es dem Tier/Ding: <b>its</b> ${m[1]} (ohne Apostroph).`],
+  [/\btheir (is|are)\b/gi, (m) => `„${m[0]}“ – „es gibt“ heißt <b>there</b> ${m[1]}.`],
+  [/\ba (apple|orange|elephant|egg|umbrella|old|exercise)\b/gi, (m) => `„${m[0]}“ – vor a, e, i, o, u: <b>an</b> ${m[1]}.`],
+];
+function textPruefen(text, A) {
+  const woerter = text.match(/[A-Za-z][A-Za-z'’-]*/g) || [], n = woerter.length;
+  const checks = A.check.map(([was, re, min]) => { const k = (text.match(new RegExp(re.source, re.flags)) || []).length; return { was, ok: k >= min, k, min }; });
+  const fehler = [];
+  for (const [re, msg] of S_FEHLER) { const r = new RegExp(re.source, re.flags); let m; while ((m = r.exec(text)) && fehler.length < 10) { const f = msg(m, text); if (f) fehler.push(f); if (!r.global) break; } }
+  const wb = woerterbuch(), tipp = [];
+  const satzStart = new Set(); text.replace(/(^|[.!?]\s+)([A-Za-z]+)/g, (x, a, w) => satzStart.add(w));
+  for (const w0 of new Set(woerter)) {
+    const w = w0.replace(/’/g, "'").replace(/-$/, "");
+    if (/^[A-Z]/.test(w) && !satzStart.has(w)) continue; // Namen
+    const k = w.toLowerCase(); if (k.length < 3 || wb.has(k)) continue;
+    if ([k.replace(/s$/, ""), k.replace(/es$/, ""), k.replace(/ing$/, ""), k.replace(/ing$/, "e"), k.replace(/ed$/, ""), k.replace(/'s$/, "")].some((x) => wb.has(x))) continue;
+    // bei Gleichstand das längere Wort (Kinder vergessen eher einen Buchstaben, als dass sie einen zu viel schreiben)
+    let best = null, bd = 9; for (const x of wb) { if (Math.abs(x.length - k.length) > 2) continue; const d = lev(k, x) - (x.length > k.length ? 0.1 : 0); if (d < bd) { bd = d; best = x; } }
+    bd = Math.ceil(bd);
+    if (best && bd <= (k.length <= 5 ? 1 : 2)) tipp.push([w, best]);
+  }
+  return { n, checks, fehler: [...new Set(fehler)], tipp: tipp.slice(0, 8) };
+}
+function piratenBild(bild) {
+  return `<div class="piraten">${bild.map(([name, gesicht, dinge]) => `<div class="pirat"><div class="emo-gross">${gesicht}</div><div class="fname">${esc(name)}</div>
+    <div class="pdinge">${dinge.map(([e, w, ja]) => `<span class="pding ${ja ? "ja" : "nein"}" title="${esc(w)}">${e}<b>${ja ? "✓" : "✗"}</b></span>`).join("")}</div></div>`).join("")}</div>`;
+}
+function schreibListe() {
+  zeige(`<div class="leiste"><button class="zurueck" data-go="home">← Übersicht</button><h2>✍️ Writing – etwa 80 Wörter</h2></div>
+   <p class="hinweis">Bei der Schularbeit schreibst du einen Text mit etwa 80 Wörtern. Such dir ein Thema aus. Die App zählt deine Wörter, prüft die wichtigsten Regeln und zeigt dir am Ende einen Mustertext.</p>
+   <div class="grid2">${SCHREIB.map((A) => `<div class="karte-box"><div class="kopf"><span class="ico">${A.icon}</span><div><div class="kt">${esc(A.titel)}${S.r["s:" + A.id] ? " ✅" : ""}</div><div class="ks">${esc(A.auftrag)}</div></div></div>
+     <div class="btns"><button class="pri" data-go="schreib:${A.id}">${(S.txt || {})[A.id] ? "Weiterschreiben" : "Schreiben"}</button></div></div>`).join("")}</div>`);
+}
+function schreibSeite(id) {
+  const A = SCHREIB.find((x) => x.id === id); S.txt = S.txt || {};
+  zeige(`<div class="leiste"><button class="zurueck" data-go="schreiben">← Themen</button><h2>${A.icon} ${esc(A.titel)}</h2></div>
+   <div class="auftrag">${esc(A.auftrag)} <b>Schreib etwa 80 Wörter.</b></div>
+   ${A.bild ? piratenBild(A.bild) : ""}
+   <div class="tipps"><b>Diese Wendungen helfen dir:</b> ${A.tipps.map((x) => `<span class="chip">${esc(x)}</span>`).join(" ")}</div>
+   <div class="checkvorab"><b>Darauf achtet die Lehrerin:</b><ul>${A.check.map(([w]) => `<li>${w}</li>`).join("")}<li>Satzanfang groß, Punkt am Satzende</li></ul></div>
+   <textarea id="txt" class="schreibfeld" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Schreib hier deinen Text auf Englisch …">${esc(S.txt[id] || "")}</textarea>
+   <div class="wz" id="wz"></div>
+   <div class="btns"><button class="pri" id="tpr">Text prüfen</button><button id="tmu" ${S.txt[id + ":geprueft"] ? "" : "disabled"}>Mustertext zeigen</button></div>
+   <div id="trueck"></div><div id="tmbox"></div>
+   <p class="hinweis">✍️ Schreib den Text danach auch <b>mit der Hand</b> ins Heft – bei der Schularbeit schreibst du ja auch mit der Hand. Und zeig ihn Mama oder Papa: Die App findet viele Fehler, aber nicht alle.</p>`);
+  const ta = $("#txt"), wz = $("#wz");
+  const zaehle = () => { const n = (ta.value.match(/[A-Za-z][A-Za-z'’-]*/g) || []).length; wz.innerHTML = `<b>${anzahl(n, "Wort", "Wörter")}</b> · Ziel: etwa 80 ${n >= 70 && n <= 110 ? "✅" : n > 110 ? "– das reicht, du kannst aufhören" : `– noch etwa ${80 - n}`}`; wz.className = "wz " + (n >= 70 && n <= 110 ? "gut" : ""); };
+  let tm; ta.oninput = () => { zaehle(); clearTimeout(tm); tm = setTimeout(() => { S.txt[id] = ta.value; save(); }, 400); };
+  zaehle(); setTimeout(() => ta.focus(), 50);
+  $("#tpr").onclick = () => {
+    S.txt[id] = ta.value; S.txt[id + ":geprueft"] = 1; save();
+    const r = textPruefen(ta.value, A), alleOk = r.checks.every((c) => c.ok) && r.n >= 70 && !r.fehler.length;
+    if (r.n >= 60 && r.checks.every((c) => c.ok)) { S.r["s:" + id] = { s: 1, ok: 1, w: 0, t: Date.now() }; save(); }
+    $("#trueck").innerHTML = `<div class="rueck ${alleOk ? "gut" : ""}"><h3>${alleOk ? "🌟 Super Text!" : "Deine Rückmeldung"}</h3>
+      <div class="rz">${r.n >= 70 && r.n <= 110 ? "✅" : "⚠️"} <b>${anzahl(r.n, "Wort", "Wörter")}</b>${r.n < 70 ? " – schreib noch ein paar Sätze dazu." : r.n > 110 ? " – etwas zu lang, aber das ist nicht schlimm." : ""}</div>
+      ${r.checks.map((c) => `<div class="rz">${c.ok ? "✅" : "⬜"} ${c.was}${c.ok ? "" : ` <span class="klein">(bis jetzt ${c.k})</span>`}</div>`).join("")}
+      ${r.fehler.length ? `<h4>Das solltest du verbessern:</h4><ul>${r.fehler.map((f) => `<li>${f}</li>`).join("")}</ul>` : `<div class="rz">✅ Keine typischen Grammatikfehler gefunden.</div>`}
+      ${r.tipp.length ? `<h4>Prüf die Schreibweise:</h4><ul>${r.tipp.map(([w, b]) => `<li>„${esc(w)}“ – meintest du <b>${esc(b)}</b>?</li>`).join("")}</ul>` : ""}
+      <p class="klein">Verbessere deinen Text und drück noch einmal auf „Text prüfen“.</p></div>`;
+    $("#tmu").disabled = false; $("#trueck").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (alleOk) konfetti();
+  };
+  $("#tmu").onclick = () => { $("#tmbox").innerHTML = `<div class="muster"><h3>So könnte der Text aussehen:</h3><p>${esc(A.muster)}</p><p class="klein">${(A.muster.match(/[A-Za-z][A-Za-z'’-]*/g) || []).length} Wörter</p></div>`; $("#tmu").disabled = true; };
+}
+function textListe(art) {
+  const L = art === "lesen" ? LESETEXTE : HOERTEXTE;
+  zeige(`<div class="leiste"><button class="zurueck" data-go="home">← Übersicht</button><h2>${art === "lesen" ? "📖 Reading" : "🎧 Listening"}</h2></div>
+   <p class="hinweis">${art === "lesen" ? "Lies den Text und mach die drei Teile: True or false, Fill in the words, Answer the questions." : "Die App liest dir den Text mit britischer Stimme vor. Hör gut zu und mach dann die drei Teile – wie bei der Hörübung in der Schule."}</p>
+   <div class="grid3">${L.map((T) => { const id = `${art}:${T.id}`, b = (S.tb || {})[id]; return `<button class="karte-btn" data-go="text:${id}"><span class="ico">${T.icon}</span><span class="kt">${esc(T.titel)}${sitzt(id) ? " ✅" : ""}</span><span class="ks">${b !== undefined ? `Bestes Ergebnis: ${b} von ${punkteVon(T)}` : `${punkteVon(T)} Punkte`}</span></button>`; }).join("")}</div>`);
+}
+
+// =====================================================
+// PROBESCHULARBEIT – Hören, Lesen, Vokabeln, Grammatik (wie die echte Schularbeit)
+// =====================================================
+function probetest() {
+  const T = [textAufgabe("hoeren:" + pick(HOERTEXTE).id), textAufgabe("lesen:" + pick(LESETEXTE).id)];
+  const de = shuffle(VOK.filter((v) => v.fett)).slice(0, 4), en = shuffle(VOK).filter((v) => !de.includes(v)).slice(0, 4);
+  T.push(...de.map((v) => vokAufgabe(vokId(v, "de"))), ...en.map((v) => vokAufgabe(vokId(v, "en"))));
+  const aus = (th, k) => shuffle(regelnVon(th)).slice(0, k);
+  const plan = [...aus("be", 1), ...aus("beq", 2), pick(["have.have", "have.has", "have.not"]), "have.frage", "have.antwort", "pl.irr", "pl.irr", pick(["pl.s", "pl.y", "pl.es"]),
+    ...aus("num", 2), ...aus("prep", 2), ...aus("imp", 1), ...aus("poss", 2), ...aus("there", 2), ...aus("can", 2)];
+  T.push(...plan.map(neueAufgabe));
+  return T;
+}
+
+// =====================================================
+// ÜBERSICHT
+// =====================================================
+const LERNPLAN = [
+  ["2026-11-29", "Sonntag", "Lernzettel: die neuen Regeln lesen (my · your …, there is / are, can). Dann je eine Runde „my · your · his“ und „there is / there are“."],
+  ["2026-11-30", "Montag", "Grammatik: „can / can't“ und „have got“ (mit Fragen). Vokabeln: Unit 5 und Word file 5. Ein Hörtext."],
+  ["2026-12-01", "Dienstag", "Plural (Ausnahmen!) und Numbers bis 100. Vokabeln: Unit 1, Unit 2, Word files 1 und 2. Schreiben: „My classroom“."],
+  ["2026-12-02", "Mittwoch", "Vokabeln: Unit 3, Unit 4, Word files 3 und 4, Colours. Ein Lesetext und ein Hörtext. Schreiben: „Two pirates“ oder „What can you do?“."],
+  ["2026-12-03", "Donnerstag", "Probeschularbeit. Danach „Das übst du am besten noch“. Schreiben: „My week“. Am Abend kurz den Lernzettel anschauen."],
+  ["2026-12-04", "Freitag früh", "Nur 10 Minuten „Das übst du am besten noch“. Good luck! 🍀"],
+];
+function home() {
+  SES = null; sprichStopp();
+  const t = tageBis();
+  const tt = t > 1 ? `Noch <b>${t} Tage</b> bis zur Schularbeit` : t === 1 ? `<b>Morgen</b> ist die Schularbeit!` : t === 0 ? `<b>Heute</b> ist die Schularbeit – good luck!` : `Die Schularbeit ist vorbei.`;
+  const heute = new Date(), heuteS = heute.toDateString(), runden = S.log.filter((l) => new Date(l.t).toDateString() === heuteS).length;
+  const iso = `${heute.getFullYear()}-${String(heute.getMonth() + 1).padStart(2, "0")}-${String(heute.getDate()).padStart(2, "0")}`;
+  const schwach = Object.keys(REGELN).filter((id) => S.r[id] && S.r[id].w > 0 && !sitzt(id)).sort((a, b) => (S.r[b].w - S.r[b].ok) - (S.r[a].w - S.r[a].ok)).slice(0, 3);
+  const schwerW = vokIds().filter((id) => S.r[id] && S.r[id].w > 0 && !sitzt(id)).length;
+  const fertigT = (L, art) => L.filter((T) => sitzt(`${art}:${T.id}`)).length;
+  zeige(`
+  <section class="hero"><div><h1>English 1C</h1><p class="datum">Schularbeit · Freitag, 4. Dezember 2026</p></div>
+   <div class="count">${tt}${runden ? `<div class="heute">Heute schon ${anzahl(runden, "Runde", "Runden")} geübt</div>` : ""}</div></section>
+  <details class="plan" ${LERNPLAN.some((z) => z[0] === iso) ? "open" : ""}><summary>📅 Lernplan bis zur Schularbeit</summary><table class="tab">
+   ${LERNPLAN.map(([d, tag, was]) => `<tr class="${d === iso ? "heute" : ""}"><td><b>${tag}</b>${d === iso ? " ← heute" : ""}</td><td>${was}</td></tr>`).join("")}</table></details>
+  ${schwach.length || schwerW ? `<div class="schwach"><b>Das übst du am besten noch:</b> ${schwach.map((id) => esc(REGELN[id].name)).join(" · ")}${schwach.length && schwerW ? " · " : ""}${schwerW ? anzahl(schwerW, "schwieriges Wort", "schwierige Wörter") : ""} <button class="pri klein" data-go="schwach">Üben</button></div>` : ""}
+  <h2>Vocabulary – Unit 1 bis 5, Word files, Colours</h2>
+  <p class="hinweis">Jedes Wort kommt in beide Richtungen dran: Deutsch → Englisch und Englisch → Deutsch.</p>
+  <div class="grid4">${GRUPPEN.map(([u, n, th]) => `<div class="karte-box"><div class="kopf"><span class="ico">${u < 10 ? "📗" : u === 16 ? "🎨" : "🖼️"}</span><div><div class="kt">${n}</div><div class="ks">${th} · ${anzahl(VOK.filter((v) => v.unit === u).length, "Wort", "Wörter")}</div></div></div>${balkenW(vokIds(u))}
+    <div class="btns"><button data-go="liste:${u}">Liste</button><button class="pri" data-go="vok:${u}">Üben</button></div></div>`).join("")}
+   <div class="karte-box gemischt"><div class="kopf"><span class="ico">🔀</span><div><div class="kt">Alles gemischt</div><div class="ks">12 Wörter aus allen Listen</div></div></div>${balkenW(vokIds())}
+    <div class="btns"><button class="pri" data-go="vok:0">Üben</button></div></div></div>
+  <h2>Grammar</h2>
+  <div class="grid3">${THEMEN.map((th) => `<button class="karte-btn" data-go="thema:${th.id}"><span class="ico">${th.icon}</span><span class="kt">${esc(th.name)}</span><span class="ks">${esc(th.sub)}</span>${balken(regelnVon(th.id))}</button>`).join("")}
+   <button class="karte-btn gemischt" data-go="mix"><span class="ico">🔀</span><span class="kt">Grammatik gemischt</span><span class="ks">12 Aufgaben aus allen Themen</span>${balken(Object.keys(REGELN))}</button></div>
+  <h2>Reading · Listening · Writing</h2>
+  <div class="grid3">
+   <button class="karte-btn" data-go="lesen"><span class="ico">📖</span><span class="kt">Reading</span><span class="ks">${LESETEXTE.length} Texte · True/False, Lücken, Fragen</span><div class="fzahl">${fertigT(LESETEXTE, "lesen")} von ${LESETEXTE.length} geschafft</div></button>
+   <button class="karte-btn" data-go="hoeren"><span class="ico">🎧</span><span class="kt">Listening</span><span class="ks">${HOERTEXTE.length} Hörtexte mit britischer Stimme</span><div class="fzahl">${fertigT(HOERTEXTE, "hoeren")} von ${HOERTEXTE.length} geschafft</div></button>
+   <button class="karte-btn" data-go="schreiben"><span class="ico">✍️</span><span class="kt">Writing</span><span class="ks">${SCHREIB.length} Themen · etwa 80 Wörter</span><div class="fzahl">${SCHREIB.filter((A) => S.r["s:" + A.id]).length} von ${SCHREIB.length} geschrieben</div></button>
+  </div>
+  <h2>Extra</h2>
+  <div class="grid2">
+   <div class="karte-box"><div class="kopf"><span class="ico">📒</span><div><div class="kt">Lernzettel</div><div class="ks">Alle Grammatikregeln auf einen Blick</div></div></div><div class="btns"><button class="pri" data-go="zettel">Ansehen</button></div></div>
+   <div class="karte-box test"><div class="kopf"><span class="ico">🎯</span><div><div class="kt">Probeschularbeit</div><div class="ks">Hören, Lesen, 8 Vokabeln, 20 Grammatik-Aufgaben – etwa 40 Minuten. Danach einen Text schreiben.</div></div></div><div class="btns"><button class="pri" data-go="probetest">Starten</button></div></div>
+  </div>
+  <footer><button class="link" data-go="ton">${S.ton ? "🔊 Ton an" : "🔈 Ton aus"}</button> · <button class="link" data-go="reset">Fortschritt löschen</button></footer>`);
+}
+const gruppeName = (u) => (GRUPPEN.find((g) => g[0] === u) || [u, `Unit ${u}`])[1];
+function geh2(a, b, c) {
+  if (a === "lesen" || a === "hoeren") { textListe(a); return true; }
+  if (a === "text") { const id = b + ":" + c; const f = () => starte(textObj(id).T.titel, [textAufgabe(id)], { nochmal: f, punkte: true }); f(); return true; }
+  if (a === "schreiben") { schreibListe(); return true; }
+  if (a === "schreib") { schreibSeite(b); return true; }
+  return false;
+}
+
 home();
 
 </script>
