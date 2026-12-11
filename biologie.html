@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bio-Test 1C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦴</text></svg>">
+<style>
+:root{--papier:#f6f2e9;--karte:#fffdf8;--tinte:#26323a;--leise:#6b7780;--teal:#2e7d32;--teal2:#e8f5e9;--orange:#e8822a;--orange2:#fdeedd;--rot:#c8453b;--rot2:#fbe7e5;--gruen:#2e8b57;--gruen2:#e3f4ea;--linie:#e3dccd;--r:16px}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--papier);color:var(--tinte);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+#main{max-width:1000px;margin:0 auto;padding:22px 18px 60px}
+h1{margin:0;font-size:1.9rem;letter-spacing:-.01em}
+h2{font-size:1.15rem;margin:30px 0 12px;color:var(--teal)}
+h3{margin:22px 0 8px}
+small{color:var(--leise);font-weight:400}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--linie);background:var(--karte);color:var(--tinte);border-radius:12px;padding:9px 16px;transition:transform .08s,background .15s,border-color .15s}
+button:hover:not(:disabled){border-color:var(--teal)}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{cursor:default}
+button.pri{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+button.pri:hover:not(:disabled){background:#2c3a8f}
+button.link{border:0;background:none;padding:2px 4px;color:var(--leise);text-decoration:underline}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,#2e7d32,#558b2f);color:#fff;border-radius:22px;padding:24px 26px}
+.hero .datum{margin:4px 0 0;opacity:.9}
+.count{background:rgba(255,255,255,.16);border-radius:14px;padding:12px 18px;font-size:1.15rem;text-align:right}
+.count .heute{font-size:.85rem;opacity:.9;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.karte-box,.karte-btn{background:var(--karte);border:1.5px solid var(--linie);border-radius:var(--r);padding:16px 18px}
+.karte-box.test{background:var(--orange2);border-color:#f3c9a0}
+.karte-btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}
+.karte-btn .ico{font-size:1.5rem}
+.kopf{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.kopf .ico{font-size:1.8rem}
+.kt{font-weight:700;font-size:1.05rem}
+.ks{color:var(--leise);font-size:.88rem}
+.fbar{height:8px;width:100%;background:#ece6d8;border-radius:5px;overflow:hidden;margin-top:10px}
+.fbar div{height:100%;background:var(--gruen);border-radius:5px;transition:width .4s}
+.fzahl{font-size:.8rem;color:var(--leise);margin-top:4px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btns.gross button{flex:1;padding:16px;font-size:1.05rem}
+footer{margin-top:40px;text-align:center;font-size:.9rem;color:var(--leise)}
+.leiste{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.leiste h2{margin:0;flex:1;color:var(--tinte);font-size:1.25rem}
+.zurueck{padding:7px 12px;font-size:.92rem}
+.stand{color:var(--leise);font-variant-numeric:tabular-nums}
+.pbar{height:7px;background:#ece6d8;border-radius:5px;overflow:hidden;margin-bottom:18px}
+.pbar div{height:100%;background:var(--orange);width:0;transition:width .35s}
+.hinweis{color:var(--leise);font-size:.93rem}
+.hinweis.inl{margin-left:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border-radius:999px;padding:8px 14px;display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--linie);background:var(--karte);cursor:pointer;font-size:.95rem}
+.chip.an{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+.chips.klein .chip{padding:5px 12px;font-size:.88rem}
+.aufgabe{background:var(--karte);border:1.5px solid var(--linie);border-radius:20px;padding:22px}
+.nochmal{display:inline-block;background:var(--orange2);color:#a3561a;border-radius:8px;padding:2px 10px;font-size:.85rem;margin-bottom:8px}
+.frage{font-size:1.3rem;font-weight:600;margin-bottom:14px}
+.frage.klein{font-size:1rem;font-weight:500;color:var(--leise);margin-bottom:6px}
+.def{font-size:1.35rem;font-weight:600;margin-bottom:16px}
+.sortwort{font-size:1.6rem;font-weight:700;margin:6px 0 18px;color:var(--teal)}
+.eing{display:flex;gap:10px;margin-top:16px}
+.eing input{flex:1;font:inherit;font-size:1.25rem;padding:11px 14px;border:2px solid var(--linie);border-radius:12px;background:#fff;outline:none}
+.eing input:focus,textarea:focus{border-color:var(--teal)}
+.eing.zahl input{max-width:200px}
+.eing select{font:inherit;font-size:1.1rem;border:2px solid var(--linie);border-radius:12px;padding:0 10px;background:#fff}
+.wackel{animation:wackel .35s}
+@keyframes wackel{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+textarea{width:100%;font:inherit;font-size:1.1rem;padding:12px 14px;border:2px solid var(--linie);border-radius:12px;resize:vertical;outline:none;background:#fff}
+.wahl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wahl.drei{grid-template-columns:repeat(3,1fr)}
+.wahl.ordnen{grid-template-columns:repeat(4,1fr)}
+@media(max-width:640px){.wahl,.wahl.drei,.wahl.ordnen{grid-template-columns:1fr}}
+.wahl button{text-align:left;padding:13px 15px;font-size:1.05rem;display:flex;gap:10px;align-items:center}
+.wahl.ordnen button{justify-content:center}
+.wahl .nr{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:7px;background:#efe9dc;color:var(--leise);font-size:.8rem}
+.wahl button.ok,.rosengitter button.ok{background:var(--gruen2);border-color:var(--gruen)}
+.wahl button.bad,.rosengitter button.bad{background:var(--rot2);border-color:var(--rot)}
+.wahl.ordnen button:disabled{opacity:.35}
+ol.reihe{min-height:10px;margin:0 0 14px;padding-left:26px;font-size:1.1rem}
+ol.reihe li.ok{color:var(--gruen)} ol.reihe li.bad{color:var(--rot)}
+.feedback{margin-top:16px;border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;animation:rein .2s}
+@keyframes rein{from{opacity:0;transform:translateY(6px)}}
+.feedback .fk{font-weight:700;font-size:1.15rem}
+.feedback .ft{grid-column:1}
+
+.feedback.ok{background:var(--gruen2);border:1.5px solid #a9d8bb}.feedback.ok .fk{color:var(--gruen)}
+.feedback.fast{background:var(--orange2);border:1.5px solid #f3c9a0}.feedback.fast .fk{color:#b5601c}
+.feedback.falsch{background:var(--rot2);border:1.5px solid #ecb7b1}.feedback.falsch .fk{color:var(--rot)}
+.wort{font-weight:700;font-size:1.15rem;letter-spacing:.02em}
+.falschbst{background:#f8c99a;color:#7a3a07;border-radius:3px;padding:0 1px}
+.musterbox{margin-top:16px;background:var(--teal2);border-radius:14px;padding:14px 16px}
+.ml{font-size:.82rem;color:var(--leise);text-transform:uppercase;letter-spacing:.05em;margin-top:10px}
+.ml:first-child{margin-top:0}
+.muster{font-size:1.08rem;font-weight:500;margin-top:3px}
+.kws{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.kw{border-radius:999px;padding:3px 11px;font-size:.9rem}
+.kw.ja{background:var(--gruen2);color:var(--gruen);border:1px solid #a9d8bb}
+.kw.nein{background:#fff;color:var(--leise);border:1px dashed #b9b2a3}
+.schreib{margin-top:10px;background:var(--orange2);border-radius:10px;padding:8px 12px;font-size:.95rem}
+.selbst button.bad{border-color:#ecb7b1}.selbst button.mid{border-color:#f3c9a0}.selbst button.okb{border-color:#a9d8bb;background:var(--gruen2)}
+.selbst button:disabled{opacity:.5}
+details.tipp{margin-top:12px;color:var(--leise)}
+details.tipp summary{cursor:pointer}
+.ende{text-align:center;padding:10px}
+.ende .gross{font-size:2.6rem;font-weight:800;color:var(--teal)}
+.ende .btns{justify-content:center}
+.fehlerliste{text-align:left;display:inline-block;margin:0 auto}
+.info{margin-top:10px;font-size:1.15rem;min-height:1.6em}
+.zettel dt{font-weight:700;margin-top:12px}
+.zettel dd{margin:3px 0 0 0;padding-left:14px;border-left:3px solid var(--teal2)}
+.tab{border-collapse:collapse}.tab td{padding:4px 18px 4px 0;border-bottom:1px solid var(--linie)}
+.konf{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:99;animation:fall 2.6s ease-in forwards;pointer-events:none}
+@keyframes fall{to{top:105vh;transform:rotate(720deg) translateX(40px)}}
+
+
+.satz{font-size:1.5rem;font-weight:600;margin:8px 0 6px;line-height:2}
+.quelle{font-size:1.35rem;font-weight:600;background:var(--teal2);border-radius:12px;padding:10px 16px;margin:6px 0 4px;display:inline-block}
+.quelle.inl{font-size:1.2rem;margin-top:8px}
+.tag{background:var(--orange2);color:#a3561a;border-radius:7px;padding:1px 8px;font-weight:600;margin-left:6px}
+input.luecke{font:inherit;font-size:1.35rem;font-weight:600;color:var(--teal);border:0;border-bottom:3px solid var(--teal);background:#f4f5fc;border-radius:6px 6px 0 0;padding:2px 8px;outline:none;text-align:center;min-width:4ch;max-width:100%}
+input.luecke.lang{text-align:left;width:100%!important;font-size:1.25rem;border:2px solid var(--linie);border-radius:12px;padding:10px 14px;background:#fff;color:var(--tinte)}
+input.luecke.lang:focus{border-color:var(--teal)}
+input.luecke.ok{border-color:var(--gruen);background:var(--gruen2);color:var(--gruen)}
+input.luecke.bad{border-color:var(--rot);background:var(--rot2);color:var(--rot)}
+.satzfeld{margin-top:12px}
+.gap{display:inline-block;min-width:3ch;color:var(--leise)}
+.gap.gefuellt{color:var(--gruen);border-bottom:3px solid var(--gruen)}
+.emo-gross{font-size:2.6rem;line-height:1.1}
+.plural{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:10px 0;font-size:1.35rem}
+.pl-teil{text-align:center}
+.pfeil{font-size:2rem;color:var(--leise)}
+.bildgross{max-width:360px;margin:4px auto 6px;background:#fff;border:1.5px solid var(--linie);border-radius:14px}
+svg.szene{display:block;width:100%;height:auto}
+.emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.prepwahl{grid-template-columns:repeat(4,1fr)}
+.prepwahl button{justify-content:center;font-weight:600}
+.bildwahl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+@media(max-width:700px){.bildwahl,.prepwahl{grid-template-columns:repeat(2,1fr)}}
+.bildwahl button{padding:6px;background:#fff}
+.bildwahl button.ok{background:var(--gruen2);border-color:var(--gruen);border-width:3px}
+.bildwahl button.bad{background:var(--rot2);border-color:var(--rot);border-width:3px}
+.gebaut{min-height:56px;border:2px dashed var(--linie);border-radius:12px;padding:12px 14px;font-size:1.35rem;font-weight:600;margin-bottom:12px}
+.gebaut.ok{border-color:var(--gruen);background:var(--gruen2)}.gebaut.bad{border-color:var(--rot);background:var(--rot2)}
+.gebaut .leer{font-weight:400;color:var(--leise);font-size:1rem}
+.kacheln{display:flex;flex-wrap:wrap;gap:8px}
+.kacheln button{font-size:1.2rem;font-weight:600;padding:9px 16px;background:#f4f5fc}
+.kacheln button:disabled{opacity:.25}
+.regeln{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.regeln.links{text-align:left}
+.regel{background:var(--karte);border:1.5px solid var(--linie);border-left:5px solid var(--teal);border-radius:12px;padding:12px 16px}
+.regel .rt{font-weight:700;color:var(--teal);margin-bottom:4px}
+.regel ul{margin:6px 0 0;padding-left:20px}
+.regel .falle{margin-top:8px;background:var(--rot2);border-radius:8px;padding:4px 10px;font-size:.92rem}
+#rbox .regel{margin-top:12px;grid-column:1/-1}
+.bildleiste{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.bildleiste figure{margin:0;background:#fff;border:1.5px solid var(--linie);border-radius:12px;padding:4px;text-align:center}
+.bildleiste figcaption{font-size:.95rem;padding-bottom:4px}
+.schwach{margin-top:16px;background:var(--orange2);border:1.5px solid #f3c9a0;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button.klein{padding:5px 14px;font-size:.9rem;margin-left:auto}
+.karte-btn.gemischt{background:var(--teal2)}
+.feedback .fbtns{grid-row:1/span 2;grid-column:2;display:flex;gap:8px}
+.feedback .fbtns button{padding:12px 18px}
+#rbox{grid-column:1/-1}
+.hinw{background:#fff8;border-radius:8px;padding:4px 10px;margin-bottom:6px}
+.btns.mitte{justify-content:center}
+.tab th{text-align:left;padding:4px 18px 4px 0;color:var(--leise);font-weight:500}
+.tab.gross td{font-size:1.05rem}
+
+.beispiel{color:var(--leise);font-size:.95rem;margin:-6px 0 10px}
+.bildzeile{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:8px 0}
+.figur{text-align:center;background:#fff;border:1.5px solid var(--linie);border-radius:14px;padding:8px 14px;min-width:84px}
+.figur .emo-gross{font-size:3rem}
+.fname{font-weight:700;margin-top:2px}
+.haken{font-size:2.4rem;font-weight:800;width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
+.haken.ja{background:var(--gruen2);color:var(--gruen)}.haken.nein{background:var(--rot2);color:var(--rot)}
+.zaehlbild{font-size:2.3rem;display:flex;flex-wrap:wrap;gap:4px;max-width:420px;margin:6px 0 10px}
+.impicon{position:relative;font-size:3.6rem;width:96px;height:96px;display:grid;place-items:center;background:#fff;border:1.5px solid var(--linie);border-radius:16px}
+.impicon .verbot{position:absolute;inset:0;display:grid;place-items:center;font-size:4.6rem;opacity:.85}
+
+.vokwort{font-size:1.9rem;font-weight:700;margin:4px 0 8px}
+.vokwort.en{color:var(--teal)}
+details.plan{margin-top:16px;background:var(--karte);border:1.5px solid var(--linie);border-radius:14px;padding:10px 16px}
+details.plan summary{cursor:pointer;font-weight:700}
+details.plan .tab{margin-top:8px}
+.tab.wl{width:100%;margin-top:8px}.tab.wl td{vertical-align:top;padding:6px 14px 6px 0}.tab.wl td:last-child{color:var(--leise);font-size:.92rem}
+.tab.wl.links{margin:0 auto;text-align:left;width:auto}
+
+/* ---- Teil 2: Schularbeit 4.12. ---- */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+.grid4 .karte-box{padding:13px 14px}.grid4 .kopf .ico{font-size:1.4rem}
+.plan tr.heute td{background:var(--orange2)}
+.therebild{display:inline-flex;flex-direction:column;align-items:center;background:#f3efe4;border-radius:14px;padding:12px 20px;margin:8px 0}
+.tb-dinge{font-size:2.4rem;line-height:1.1;display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.tb-e{position:relative;display:inline-block}
+.tb-x{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:2.6rem;opacity:.85}
+.tb-ort{margin-top:6px;font-weight:600;color:var(--teal)}
+.lesetext{background:#fffaf0;border:1.5px solid var(--linie);border-radius:14px;padding:6px 20px;font-size:1.05rem;line-height:1.6;margin:10px 0}
+.spieler{background:var(--teal2);border-radius:14px;padding:12px 16px;margin:10px 0}
+.playstand{margin-top:8px;font-size:.92rem;color:var(--teal);min-height:1.2em}
+h3.teil{color:var(--teal);font-size:1.02rem;margin:22px 0 8px}
+.tfzeile{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 10px;border-radius:10px}
+.tfzeile:nth-child(odd){background:#f8f5ee}
+.tfbtns button{padding:5px 14px;margin-left:6px;font-weight:700}
+.tfbtns button.gew{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tfzeile.ok{background:var(--gruen2)}.tfzeile.bad{background:var(--rot2)}
+.lsg{width:100%;font-size:.88rem;color:var(--leise);margin-top:4px}
+.lzeile,.fzeile{margin:8px 0}
+.fzeile input{margin-top:6px}
+input.luecke.fast{border-color:var(--orange);background:var(--orange2)}
+.skript{margin-top:10px}.skript p{margin:4px 0}
+.auftrag{background:var(--teal2);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.tipps{margin:10px 0;line-height:2.1}.tipps .chip{cursor:default;padding:4px 10px;font-size:.88rem}
+.checkvorab{font-size:.9rem;color:var(--leise)}.checkvorab ul{margin:4px 0 10px;padding-left:20px}
+.schreibfeld{width:100%;min-height:230px;font:inherit;font-size:1.05rem;line-height:1.6;padding:14px;border:1.5px solid var(--linie);border-radius:14px;background:#fff;resize:vertical}
+.schreibfeld:focus{outline:none;border-color:var(--teal)}
+.wz{margin-top:6px;color:var(--leise)}.wz.gut{color:var(--gruen)}
+.rueck{background:var(--karte);border:1.5px solid var(--linie);border-radius:16px;padding:6px 18px 12px;margin-top:14px}
+.rueck.gut{background:var(--gruen2);border-color:#b7dcc6}
+.rueck h4{margin:12px 0 4px}.rueck ul{margin:4px 0;padding-left:20px}.rz{margin:4px 0}
+.klein{font-size:.85rem;color:var(--leise)}
+.muster{background:#fffaf0;border:1.5px dashed #e3c99a;border-radius:16px;padding:6px 18px;margin-top:14px;line-height:1.6}
+.piraten{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
+.pirat{background:#f3efe4;border-radius:14px;padding:10px 16px;text-align:center}
+.pdinge{display:flex;gap:8px;margin-top:6px;font-size:1.7rem}
+.pding{display:flex;flex-direction:column;align-items:center}.pding b{font-size:.9rem}.pding.ja b{color:var(--gruen)}.pding.nein b{color:var(--rot)}
+.schreibtipp{background:var(--teal2);border-radius:12px;padding:10px 14px;margin:12px 0}
+
+/* ---- Bio ---- */
+.dia{width:100%;height:auto;display:block}
+.diabox{background:#fff;border:1.5px solid var(--linie);border-radius:14px;padding:8px;max-width:420px;margin:10px auto}
+.diabox.gross{max-width:460px}
+.ml{stroke:#4a4a4a;stroke-width:1.2}.mp{fill:#4a4a4a}
+.mk circle{fill:#fff;stroke:var(--teal);stroke-width:2}.mk text{font:700 13px system-ui,sans-serif;fill:var(--teal);pointer-events:none}
+.mk.aktiv circle{fill:#f2c14e;stroke:#b8860b;stroke-width:3}.mk.aktiv text{fill:#5a3d00}
+.mk.klickbar{cursor:pointer}.mk.klickbar:hover circle{fill:var(--teal2);stroke-width:3}
+.mk.ok circle{fill:var(--gruen2);stroke:var(--gruen);stroke-width:3}.mk.bad circle{fill:var(--rot2);stroke:var(--rot);stroke-width:3}
+.lernbild{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:8px 0 18px}
+@media(max-width:700px){.lernbild{grid-template-columns:1fr}}
+.lernbild .diabox{margin:0}
+.teile{margin:0;padding-left:28px;font-size:.93rem}.teile li{margin:4px 0}
+.mini{width:70px;flex:0 0 70px}.mini .dia .mk text{display:none}
+.reihe{min-height:40px;margin:10px 0;padding-left:28px}.reihe li{font-weight:600;padding:3px 0}.reihe li.ok{color:var(--gruen)}.reihe li.bad{color:var(--rot)}
+.kacheln{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sortliste{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.sortzeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:#f8f5ee}
+.sortzeile .sw{font-weight:700;min-width:12em;flex:1}
+.sortzeile .sk{display:flex;flex-wrap:wrap;gap:6px}
+.sortzeile .sk button{padding:6px 10px;font-size:.88rem}
+.sortzeile button.gew{background:var(--teal);color:#fff;border-color:var(--teal)}
+.sortzeile.ok{background:var(--gruen2)}.sortzeile.bad{background:var(--rot2)}
+.lsg{width:100%;font-size:.88rem;color:var(--leise)}
+.fnr{color:var(--leise);font-size:.85rem;margin-bottom:4px}
+.frage.gross{font-size:1.25rem}
+textarea.antwort{min-height:150px;margin-top:10px}
+.auswertung{margin-top:16px}
+.punkte{list-style:none;padding:0;margin:8px 0}
+.punkte li{padding:7px 10px;border-radius:10px;margin:4px 0;background:#fbf3e4}
+.punkte li.ok{background:var(--gruen2)}
+.punkte label{display:flex;gap:8px;align-items:baseline;cursor:pointer}
+.muster{background:#fffaf0;border:1.5px dashed #e3c99a;border-radius:14px;padding:12px 16px;margin:12px 0;line-height:1.55}
+.fliste li{margin:6px 0}.fliste .link{text-align:left;color:var(--tinte);text-decoration:none;font-size:1rem}.fliste .link:hover{text-decoration:underline}
+.klein{font-size:.85rem;color:var(--leise)}
+.plan tr.heute td{background:var(--orange2)}
+.regeln{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))!important}
+.regel .tab{table-layout:fixed;width:100%}.regel .tab td{word-wrap:break-word;overflow-wrap:anywhere;vertical-align:top}.regel .tab td:first-child{width:40%}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script>
+// ===================== Bio-Test 1C – Inhalte =====================
+// Quelle: Stoffangabe + Fragenkatalog der Lehrerin (20 Fragen), Mappeneinträge und Arbeitsblätter,
+// Buch „Biologie – Wirbeltiere – Säugetiere – Mensch“ S. 12–16, 19 (Box 3), 21–24, 29 (Box 4), 30.
+
+const THEMEN = [
+  { id: "leben", name: "Biologie & Kennzeichen des Lebens", sub: "Fragen 1–4", icon: "🌱" },
+  { id: "klassen", name: "Die Wirbeltierklassen", sub: "Fragen 5–8", icon: "🐸" },
+  { id: "temp", name: "Gleichwarm & wechselwarm", sub: "Fragen 9–10", icon: "🌡️" },
+  { id: "organe", name: "Organsysteme des Menschen", sub: "Fragen 11–12", icon: "🫁" },
+  { id: "skelett", name: "Skelett & Knochen", sub: "Fragen 13–15, 17", icon: "🦴" },
+  { id: "gelenk", name: "Muskeln & Gelenke", sub: "Fragen 16, 18", icon: "💪" },
+  { id: "haut", name: "Die Haut", sub: "Fragen 19–20", icon: "🖐️" },
+];
+
+// Lernkarten: das muss man wissen. Jede Aufgabe gehört zu genau einer Lernkarte.
+const KARTEN = {
+  "leben.bio": { thema: "leben", name: "Was ist Biologie?",
+    text: "Biologie ist die <b>Lehre vom Leben</b> (griechisch <i>bios</i> = Leben, <i>logos</i> = Lehre). Sie erforscht die <b>Lebewesen</b> – Menschen, Tiere und Pflanzen – und ihre Beziehungen zueinander und zur Natur." },
+  "leben.wirbel": { thema: "leben", name: "Wirbeltiere und Wirbellose",
+    text: "Das wichtigste Merkmal: Hat das Tier eine <b>Wirbelsäule</b>? Ja → <b>Wirbeltier</b>. Nein → <b>Wirbelloses Tier</b>. Die allermeisten Tierarten sind Wirbellose.",
+    tab: [["Wirbellose", "ca. 93 % aller Tierarten (Arbeitsblatt)"], ["Wirbeltiere", "ca. 7 %"]],
+    bsp: ["Wirbellose: Insekten, Spinnen, Schnecken, Muscheln, Würmer, Schwämme, Quallen (Nesseltiere), Seesterne (Stachelhäuter)", "Wirbeltiere: Fische, Amphibien, Reptilien, Vögel, Säugetiere"],
+    falle: "Im Buch (S. 12) steht „nur 3 % sind Wirbeltiere“, auf eurem Arbeitsblatt 93 % Wirbellose / 7 % Wirbeltiere. Frag nach, welche Zahl eure Lehrerin will – wichtig ist: <b>fast alle Tiere sind Wirbellose</b>." },
+  "leben.schluessel": { thema: "leben", name: "Der Bestimmungsschlüssel",
+    text: "Mit einem <b>Bestimmungsschlüssel</b> kann man ein Lebewesen <b>Schritt für Schritt</b> bestimmen: Bei jeder Abzweigung entscheidet man zwischen zwei Merkmalen (z. B. „hat Federn – ja / nein“). Am Ende weiß man, zu welcher <b>Gruppe</b> (oder Art) das Lebewesen gehört.",
+    bsp: ["Wozu? Um unbekannte Tiere und Pflanzen zu erkennen und richtig einzuordnen."] },
+  "leben.kennz": { thema: "leben", name: "Die 5 Kennzeichen des Lebens",
+    text: "Ein Lebewesen erkennt man an diesen 5 Kennzeichen:",
+    tab: [["1. Fortpflanzung", "bekommt Nachkommen"], ["2. Stoffwechsel", "nimmt Stoffe auf, baut sie um, gibt Stoffe ab (Ernährung, Verdauung, Atmung, Ausscheidung)"], ["3. Wachstum und Entwicklung", "wird größer und verändert sich"], ["4. Reizbarkeit", "nimmt die Umwelt wahr und reagiert auf Reize"], ["5. Selbstständige Bewegung", "bewegt sich (oder Teile von sich) von selbst"]] },
+  "leben.check": { thema: "leben", name: "Lebendig oder nicht?",
+    text: "Nur wenn <b>alle 5 Kennzeichen</b> zutreffen, ist etwas ein Lebewesen. Ein Roboter bewegt sich zwar, aber er pflanzt sich nicht fort, hat keinen Stoffwechsel und wächst nicht → <b>kein Lebewesen</b>.",
+    bsp: ["Rennmaus 🐹 → lebendig", "Spielzeugmaus 🧸, Computermaus 🖱️ → nicht lebendig", "Pflanzen sind auch Lebewesen: Die Sonnenblume dreht sich zur Sonne, öffnet ihre Blüte, wächst, bildet Samen."] },
+
+  "kl.namen": { thema: "klassen", name: "Die 5 (6) Wirbeltierklassen",
+    text: "Man unterscheidet 5 Wirbeltierklassen – oder 6, wenn man die Fische in <b>Knorpelfische</b> und <b>Knochenfische</b> teilt.",
+    tab: [["Fische", "Knorpelfische: Hai, Rochen · Knochenfische: Hecht, Karpfen, Forelle"], ["Amphibien (Lurche)", "Frosch, Kröte, Molch, Salamander"], ["Reptilien (Kriechtiere)", "Eidechse, Kreuzotter, Schildkröte, Krokodil"], ["Vögel", "Elster, Amsel, Meise, Pinguin, Strauß"], ["Säugetiere", "Mensch, Eichhörnchen, Hund, Fuchs, Wal, Fledermaus"]],
+    falle: "Fallen: Der <b>Wal</b> und die <b>Fledermaus</b> sind Säugetiere, der <b>Pinguin</b> ist ein Vogel, der <b>Hai</b> ein Knorpelfisch." },
+  "kl.merkmale": { thema: "klassen", name: "Die Merkmale der Klassen",
+    text: "Alle Wirbeltiere haben eine Wirbelsäule und ein Innenskelett aus Knochen und/oder Knorpel.",
+    tab: [["Fische", "leben immer im Wasser · atmen mit Kiemen · stromlinienförmiger Körper · Flossen, Schuppen · wechselwarm"], ["Amphibien", "zeitweise an Land, zeitweise im Wasser · feuchte, drüsenreiche Haut · müssen zur Fortpflanzung ins Wasser · Kaulquappen atmen mit Kiemen, Erwachsene mit Lunge und Haut (Metamorphose) · wechselwarm"], ["Reptilien", "trockene Haut aus Hornschuppen · legen meist Eier mit Schale an Land ab · leben meist in wärmeren Regionen · wechselwarm"], ["Vögel", "Federn · leichte, lufthaltige Knochen · können meist fliegen · gehen auf zwei Beinen · legen Eier mit Kalkschale · gleichwarm"], ["Säugetiere", "Haare/Fell · Junge entwickeln sich im Mutterleib und kommen lebend zur Welt · säugen die Jungen mit Milch · gleichwarm"]] },
+  "kl.alter": { thema: "klassen", name: "Welche Klassen sind älter, welche jünger?",
+    text: "Die Wirbeltiere sind nacheinander entstanden (Stammbaum, Buch S. 16):",
+    tab: [["älteste", "Fische (Knorpelfische, Knochenfische) – vor ca. 500 Mio. Jahren"], ["", "Amphibien – vor ca. 400 Mio. Jahren"], ["", "Reptilien – vor ca. 300 Mio. Jahren"], ["", "Säugetiere – vor ca. 200 Mio. Jahren"], ["jüngste", "Vögel – vor ca. 150 Mio. Jahren"]],
+    falle: "Merksatz: <b>F</b>ische – <b>A</b>mphibien – <b>R</b>eptilien – <b>S</b>äugetiere – <b>V</b>ögel: „<b>F</b>rösche <b>A</b>rbeiten <b>R</b>uhig, <b>S</b>pechte <b>V</b>ersuchen es auch.“" },
+  "kl.arten": { thema: "klassen", name: "Wie viele Arten hat jede Klasse?",
+    text: "Es gibt fast <b>72 500</b> Wirbeltierarten (Buch S. 19). Von den meisten zu den wenigsten:",
+    tab: [["1. Knochenfische", "33 600"], ["2. Reptilien", "11 700"], ["3. Vögel", "11 000"], ["4. Amphibien", "8 500"], ["5. Säugetiere", "6 500"], ["6. Knorpelfische", "1 200"]],
+    falle: "Die Säugetiere sind die <b>zweitkleinste</b> Klasse – nur Knorpelfische gibt es weniger. Fische zusammen: 34 800." },
+
+  "t.begriffe": { thema: "temp", name: "Gleichwarm und wechselwarm",
+    text: "<b>Gleichwarm</b>: Die Körpertemperatur bleibt immer ungefähr gleich – das Tier regelt sie selbst (Mensch: ca. 37 °C). <b>Wechselwarm</b>: Die Körpertemperatur steigt und sinkt mit der Außentemperatur.",
+    tab: [["gleichwarm", "Vögel, Säugetiere"], ["wechselwarm", "Fische, Amphibien, Reptilien"]] },
+  "t.vornach": { thema: "temp", name: "Vor- und Nachteile",
+    tab: [["gleichwarm +", "immer aktiv, auch bei Kälte · kann fast alle Lebensräume besiedeln"], ["gleichwarm −", "braucht sehr viel Energie, also viel Nahrung"], ["wechselwarm +", "spart Energie, braucht wenig Nahrung"], ["wechselwarm −", "bei Kälte langsam und träge (Kältestarre) · kann nicht alle Lebensräume besiedeln"]],
+    text: "Gleichwarm sein ist „teuer“, aber man ist unabhängig vom Wetter." },
+  "t.anpassung": { thema: "temp", name: "Wie Säugetiere sich wärmen und kühlen",
+    tab: [["warm halten", "Fell (Unterfell + Deckhaare) · Fettschicht (z. B. Wal, Robbe) · Blutgefäße der Haut werden enger"], ["abkühlen", "Schwitzen (Schweißdrüsen – Verdunstung kühlt) · Hecheln (Hund) · Lecken · Blutgefäße der Haut werden weiter"]],
+    text: "Säugetiere tragen als einzige Tiere Haare. Das Fell hält warm und schützt vor Sonne, Wind und Kälte." },
+
+  "o.systeme": { thema: "organe", name: "Die Organsysteme und ihre Organe",
+    text: "Ein <b>Organsystem</b> ist eine Gruppe von Organen, die für eine bestimmte Aufgabe zusammenarbeiten.",
+    tab: [["Bewegungssystem", "Knochen, Muskeln, Sehnen, Bänder, Gelenke"], ["Verdauungssystem", "Mundhöhle, Speiseröhre, Magen, Dünndarm, Dickdarm, Mastdarm, Leber, Gallenblase, Bauchspeicheldrüse"], ["Atmungssystem", "Nasenhöhle, Luftröhre, Lunge"], ["Blutgefäßsystem (Herz-Kreislauf)", "Herz, Blutgefäße (Arterien, Venen, Kapillaren)"], ["Ausscheidungssystem", "Nieren, Harnleiter, Harnblase, Harnröhre"], ["Nervensystem", "Gehirn, Rückenmark, Nerven"]] },
+  "o.aufgaben": { thema: "organe", name: "Die Aufgaben der Organsysteme",
+    tab: [["Bewegungssystem", "stützt den Körper, schützt Organe, ermöglicht Bewegung"], ["Verdauungssystem", "zerlegt die Nahrung in kleinste Teile; die Stoffe gehen ins Blut"], ["Atmungssystem", "nimmt Sauerstoff aus der Luft auf, gibt Kohlenstoffdioxid ab"], ["Blutgefäßsystem", "verteilt wichtige Stoffe und Wärme im Körper, bringt Abfallstoffe zu den Ausscheidungsorganen"], ["Ausscheidungssystem", "filtert Abfallstoffe aus dem Blut und entfernt sie (Harn)"], ["Nervensystem", "nimmt Informationen auf, verarbeitet sie, lässt uns reagieren"]],
+    text: "Das <b>Zwerchfell</b> (ein flacher Muskel) trennt Brusthöhle und Bauchhöhle." },
+
+  "s.aufbau": { thema: "skelett", name: "Aufbau des Bewegungsapparats",
+    text: "Der Bewegungsapparat besteht aus dem <b>Skelett</b> (Knochen und Knorpel – der passive Teil) und den <b>Muskeln</b> (der aktive Teil). <b>Sehnen</b> verbinden Muskeln mit Knochen, <b>Bänder</b> verbinden Knochen mit Knochen, <b>Gelenke</b> machen Knochen beweglich.",
+    tab: [["Schädel", "schützt das Gehirn; einziger beweglicher Knochen: Unterkiefer"], ["Rumpf", "Wirbelsäule und Brustkorb (Rippen + Brustbein)"], ["Schultergürtel", "Schulterblatt + Schlüsselbein – verbindet die Arme mit dem Rumpf"], ["Becken", "verbindet die Beine mit dem Rumpf"], ["Gliedmaßen", "Arme und Beine"]],
+    bsp: ["Aufgaben des Skeletts: gibt Halt und Gestalt · schützt innere Organe · ermöglicht mit den Muskeln Bewegung", "Der Mensch hat etwas mehr als 200 Knochen."] },
+  "s.knorpel": { thema: "skelett", name: "Wo findet man Knorpel?",
+    text: "Knochen sind <b>fest und hart</b> (Calcium und Phosphor). Knorpel sind <b>fest und elastisch</b> – sie federn Stöße ab.",
+    tab: [["Gelenke", "Gelenkknorpel überzieht die Knochenenden"], ["Wirbelsäule", "Bandscheiben zwischen den Wirbeln"], ["Brustkorb", "zwischen Rippen und Brustbein"], ["Ohrmuschel, Nasenspitze", ""]],
+    bsp: ["Bei Kleinkindern bestehen viele Knochen zuerst aus Knorpel – erst mit dem Wachstum werden daraus Knochen."] },
+  "s.roehre": { thema: "skelett", name: "Der Röhrenknochen",
+    text: "Ein Röhrenknochen (z. B. Oberschenkelknochen) ist so aufgebaut:",
+    tab: [["Gelenkknorpel", "glatt und elastisch, federt Stöße ab"], ["Knochenbälkchen", "gitterartig wie ein Schwamm → leicht und trotzdem stabil"], ["rotes Knochenmark", "zwischen den Bälkchen – bildet Blutzellen"], ["Wachstumsfuge", "hier wächst der Knochen in die Länge"], ["Knochenrinde", "äußere, dichte und harte Schicht"], ["Markhöhle", "Hohlraum im Knochenschaft – bei Erwachsenen gelbes Knochenmark (Fett)"], ["Beinhaut (Knochenhaut)", "mit Nerven und Blutgefäßen – ernährt den Knochen"], ["Knochenschaft", "der lange Mittelteil"]] },
+  "s.formen": { thema: "skelett", name: "Lange, platte und kurze Knochen",
+    tab: [["lange Knochen (Röhrenknochen)", "stützen den Körper; rotes Knochenmark bildet Blutzellen – z. B. Oberschenkelknochen, Oberarmknochen, Schienbein"], ["platte Knochen (Plattenknochen)", "schützen Organe – z. B. Schädelknochen, Schulterblatt, Brustbein, Rippen, Becken"], ["kurze Knochen", "machen beweglich; die Wirbel schützen das Rückenmark – z. B. Wirbel, Finger- und Zehenknochen, Hand- und Fußwurzelknochen"]],
+    text: "Nach der <b>Form</b> unterscheidet man drei Knochenarten." },
+  "s.wirbel": { thema: "skelett", name: "Die Wirbelsäule",
+    text: "Die Wirbelsäule führt vom Kopf bis zum Becken. Sie hat die Form eines <b>Doppel-S</b> und federt so Stöße ab. Zwischen den Wirbeln liegen die <b>Bandscheiben</b> (Knorpel). Durch das Loch in den Wirbeln läuft das <b>Rückenmark</b>.",
+    tab: [["Halswirbel", "7"], ["Brustwirbel", "12"], ["Lendenwirbel", "5"], ["Kreuzbein", "5 zusammengewachsene Wirbel"], ["Steißbein", "4–5 zusammengewachsene Wirbel"]],
+    falle: "Merke: <b>7 – 12 – 5</b> (Hals – Brust – Lende)." },
+  "s.knochen": { thema: "skelett", name: "Die Knochen des Skeletts",
+    text: "Diese Knochen solltest du am Skelett zeigen und benennen können (Arbeitsblatt „Das Skelett schützt und stützt“).",
+    bsp: ["Kopf und Rumpf: Schädel, Schlüsselbein, Schulterblatt, Brustbein, Rippen, Wirbel, Becken", "Arm: Oberarmknochen, Elle, Speiche, Handwurzelknochen, Mittelhandknochen, Fingerknochen", "Bein: Oberschenkelknochen, Kniescheibe, Schienbein, Wadenbein, Fußwurzelknochen, Mittelfußknochen, Zehenknochen"],
+    falle: "<b>Speiche</b> liegt auf der Daumenseite, <b>Elle</b> auf der Seite des kleinen Fingers. <b>Schienbein</b> vorne und dick, <b>Wadenbein</b> außen und dünn." },
+
+  "g.gegen": { thema: "gelenk", name: "Das Gegenspielerprinzip",
+    text: "Die Skelettmuskeln sind mit <b>Sehnen</b> an den Knochen befestigt. Ein Muskel kann sich nur <b>zusammenziehen</b> (verkürzen), aber nicht selbst strecken. Darum braucht jeder Muskel einen <b>Gegenspieler</b>, der ihn wieder dehnt.",
+    tab: [["Arm beugen", "Armbeuger (Bizeps) zieht sich zusammen – Armstrecker (Trizeps) wird gedehnt"], ["Arm strecken", "Armstrecker (Trizeps) zieht sich zusammen – Armbeuger (Bizeps) wird gedehnt"]] },
+  "g.aufbau": { thema: "gelenk", name: "Aufbau eines Gelenks",
+    text: "Ein Gelenk ist eine <b>bewegliche Verbindung</b> zwischen zwei Knochen.",
+    tab: [["Gelenkkopf", "nach außen gewölbtes Knochenende"], ["Gelenkpfanne", "nach innen gewölbtes Knochenende – der Kopf passt hinein"], ["Gelenkknorpel", "glatt, federt Stöße ab"], ["Gelenkschmiere", "im Gelenkspalt – damit die Knochen nicht aneinander reiben"], ["Gelenkkapsel", "umschließt das ganze Gelenk"], ["Bänder", "halten die Knochen fest zusammen"]] },
+  "g.arten": { thema: "gelenk", name: "Kugelgelenk und Scharniergelenk",
+    tab: [["Kugelgelenk", "in <b>viele Richtungen</b> drehbar – z. B. Schultergelenk, Hüftgelenk"], ["Scharniergelenk", "nur <b>auf und ab</b> (in eine Richtung) – z. B. Ellbogengelenk, Kniegelenk, Fingergelenke"]],
+    text: "Die Gelenke unterscheiden sich darin, <b>wie beweglich</b> sie sind." },
+
+  "h.aufbau": { thema: "haut", name: "Die drei Schichten der Haut",
+    tab: [["Oberhaut", "Hornschicht (alte Zellen, werden als Schuppen abgestoßen) · Keimschicht (bildet neue Zellen, Haare, Nägel; enthält die Farbstoffe)"], ["Lederhaut", "Blutgefäße, Nerven, Sinneskörperchen, Talgdrüsen, Schweißdrüsen, Haarwurzeln mit Haarmuskel"], ["Unterhaut", "Fettgewebe – verbindet die Haut mit den Muskeln"]],
+    text: "Die Haut des Menschen hat drei Schichten – von außen nach innen: <b>Oberhaut – Lederhaut – Unterhaut</b>." },
+  "h.sinne": { thema: "haut", name: "Was die Haut wahrnimmt und leistet",
+    text: "Mit den <b>Sinneskörperchen</b> in der Haut spüren wir <b>Berührung (Druck)</b>, <b>Schmerz</b>, <b>Wärme</b> und <b>Kälte</b>.",
+    tab: [["Schutz", "vor Krankheitserregern, Austrocknung, Verletzungen"], ["Temperatur", "hilft bei der Regelung der Körpertemperatur (Schwitzen kühlt)"], ["Ausscheidung", "Abfallstoffe mit dem Schweiß"], ["Sinnesorgan", "Fühlen und Tasten"], ["Vitamin D", "wird mit Hilfe von Sonnenlicht in der Haut gebildet"]] },
+  "h.fett": { thema: "haut", name: "Fettschicht und Talgdrüsen",
+    tab: [["Fettschicht der Unterhaut", "Energiereserve · Kälteschutz · Stoßdämpfer"], ["Talgdrüsen", "bilden Talg (Fett) – macht Haut und Haare geschmeidig"], ["Schweißdrüsen", "bilden Schweiß – kühlt den Körper, scheidet Abfallstoffe aus"]],
+    text: "Nicht verwechseln: <b>Talg</b> macht geschmeidig, <b>Schweiß</b> kühlt." },
+};
+
+// ---------------------------------------------------------------------
+// AUFGABEN – zu jeder Lernkarte ein Vorrat. Typen:
+// wahl: [frage, richtig, [falsch…], erklärung] · frei: [frage, [akzeptiert…], erklärung] · reihe: Reihenfolge · sort: Zuordnen
+// ---------------------------------------------------------------------
+const WAHL = {
+  "leben.bio": [
+    ["Was bedeutet das Wort <b>Biologie</b>?", "Lehre vom Leben", ["Lehre von den Tieren", "Lehre vom Körper", "Lehre von der Natur und den Steinen"], "<i>bios</i> = Leben, <i>logos</i> = Lehre."],
+    ["Womit beschäftigt sich die Biologie?", "mit den Lebewesen und ihren Beziehungen zueinander und zur Natur", ["nur mit Tieren", "mit Steinen, Wetter und Planeten", "nur mit dem menschlichen Körper"], "Biologie erforscht alles Lebendige: Menschen, Tiere, Pflanzen."],
+    ["Was gehört <b>nicht</b> zur Biologie?", "die Entstehung von Gesteinen", ["der Bau des menschlichen Körpers", "wie Pflanzen wachsen", "wie Tiere ihre Jungen versorgen"], "Steine sind keine Lebewesen – damit beschäftigt sich die Geologie."],
+    ["Wie nennt man Menschen, die beruflich Tiere erforschen?", "Zoologinnen und Zoologen", ["Geologinnen und Geologen", "Astronominnen und Astronomen", "Chemikerinnen und Chemiker"], "Buch S. 12: Zoologie = Tierkunde."],
+    ["Was heißt das griechische Wort <i>bios</i>?", "Leben", ["Lehre", "Tier", "Körper"], "bios = Leben, logos = Lehre → Biologie = Lehre vom Leben."],
+  ],
+  "leben.wirbel": [
+    ["Was ist das <b>wichtigste Merkmal</b>, mit dem man Tiere in zwei Gruppen teilt?", "ob sie eine Wirbelsäule haben", ["ob sie fliegen können", "ob sie im Wasser leben", "ob sie Fell haben"], "Wirbelsäule vorhanden → Wirbeltier, keine Wirbelsäule → Wirbelloses Tier."],
+    ["Welches Tier ist ein <b>Wirbelloses</b>?", "Kreuzspinne", ["Frosch", "Hai", "Eidechse"], "Spinnen haben keine Wirbelsäule."],
+    ["Welches Tier ist ein <b>Wirbelloses</b>?", "Regenwurm", ["Pinguin", "Fledermaus", "Kröte"], "Würmer haben keine Wirbelsäule."],
+    ["Welches Tier ist ein <b>Wirbelloses</b>?", "Weinbergschnecke", ["Forelle", "Blindschleiche", "Maus"], "Schnecken (Weichtiere) haben keine Wirbelsäule."],
+    ["Welches Tier ist ein <b>Wirbeltier</b>?", "Hai", ["Qualle", "Biene", "Muschel"], "Der Hai ist ein Knorpelfisch – er hat eine Wirbelsäule aus Knorpel."],
+    ["Welche Gruppe ist <b>viel größer</b> – hat also mehr Arten?", "die Wirbellosen", ["die Wirbeltiere", "beide sind ungefähr gleich groß"], "Die allermeisten Tierarten sind Wirbellose (Arbeitsblatt: 93 %)."],
+    ["Welche Gruppe gehört zu den <b>Wirbellosen</b>?", "Gliederfüßer (z. B. Insekten)", ["Amphibien", "Reptilien", "Säugetiere"], "Gliederfüßer, Weichtiere, Würmer, Schwämme, Nesseltiere und Stachelhäuter sind Wirbellose."],
+  ],
+  "leben.schluessel": [
+    ["Was ist ein <b>Bestimmungsschlüssel</b>?", "eine Hilfe, mit der man ein Lebewesen Schritt für Schritt nach seinen Merkmalen bestimmt", ["ein Schlüssel für den Biologiesaal", "eine Liste mit allen Tieren der Welt", "ein Mikroskop für kleine Tiere"], "Bei jeder Abzweigung wählt man zwischen zwei Merkmalen (ja / nein) – am Ende weiß man die Gruppe."],
+    ["Wozu braucht man einen Bestimmungsschlüssel?", "um ein unbekanntes Lebewesen zu erkennen und richtig einzuordnen", ["um Tiere zu zählen", "um Tiere zu füttern", "um das Alter eines Tieres zu messen"], "Niemand kennt alle Tiere – mit dem Schlüssel kann man sie trotzdem bestimmen."],
+    ["Ein Tier hat <b>keine Wirbelsäule</b>. Wohin führt dich der Bestimmungsschlüssel?", "zu den Wirbellosen", ["zu den Fischen", "zu den Säugetieren", "zu den Vögeln"], "Erste Frage im Schlüssel: Wirbelsäule ja oder nein?"],
+    ["Ein Wirbeltier hat <b>Federn</b>. Wohin führt dich der Schlüssel?", "zu den Vögeln", ["zu den Reptilien", "zu den Säugetieren", "zu den Amphibien"], "Nur Vögel haben Federn."],
+    ["Ein Wirbeltier hat <b>Fell</b> und säugt seine Jungen. Wohin führt dich der Schlüssel?", "zu den Säugetieren", ["zu den Vögeln", "zu den Reptilien", "zu den Amphibien"], "Fell und Milch → Säugetiere."],
+  ],
+  "leben.kennz": [
+    ["Welches ist <b>kein</b> Kennzeichen des Lebens?", "Farbe", ["Fortpflanzung", "Stoffwechsel", "Reizbarkeit"], "Die 5 Kennzeichen: Fortpflanzung, Stoffwechsel, Wachstum und Entwicklung, Reizbarkeit, selbstständige Bewegung."],
+    ["Welches ist <b>kein</b> Kennzeichen des Lebens?", "Größe", ["Wachstum und Entwicklung", "selbstständige Bewegung", "Fortpflanzung"], "Ob etwas groß oder klein ist, sagt nichts darüber, ob es lebt."],
+    ["Welches ist <b>kein</b> Kennzeichen des Lebens?", "Sprechen können", ["Stoffwechsel", "Reizbarkeit", "Wachstum und Entwicklung"], "Pflanzen sprechen nicht und leben trotzdem."],
+    ["„Die Bärin bekommt zwei Junge.“ Welches Kennzeichen ist das?", "Fortpflanzung", ["Stoffwechsel", "Reizbarkeit", "Wachstum und Entwicklung"], "Nachkommen erzeugen = Fortpflanzung."],
+    ["„Die Maus frisst einen Samen und verdaut ihn.“ Welches Kennzeichen ist das?", "Stoffwechsel", ["Fortpflanzung", "Selbstständige Bewegung", "Reizbarkeit"], "Stoffe aufnehmen, umbauen und abgeben = Stoffwechsel."],
+    ["„Wir atmen ein und aus.“ Welches Kennzeichen ist das?", "Stoffwechsel", ["Selbstständige Bewegung", "Fortpflanzung", "Wachstum und Entwicklung"], "Auch die Atmung und die Ausscheidung gehören zum Stoffwechsel."],
+    ["„Aus der Kaulquappe wird ein Frosch.“ Welches Kennzeichen ist das?", "Wachstum und Entwicklung", ["Fortpflanzung", "Stoffwechsel", "Reizbarkeit"], "Das Tier wird größer und verändert sich."],
+    ["„Die Schnecke zieht sich bei einer Berührung zurück.“ Welches Kennzeichen ist das?", "Reizbarkeit", ["Stoffwechsel", "Wachstum und Entwicklung", "Fortpflanzung"], "Wahrnehmen und auf einen Reiz reagieren = Reizbarkeit."],
+    ["„Die Sonnenblume dreht ihre Blüte zur Sonne.“ Welches Kennzeichen ist das vor allem?", "Reizbarkeit", ["Fortpflanzung", "Stoffwechsel", "Wachstum und Entwicklung"], "Die Pflanze reagiert auf den Reiz Licht (Buch S. 15)."],
+    ["„Der Hund läuft zu seinem Futternapf.“ Welches Kennzeichen ist das?", "Selbstständige Bewegung", ["Fortpflanzung", "Wachstum und Entwicklung", "Stoffwechsel"], "Er bewegt sich von selbst."],
+    ["Wie viele Kennzeichen des Lebens gibt es?", "5", ["3", "4", "7"], "Fortpflanzung, Stoffwechsel, Wachstum und Entwicklung, Reizbarkeit, selbstständige Bewegung."],
+  ],
+  "leben.check": [
+    ["Ist ein <b>Stein</b> 🪨 ein Lebewesen?", "Nein – kein einziges Kennzeichen des Lebens trifft zu.", ["Ja – er kann wachsen.", "Ja – er bewegt sich, wenn man ihn wirft."], "Ein Stein pflanzt sich nicht fort, hat keinen Stoffwechsel, wächst nicht, reagiert nicht und bewegt sich nicht von selbst."],
+    ["Ist ein <b>Roboter-Staubsauger</b> 🤖 ein Lebewesen?", "Nein – er bewegt sich zwar, aber er pflanzt sich nicht fort, hat keinen Stoffwechsel und wächst nicht.", ["Ja – er bewegt sich selbstständig.", "Ja – er reagiert auf Hindernisse."], "Nur wenn <b>alle</b> Kennzeichen zutreffen, ist etwas ein Lebewesen."],
+    ["Ist eine <b>Rennmaus</b> 🐹 ein Lebewesen?", "Ja – alle 5 Kennzeichen des Lebens treffen zu.", ["Nein – sie ist zu klein.", "Nein – sie kann nicht sprechen."], "Sie pflanzt sich fort, frisst, wächst, reagiert und läuft herum."],
+    ["Ist eine <b>Spielzeugmaus</b> zum Aufziehen 🧸 ein Lebewesen?", "Nein – sie wird nur aufgezogen und hat keinen Stoffwechsel und keine Fortpflanzung.", ["Ja – sie bewegt sich.", "Ja – sie sieht aus wie eine Maus."], "Bewegen allein reicht nicht – alle 5 Kennzeichen müssen zutreffen."],
+    ["Ist ein <b>Baum</b> 🌳 ein Lebewesen?", "Ja – er wächst, bildet Samen, hat einen Stoffwechsel und reagiert auf Licht.", ["Nein – er kann nicht herumlaufen.", "Nein – Pflanzen sind keine Lebewesen."], "Pflanzen sind Lebewesen. Bewegung heißt bei ihnen z. B. Blüten und Blätter öffnen."],
+    ["Ist ein <b>Auto</b> 🚗 ein Lebewesen?", "Nein – es fährt nur mit Motor und Fahrer und pflanzt sich nicht fort.", ["Ja – es braucht Benzin wie wir Nahrung.", "Ja – es bewegt sich schnell."], "Ein Auto wächst nicht und bekommt keine Nachkommen."],
+    ["Wann ist etwas ein Lebewesen?", "wenn alle 5 Kennzeichen des Lebens zutreffen", ["wenn es sich bewegt", "wenn mindestens 2 Kennzeichen zutreffen", "wenn es atmet"], "Nur wenn <b>alle</b> Merkmale zutreffen, spricht man von einem Lebewesen (Buch S. 14)."],
+  ],
+  "kl.namen": [
+    ["Zu welcher Klasse gehört der <b>Wal</b> 🐋?", "Säugetiere", ["Fische", "Amphibien", "Reptilien"], "Wale atmen mit Lungen, bringen lebende Junge zur Welt und säugen sie mit Milch."],
+    ["Zu welcher Klasse gehört der <b>Pinguin</b> 🐧?", "Vögel", ["Säugetiere", "Fische", "Reptilien"], "Pinguine haben Federn und legen Eier mit Kalkschale – auch wenn sie nicht fliegen."],
+    ["Zu welcher Klasse gehört die <b>Fledermaus</b> 🦇?", "Säugetiere", ["Vögel", "Reptilien", "Amphibien"], "Fledermäuse haben Fell und säugen ihre Jungen – sie sind die einzigen Säugetiere, die fliegen."],
+    ["Zu welcher Klasse gehört der <b>Hai</b> 🦈?", "Knorpelfische", ["Knochenfische", "Säugetiere", "Reptilien"], "Haie und Rochen sind Knorpelfische – ihr Skelett ist aus Knorpel."],
+    ["Zu welcher Klasse gehört die <b>Schildkröte</b> 🐢?", "Reptilien", ["Amphibien", "Säugetiere", "Fische"], "Schildkröten haben Hornschuppen und legen Eier an Land."],
+    ["Zu welcher Klasse gehört der <b>Molch</b>?", "Amphibien", ["Reptilien", "Fische", "Säugetiere"], "Molche leben zeitweise im Wasser, zeitweise an Land und haben feuchte Haut."],
+    ["Zu welcher Klasse gehört die <b>Blindschleiche</b>?", "Reptilien", ["Amphibien", "Wirbellose (Würmer)", "Fische"], "Die Blindschleiche ist eine Eidechse ohne Beine – kein Wurm und keine Schlange!"],
+    ["Zu welcher Klasse gehört der <b>Delfin</b> 🐬?", "Säugetiere", ["Fische", "Amphibien", "Reptilien"], "Delfine atmen mit Lungen und säugen ihre Jungen."],
+    ["Zu welcher Klasse gehört die <b>Kreuzotter</b> 🐍?", "Reptilien", ["Amphibien", "Säugetiere", "Wirbellose"], "Schlangen haben trockene Haut aus Hornschuppen."],
+    ["Zu welcher Klasse gehört das <b>Seepferdchen</b>?", "Knochenfische", ["Reptilien", "Säugetiere", "Wirbellose"], "Das Seepferdchen ist ein Fisch – mit Kiemen und Flossen."],
+    ["Wie heißen die Amphibien noch?", "Lurche", ["Kriechtiere", "Säuger", "Kiemenatmer"], "Amphibien = Lurche, Reptilien = Kriechtiere."],
+    ["Wie heißen die Reptilien noch?", "Kriechtiere", ["Lurche", "Schuppentiere", "Echsen"], "Reptilien = Kriechtiere, Amphibien = Lurche."],
+  ],
+  "kl.merkmale": [
+    ["Welche Klasse atmet <b>immer mit Kiemen</b>?", "Fische", ["Amphibien", "Reptilien", "Säugetiere"], "Fische leben immer im Wasser und atmen mit Kiemen."],
+    ["Welche Tiere haben eine <b>feuchte, drüsenreiche Haut</b> und müssen zur Fortpflanzung ins Wasser?", "Amphibien", ["Reptilien", "Fische", "Vögel"], "Amphibien legen ihren Laich ins Wasser."],
+    ["Welche Tiere haben eine <b>trockene Haut aus Hornschuppen</b>?", "Reptilien", ["Amphibien", "Fische", "Säugetiere"], "Reptilien = Kriechtiere: trockene Hornschuppen, Eier an Land."],
+    ["Welche Tiere haben <b>leichte, lufthaltige Knochen</b>?", "Vögel", ["Säugetiere", "Reptilien", "Fische"], "Die leichten Knochen helfen beim Fliegen."],
+    ["Welche Tiere <b>säugen ihre Jungen mit Milch</b>?", "Säugetiere", ["Vögel", "Reptilien", "Amphibien"], "Daher der Name: Säugetiere."],
+    ["Welche Tiere legen <b>Eier mit Kalkschale</b>?", "Vögel", ["Amphibien", "Säugetiere", "Fische"], "Vögel legen Eier mit harter Kalkschale. Reptilien legen meist Eier mit (weicher) Schale an Land."],
+    ["Was ist eine <b>Metamorphose</b>?", "die Umwandlung vom Jungtier zum erwachsenen Tier, z. B. Kaulquappe → Frosch", ["das Häuten einer Schlange", "das Schlüpfen eines Vogels", "der Fellwechsel im Winter"], "Metamorphose = Verwandlung (Buch S. 16)."],
+    ["Womit atmen <b>erwachsene Frösche</b>?", "mit der Lunge und durch die Haut", ["mit Kiemen", "nur durch die Haut", "mit Tracheen"], "Kaulquappen atmen mit Kiemen, erwachsene Amphibien mit Lunge und Haut."],
+    ["Welches Merkmal haben <b>alle</b> Wirbeltiere?", "eine Wirbelsäule", ["Fell", "Lungen", "Federn"], "Alle Wirbeltiere haben ein Innenskelett mit Wirbelsäule."],
+    ["Was bedeutet <b>stromlinienförmig</b>?", "so geformt, dass man sich im Wasser mit wenig Kraft fortbewegt", ["mit Streifen am Körper", "sehr groß und schwer", "mit langen Flossen am Rücken"], "Fische sind stromlinienförmig (Buch S. 16)."],
+  ],
+  "kl.alter": [
+    ["Welche Wirbeltierklasse ist die <b>älteste</b>?", "Fische", ["Amphibien", "Reptilien", "Säugetiere"], "Fische gibt es seit ca. 500 Millionen Jahren."],
+    ["Welche Wirbeltierklasse ist die <b>jüngste</b>?", "Vögel", ["Säugetiere", "Reptilien", "Amphibien"], "Vögel sind vor ca. 150 Millionen Jahren entstanden – nach den Säugetieren."],
+    ["Was ist älter?", "Amphibien", ["Reptilien", "Vögel", "Säugetiere"], "Reihenfolge: Fische – Amphibien – Reptilien – Säugetiere – Vögel."],
+    ["Was ist älter: Säugetiere oder Vögel?", "Säugetiere", ["Vögel", "beide gleich alt"], "Säugetiere ca. 200 Mio. Jahre, Vögel ca. 150 Mio. Jahre."],
+  ],
+  "kl.arten": [
+    ["Welche Klasse hat die <b>meisten</b> Arten?", "Knochenfische (33 600)", ["Vögel (11 000)", "Säugetiere (6 500)", "Reptilien (11 700)"], "Fast die Hälfte aller Wirbeltierarten sind Knochenfische."],
+    ["Welche Klasse hat die <b>wenigsten</b> Arten?", "Knorpelfische (1 200)", ["Säugetiere (6 500)", "Amphibien (8 500)", "Vögel (11 000)"], "Knorpelfische (Haie, Rochen) sind die kleinste Gruppe."],
+    ["Wie viele <b>Säugetierarten</b> gibt es ungefähr?", "6 500", ["65 000", "1 200", "33 600"], "Nur die Knorpelfische haben noch weniger Arten."],
+    ["Welche Klasse hat <b>mehr</b> Arten?", "Reptilien (11 700)", ["Vögel (11 000)"], "Knapp, aber: Reptilien 11 700, Vögel 11 000."],
+    ["Wie viele Wirbeltierarten gibt es ungefähr?", "72 500", ["7 250", "1 Million", "725"], "Stand 2022: fast 72 500 Wirbeltierarten (Buch S. 19)."],
+  ],
+  "t.begriffe": [
+    ["Was bedeutet <b>gleichwarm</b>?", "Die Körpertemperatur bleibt immer ungefähr gleich – das Tier regelt sie selbst.", ["Das Tier ist immer genauso warm wie die Umgebung.", "Das Tier ist immer kalt.", "Das Tier hat im Sommer und Winter gleich viel Fell."], "Gleichwarm = eigenwarm (Vögel, Säugetiere)."],
+    ["Was bedeutet <b>wechselwarm</b>?", "Die Körpertemperatur steigt und sinkt mit der Außentemperatur.", ["Das Tier wechselt zwischen Wasser und Land.", "Das Tier ist abwechselnd krank und gesund.", "Die Körpertemperatur bleibt immer gleich."], "Wechselwarm: Fische, Amphibien, Reptilien."],
+    ["Welche Tiere sind <b>gleichwarm</b>?", "Vögel und Säugetiere", ["Fische und Amphibien", "Reptilien und Vögel", "alle Wirbeltiere"], "Nur Vögel und Säugetiere sind gleichwarm."],
+    ["Ist eine <b>Eidechse</b> gleichwarm oder wechselwarm?", "wechselwarm", ["gleichwarm"], "Reptilien sind wechselwarm – darum sonnen sie sich am Morgen."],
+    ["Ist ein <b>Pinguin</b> gleichwarm oder wechselwarm?", "gleichwarm", ["wechselwarm"], "Vögel sind gleichwarm."],
+    ["Ist ein <b>Frosch</b> gleichwarm oder wechselwarm?", "wechselwarm", ["gleichwarm"], "Amphibien sind wechselwarm."],
+    ["Ist ein <b>Wal</b> gleichwarm oder wechselwarm?", "gleichwarm", ["wechselwarm"], "Wale sind Säugetiere – gleichwarm."],
+    ["Ist ein <b>Hai</b> gleichwarm oder wechselwarm?", "wechselwarm", ["gleichwarm"], "Fische sind wechselwarm."],
+  ],
+  "t.vornach": [
+    ["Welchen <b>Vorteil</b> haben gleichwarme Tiere?", "Sie sind immer aktiv und können fast alle Lebensräume besiedeln.", ["Sie brauchen sehr wenig Nahrung.", "Sie müssen nie schwitzen.", "Sie werden im Winter starr und sparen Energie."], "Egal ob kalt oder warm – sie bleiben beweglich."],
+    ["Welchen <b>Nachteil</b> haben gleichwarme Tiere?", "Sie brauchen sehr viel Energie, also viel Nahrung.", ["Sie werden bei Kälte langsam.", "Sie können nur in warmen Gebieten leben.", "Sie können nicht schwitzen."], "Der Körper muss ständig „heizen“ oder kühlen – das kostet Energie aus der Nahrung."],
+    ["Welchen <b>Vorteil</b> haben wechselwarme Tiere?", "Sie sparen Energie und brauchen wenig Nahrung.", ["Sie sind im Winter besonders schnell.", "Sie können überall auf der Erde leben.", "Sie frieren nie."], "Sie müssen ihren Körper nicht selbst heizen."],
+    ["Welchen <b>Nachteil</b> haben wechselwarme Tiere?", "Bei Kälte werden sie langsam und träge (Kältestarre).", ["Sie brauchen sehr viel Nahrung.", "Sie schwitzen zu viel.", "Sie haben zu viel Fell."], "Darum leben Reptilien meist in wärmeren Regionen."],
+    ["Warum liegt eine Eidechse am Morgen in der Sonne?", "Sie ist wechselwarm und wärmt sich auf, damit sie beweglich wird.", ["Sie will braun werden.", "Sie ist gleichwarm und muss abkühlen.", "Sie schläft dort am besten."], "Wechselwarme Tiere brauchen Wärme von außen."],
+  ],
+  "t.anpassung": [
+    ["Wie <b>kühlt</b> ein Hund seinen Körper?", "durch Hecheln", ["durch Schwitzen am ganzen Körper", "durch Fellwachstum", "durch eine dicke Fettschicht"], "Hunde haben nur an den Pfoten Schweißdrüsen – sie hecheln."],
+    ["Wie kühlt der <b>Mensch</b> seinen Körper?", "durch Schwitzen – das Verdunsten des Schweißes kühlt", ["durch Hecheln", "durch Gänsehaut", "durch die Fettschicht"], "Menschen haben Schweißdrüsen am ganzen Körper."],
+    ["Was hält Säugetiere <b>warm</b>?", "das Fell (Unterfell und Deckhaare)", ["die Schweißdrüsen", "das Hecheln", "erweiterte Blutgefäße"], "Säugetiere tragen als einzige Tiere Haare."],
+    ["Wie halten sich <b>Wale und Robben</b> warm?", "mit einer dicken Fettschicht", ["mit einem dichten Fell", "durch Hecheln", "durch Schwitzen"], "Manche Säugetiere haben statt Fell eine dicke, fettreiche Hautschicht."],
+    ["Was passiert mit den Blutgefäßen der Haut bei <b>Hitze</b>?", "Sie werden weiter – die Haut gibt mehr Wärme ab.", ["Sie werden enger.", "Sie verschwinden.", "Nichts."], "Bei Kälte werden sie enger, damit weniger Wärme verloren geht."],
+    ["Was passiert mit den Blutgefäßen der Haut bei <b>Kälte</b>?", "Sie werden enger – so geht weniger Wärme verloren.", ["Sie werden weiter.", "Sie füllen sich mit Schweiß.", "Nichts."], "Bei Hitze werden sie weiter."],
+  ],
+  "o.systeme": [
+    ["Zu welchem Organsystem gehört der <b>Magen</b>?", "Verdauungssystem", ["Atmungssystem", "Ausscheidungssystem", "Blutgefäßsystem"], "Mund, Speiseröhre, Magen, Darm, Leber … gehören zum Verdauungssystem."],
+    ["Zu welchem Organsystem gehören die <b>Nieren</b>?", "Ausscheidungssystem", ["Verdauungssystem", "Atmungssystem", "Nervensystem"], "Die Nieren filtern Abfallstoffe aus dem Blut."],
+    ["Zu welchem Organsystem gehört das <b>Herz</b>?", "Blutgefäßsystem (Herz-Kreislauf)", ["Atmungssystem", "Nervensystem", "Bewegungssystem"], "Das Herz pumpt das Blut durch die Blutgefäße."],
+    ["Zu welchem Organsystem gehört das <b>Rückenmark</b>?", "Nervensystem", ["Bewegungssystem", "Ausscheidungssystem", "Blutgefäßsystem"], "Gehirn, Rückenmark und Nerven bilden das Nervensystem."],
+    ["Zu welchem Organsystem gehört die <b>Luftröhre</b>?", "Atmungssystem", ["Verdauungssystem", "Blutgefäßsystem", "Nervensystem"], "Nase, Luftröhre und Lunge gehören zum Atmungssystem."],
+    ["Zu welchem Organsystem gehört die <b>Leber</b>?", "Verdauungssystem", ["Ausscheidungssystem", "Atmungssystem", "Nervensystem"], "Leber, Gallenblase und Bauchspeicheldrüse helfen bei der Verdauung."],
+    ["Zu welchem Organsystem gehört die <b>Harnblase</b>?", "Ausscheidungssystem", ["Verdauungssystem", "Bewegungssystem", "Blutgefäßsystem"], "In der Harnblase sammelt sich der Harn."],
+    ["Was ist ein <b>Organsystem</b>?", "eine Gruppe von Organen, die für eine bestimmte Aufgabe zusammenarbeiten", ["ein einzelnes Organ", "ein Teil des Gehirns", "eine Zelle"], "Z. B. arbeiten Nieren, Harnleiter, Harnblase und Harnröhre beim Ausscheiden zusammen."],
+    ["Welcher Muskel trennt Brusthöhle und Bauchhöhle?", "das Zwerchfell", ["der Bizeps", "das Herz", "der Magen"], "Oben in der Brusthöhle: Herz und Lunge. Unten in der Bauchhöhle: Magen, Darm, Leber …"],
+  ],
+  "o.aufgaben": [
+    ["Welches Organsystem nimmt <b>Sauerstoff</b> auf und gibt <b>Kohlenstoffdioxid</b> ab?", "Atmungssystem", ["Blutgefäßsystem", "Verdauungssystem", "Ausscheidungssystem"], "Das passiert in der Lunge."],
+    ["Welches Organsystem <b>filtert Abfallstoffe aus dem Blut</b>?", "Ausscheidungssystem", ["Verdauungssystem", "Atmungssystem", "Nervensystem"], "Die Nieren filtern das Blut, der Harn wird ausgeschieden."],
+    ["Welches Organsystem <b>verteilt wichtige Stoffe und Wärme</b> im Körper?", "Blutgefäßsystem", ["Nervensystem", "Verdauungssystem", "Bewegungssystem"], "Das Blut transportiert Stoffe, Wärme und Abfallstoffe."],
+    ["Welches Organsystem <b>zerlegt die Nahrung</b> in kleinste Teile?", "Verdauungssystem", ["Ausscheidungssystem", "Atmungssystem", "Blutgefäßsystem"], "Die verdauten Stoffe werden ins Blut aufgenommen."],
+    ["Welches Organsystem <b>nimmt Informationen auf</b>, verarbeitet sie und lässt uns reagieren?", "Nervensystem", ["Blutgefäßsystem", "Bewegungssystem", "Atmungssystem"], "Gehirn, Rückenmark und Nerven."],
+    ["Welches Organsystem <b>stützt den Körper</b>, schützt Organe und ermöglicht Bewegung?", "Bewegungssystem", ["Nervensystem", "Blutgefäßsystem", "Verdauungssystem"], "Knochen und Muskeln arbeiten zusammen."],
+  ],
+  "s.aufbau": [
+    ["Woraus besteht der Bewegungsapparat?", "aus dem Skelett (Knochen, Knorpel) und den Muskeln", ["nur aus Knochen", "nur aus Muskeln", "aus Herz und Blutgefäßen"], "Das Skelett ist der passive, die Muskeln der aktive Teil."],
+    ["Was verbindet <b>Muskeln mit Knochen</b>?", "Sehnen", ["Bänder", "Nerven", "Gelenke"], "Sehne = Verbindung von Knochen und Muskeln. Band = Verbindung von Knochen und Knochen."],
+    ["Was verbindet <b>Knochen mit Knochen</b>?", "Bänder", ["Sehnen", "Muskeln", "Nerven"], "Bänder halten die Knochen im Gelenk zusammen."],
+    ["Was ist der <b>aktive</b> Teil des Bewegungsapparats?", "die Muskeln", ["die Knochen", "die Knorpel", "die Bänder"], "Die Muskeln bewegen die Knochen."],
+    ["Was bilden <b>Rippen und Brustbein</b> zusammen?", "den Brustkorb", ["den Schultergürtel", "das Becken", "die Wirbelsäule"], "Der Brustkorb schützt Herz und Lunge."],
+    ["Was bilden <b>Schulterblatt und Schlüsselbein</b> zusammen?", "den Schultergürtel", ["den Brustkorb", "das Becken", "den Schädel"], "Der Schultergürtel verbindet die Arme mit dem Rumpf."],
+    ["Was verbindet die <b>Beine mit dem Rumpf</b>?", "das Becken", ["der Schultergürtel", "die Kniescheibe", "das Brustbein"], "Der Schultergürtel verbindet die Arme mit dem Rumpf, das Becken die Beine."],
+    ["Welcher Knochen des Schädels ist <b>beweglich</b>?", "der Unterkiefer", ["der Oberkiefer", "die Stirn", "keiner"], "Der Unterkiefer ist der einzige bewegliche Knochen des Schädels."],
+    ["Aus wie vielen Knochen besteht das Skelett ungefähr?", "etwas mehr als 200", ["etwa 50", "etwa 1000", "genau 100"], "Buch S. 23."],
+    ["Was ist <b>keine</b> Aufgabe des Skeletts?", "Blut durch den Körper pumpen", ["dem Körper Halt und Gestalt geben", "innere Organe schützen", "mit den Muskeln Bewegungen ermöglichen"], "Blut pumpen macht das Herz."],
+  ],
+  "s.knorpel": [
+    ["Was ist der Unterschied zwischen Knochen und Knorpel?", "Knochen sind fest und hart, Knorpel sind fest und elastisch.", ["Knochen sind weich, Knorpel sind hart.", "Es gibt keinen Unterschied.", "Knorpel sind aus Calcium, Knochen aus Fett."], "Knorpel federn Stöße und Erschütterungen ab."],
+    ["Wo findet man beim Menschen <b>Knorpel</b>?", "in den Gelenken, in den Bandscheiben, in Ohrmuschel und Nasenspitze", ["im Gehirn", "im Oberschenkelknochen in der Mitte", "im Magen"], "Auch zwischen Rippen und Brustbein ist Knorpel."],
+    ["Welche Stoffe machen den Knochen <b>fest und hart</b>?", "Calcium und Phosphor", ["Fett und Wasser", "Eiweiß und Zucker", "Sauerstoff"], "Buch S. 22."],
+    ["Woraus bestehen viele Knochen bei <b>Kleinkindern</b> zuerst?", "aus Knorpel", ["aus Fett", "aus Muskeln", "aus Haut"], "Erst mit dem Wachstum werden daraus Knochen."],
+    ["Was liegt zwischen den Wirbeln?", "die Bandscheiben (aus Knorpel)", ["Gelenkschmiere", "Muskeln", "Luft"], "Die Bandscheiben federn Stöße ab."],
+  ],
+  "s.roehre": [
+    ["Wo werden <b>Blutzellen</b> gebildet?", "im roten Knochenmark", ["in der Knochenrinde", "im Gelenkknorpel", "in der Beinhaut"], "Rotes Knochenmark zwischen den Knochenbälkchen bildet Blutzellen."],
+    ["Was ist im Inneren der Markhöhle bei <b>Erwachsenen</b>?", "gelbes Knochenmark (Fett)", ["rotes Knochenmark", "Luft", "Knorpel"], "Bei Kindern ist dort noch rotes Knochenmark."],
+    ["Welche Aufgabe hat die <b>Beinhaut</b>?", "Sie enthält Nerven und Blutgefäße und ernährt den Knochen.", ["Sie bildet Blutzellen.", "Sie federt Stöße ab.", "Sie lässt den Knochen wachsen."], "Die Beinhaut (Knochenhaut) umgibt den Knochen."],
+    ["Wo wächst der Knochen in die Länge?", "an der Wachstumsfuge", ["in der Markhöhle", "in der Beinhaut", "im Gelenkknorpel"], "Bei Kindern und Jugendlichen."],
+    ["Warum sind die Knochenenden <b>gitterartig</b> wie ein Schwamm aufgebaut?", "Dadurch ist der Knochen leicht und trotzdem stabil.", ["Damit Luft hineinkommt.", "Damit er schneller bricht.", "Damit Wasser gespeichert wird."], "Die Knochenbälkchen machen den Knochen leicht und ein bisschen elastisch."],
+    ["Was ist die <b>Knochenrinde</b>?", "die äußere, dichte und harte Knochenschicht", ["der Knorpel am Ende", "das Fett im Inneren", "die Haut um den Knochen"], "Calcium und Phosphor machen sie hart."],
+    ["Welche Aufgabe hat der <b>Gelenkknorpel</b> am Knochenende?", "Er federt Stöße ab.", ["Er bildet Blutzellen.", "Er speichert Fett.", "Er ernährt den Knochen."], "Glatt und elastisch – so reiben die Knochen nicht."],
+  ],
+  "s.formen": [
+    ["Zu welcher Knochenart gehört der <b>Oberschenkelknochen</b>?", "lange Knochen (Röhrenknochen)", ["platte Knochen", "kurze Knochen"], "Lange Knochen stützen den Körper."],
+    ["Zu welcher Knochenart gehört das <b>Schulterblatt</b>?", "platte Knochen", ["lange Knochen", "kurze Knochen"], "Platte Knochen schützen Organe."],
+    ["Zu welcher Knochenart gehören die <b>Wirbel</b>?", "kurze Knochen", ["lange Knochen", "platte Knochen"], "Die Wirbelkörper sind kurze Knochen und schützen das Rückenmark."],
+    ["Zu welcher Knochenart gehören die <b>Schädelknochen</b>?", "platte Knochen", ["kurze Knochen", "lange Knochen"], "Sie schützen das Gehirn."],
+    ["Welche Aufgabe haben vor allem die <b>platten Knochen</b>?", "Sie schützen lebenswichtige Organe.", ["Sie bilden das meiste Blut.", "Sie machen die Finger beweglich.", "Sie lassen uns wachsen."], "Schädel → Gehirn, Rippen und Brustbein → Herz und Lunge."],
+    ["Welche Aufgabe haben vor allem die <b>langen Knochen</b>?", "Sie stützen den Körper und bilden im Knochenmark Blutzellen.", ["Sie schützen das Gehirn.", "Sie schützen das Rückenmark.", "Sie federn Stöße ab."], "Lange Knochen = Röhrenknochen, z. B. Oberschenkel und Oberarm."],
+    ["Welcher Knochen schützt <b>Herz und Lunge</b>?", "das Brustbein mit den Rippen", ["das Becken", "das Schulterblatt", "die Kniescheibe"], "Rippen und Brustbein bilden den Brustkorb."],
+  ],
+  "s.wirbel": [
+    ["Wie viele <b>Halswirbel</b> hat der Mensch?", "7", ["5", "12", "10"], "Merke: 7 – 12 – 5."],
+    ["Wie viele <b>Brustwirbel</b> hat der Mensch?", "12", ["7", "5", "24"], "An den 12 Brustwirbeln hängen die 12 Rippenpaare."],
+    ["Wie viele <b>Lendenwirbel</b> hat der Mensch?", "5", ["7", "12", "3"], "Merke: 7 – 12 – 5."],
+    ["Was läuft durch das Loch in den Wirbeln?", "das Rückenmark", ["die Luftröhre", "die Speiseröhre", "ein Muskel"], "Die Wirbel schützen das Rückenmark."],
+    ["Welche Form hat die Wirbelsäule?", "die Form eines Doppel-S", ["ganz gerade", "die Form eines C", "die Form eines Kreises"], "Das Doppel-S federt Stöße ab."],
+    ["Was ist das unterste Stück der Wirbelsäule?", "das Steißbein", ["das Kreuzbein", "der Lendenwirbel", "das Becken"], "Von oben: Halswirbel – Brustwirbel – Lendenwirbel – Kreuzbein – Steißbein."],
+    ["Was federt zwischen den Wirbeln Stöße ab?", "die Bandscheiben", ["die Rippen", "die Sehnen", "das Rückenmark"], "Bandscheiben sind aus Knorpel."],
+  ],
+  "s.knochen": [
+    ["Welche zwei Knochen liegen im <b>Unterarm</b>?", "Elle und Speiche", ["Schienbein und Wadenbein", "Schlüsselbein und Schulterblatt", "Oberarmknochen und Elle"], "Speiche auf der Daumenseite, Elle auf der Seite des kleinen Fingers."],
+    ["Welche zwei Knochen liegen im <b>Unterschenkel</b>?", "Schienbein und Wadenbein", ["Elle und Speiche", "Oberschenkelknochen und Kniescheibe", "Becken und Steißbein"], "Das Schienbein ist der dicke Knochen vorne."],
+    ["Wie heißt der Knochen im <b>Oberarm</b>?", "Oberarmknochen", ["Elle", "Schulterblatt", "Speiche"], "Daran schließen Elle und Speiche an."],
+    ["Welcher Knochen liegt <b>vorne am Knie</b>?", "die Kniescheibe", ["das Schienbein", "das Wadenbein", "das Becken"], "Buch S. 23."],
+    ["Welcher Knochen liegt auf der <b>Daumenseite</b> des Unterarms?", "Speiche", ["Elle", "Wadenbein", "Schlüsselbein"], "Speiche = Daumenseite."],
+    ["Wie heißt der längste Knochen des Menschen?", "Oberschenkelknochen", ["Schienbein", "Oberarmknochen", "Wirbelsäule"], "Er ist ein typischer Röhrenknochen."],
+  ],
+  "g.gegen": [
+    ["Was kann ein Muskel <b>nicht</b>?", "sich selbst strecken (dehnen)", ["sich zusammenziehen", "kürzer werden", "einen Knochen bewegen"], "Ein Muskel kann sich nur verkürzen. Gedehnt wird er vom Gegenspieler."],
+    ["Was passiert, wenn du den Arm <b>beugst</b>?", "Der Bizeps zieht sich zusammen, der Trizeps wird gedehnt.", ["Der Trizeps zieht sich zusammen, der Bizeps wird gedehnt.", "Beide ziehen sich zusammen.", "Beide werden gedehnt."], "Bizeps = Armbeuger."],
+    ["Was passiert, wenn du den Arm <b>streckst</b>?", "Der Trizeps zieht sich zusammen, der Bizeps wird gedehnt.", ["Der Bizeps zieht sich zusammen, der Trizeps wird gedehnt.", "Der Bizeps wird länger, weil er sich streckt.", "Die Sehnen ziehen den Arm gerade."], "Trizeps = Armstrecker."],
+    ["Wie heißt der <b>Armbeuger</b> noch?", "Bizeps", ["Trizeps", "Zwerchfell", "Sehne"], "Armbeuger = Bizeps, Armstrecker = Trizeps."],
+    ["Warum braucht jeder Muskel einen <b>Gegenspieler</b>?", "Weil ein Muskel sich nur zusammenziehen, aber nicht selbst strecken kann.", ["Weil ein Muskel allein zu schwach ist.", "Weil Muskeln immer zu zweit wachsen.", "Damit der Knochen nicht bricht."], "Das ist das Gegenspielerprinzip."],
+    ["Womit sind Skelettmuskeln an den Knochen befestigt?", "mit Sehnen", ["mit Bändern", "mit Knorpel", "mit Gelenkschmiere"], "Sehnen verbinden Muskeln und Knochen."],
+  ],
+  "g.aufbau": [
+    ["Welcher Teil des Gelenks ist <b>nach außen gewölbt</b>?", "der Gelenkkopf", ["die Gelenkpfanne", "die Gelenkkapsel", "das Band"], "Der Gelenkkopf passt in die nach innen gewölbte Gelenkpfanne."],
+    ["Wozu ist die <b>Gelenkschmiere</b> da?", "Damit die Knochen nicht aneinander reiben.", ["Damit das Gelenk wächst.", "Damit Blutzellen entstehen.", "Damit das Gelenk steif bleibt."], "Knorpel und Schmiere verhindern das Reiben."],
+    ["Was <b>umschließt</b> das ganze Gelenk?", "die Gelenkkapsel", ["der Gelenkknorpel", "die Gelenkpfanne", "die Haut"], "Die Kapsel hält die Gelenkschmiere im Gelenk."],
+    ["Was hält die Knochen im Gelenk <b>fest zusammen</b>?", "die Bänder", ["die Sehnen", "die Gelenkschmiere", "der Knorpel"], "Bänder sind fest und wenig elastisch."],
+    ["Was überzieht die Knochenenden im Gelenk?", "der Gelenkknorpel", ["die Gelenkkapsel", "die Beinhaut", "die Gelenkschmiere"], "Er ist weich, glatt und federt Stöße ab."],
+    ["Was ist ein Gelenk?", "eine bewegliche Verbindung zwischen Knochen", ["ein Muskel", "ein besonders harter Knochen", "eine Sehne"], "Buch S. 24."],
+  ],
+  "g.arten": [
+    ["Welche Art Gelenk ist das <b>Schultergelenk</b>?", "Kugelgelenk", ["Scharniergelenk"], "Den Arm kannst du in viele Richtungen drehen."],
+    ["Welche Art Gelenk ist das <b>Ellbogengelenk</b>?", "Scharniergelenk", ["Kugelgelenk"], "Der Unterarm geht nur auf und ab."],
+    ["Welche Art Gelenk ist das <b>Hüftgelenk</b>?", "Kugelgelenk", ["Scharniergelenk"], "Das Bein lässt sich in viele Richtungen bewegen."],
+    ["Welche Art Gelenk ist das <b>Kniegelenk</b>?", "Scharniergelenk", ["Kugelgelenk"], "Das Knie beugt und streckt sich nur in eine Richtung."],
+    ["Was ist der Unterschied zwischen Kugel- und Scharniergelenk?", "Das Kugelgelenk ist in viele Richtungen beweglich, das Scharniergelenk nur auf und ab.", ["Das Scharniergelenk ist beweglicher.", "Das Kugelgelenk ist nur im Fuß.", "Es gibt keinen Unterschied."], "Der Bewegungsgrad ist verschieden."],
+  ],
+  "h.aufbau": [
+    ["Wie heißen die drei Hautschichten – von außen nach innen?", "Oberhaut – Lederhaut – Unterhaut", ["Lederhaut – Oberhaut – Unterhaut", "Oberhaut – Unterhaut – Lederhaut", "Hornhaut – Fetthaut – Muskelhaut"], "Ganz außen die Oberhaut mit der Hornschicht."],
+    ["In welcher Schicht liegen die <b>Schweißdrüsen</b> und <b>Talgdrüsen</b>?", "in der Lederhaut", ["in der Oberhaut", "in der Unterhaut", "in der Hornschicht"], "In der Lederhaut: Blutgefäße, Nerven, Sinneskörperchen, Talg- und Schweißdrüsen."],
+    ["In welcher Schicht wird <b>Fett</b> gespeichert?", "in der Unterhaut", ["in der Lederhaut", "in der Oberhaut", "in der Keimschicht"], "Die Fettschicht der Unterhaut."],
+    ["Was macht die <b>Keimschicht</b>?", "Sie bildet ständig neue Hautzellen, Haare und Nägel.", ["Sie bildet Schweiß.", "Sie speichert Fett.", "Sie verbindet die Haut mit den Muskeln."], "Die Keimschicht liegt in der Oberhaut und enthält die Farbstoffe."],
+    ["Was passiert mit der <b>Hornschicht</b>?", "Alte Hautteile werden als kleine Schuppen abgestoßen.", ["Sie bildet Haare.", "Sie speichert Fett.", "Sie bildet Blut."], "Darunter bildet die Keimschicht neue Zellen."],
+    ["Wo liegen die <b>Farbstoffe</b>, die die Hautfarbe ausmachen?", "in der Oberhaut (Keimschicht)", ["in der Unterhaut", "in den Schweißdrüsen", "im Blut"], "Buch S. 30."],
+    ["Welche Aufgabe hat die <b>Unterhaut</b>?", "Sie verbindet die Haut mit den Muskeln und speichert Fett.", ["Sie bildet Haare und Nägel.", "Sie bildet Schweiß.", "Sie wird als Schuppen abgestoßen."], "Buch S. 30."],
+  ],
+  "h.sinne": [
+    ["Was kannst du mit der Haut <b>nicht</b> wahrnehmen?", "Farben", ["Kälte", "Schmerz", "Berührung"], "Mit der Haut spürst du Berührung (Druck), Schmerz, Wärme und Kälte."],
+    ["Was kannst du mit der Haut <b>nicht</b> wahrnehmen?", "Gerüche", ["Wärme", "Druck", "Schmerz"], "Riechen kannst du mit der Nase."],
+    ["Womit nimmt die Haut Berührung, Wärme und Kälte wahr?", "mit den Sinneskörperchen", ["mit den Talgdrüsen", "mit den Haaren", "mit der Fettschicht"], "Die Sinneskörperchen liegen am Ende der Nerven in der Lederhaut."],
+    ["Welche ist <b>keine</b> Aufgabe der Haut?", "Blut bilden", ["Schutz vor Krankheitserregern", "Hilfe bei der Regelung der Körpertemperatur", "Ausscheidung von Abfallstoffen"], "Blut wird im roten Knochenmark gebildet."],
+    ["Welches Vitamin bildet die Haut mit Hilfe von Sonnenlicht?", "Vitamin D", ["Vitamin C", "Vitamin A", "Vitamin B"], "Vitamin D macht Knochen stabil (Arbeitsblatt Sonnenschutz)."],
+  ],
+  "h.fett": [
+    ["Welche Aufgaben hat die <b>Fettschicht der Unterhaut</b>?", "Energiereserve, Kälteschutz und Stoßdämpfer", ["Sie bildet Schweiß und kühlt.", "Sie macht die Haare geschmeidig.", "Sie bildet neue Hautzellen."], "Buch S. 30."],
+    ["Was machen die <b>Talgdrüsen</b>?", "Sie bilden Talg, der Haut und Haare geschmeidig macht.", ["Sie bilden Schweiß zum Kühlen.", "Sie speichern Energie.", "Sie spüren Schmerz."], "Talg = fettartiger Stoff."],
+    ["Was machen die <b>Schweißdrüsen</b>?", "Sie bilden Schweiß – er kühlt den Körper und scheidet Abfallstoffe aus.", ["Sie machen die Haut geschmeidig.", "Sie speichern Fett.", "Sie bilden Haare."], "Nicht verwechseln: Talg macht geschmeidig, Schweiß kühlt."],
+    ["Warum friert ein Mensch mit wenig Unterhautfett schneller?", "Weil die Fettschicht vor Kälte schützt.", ["Weil er weniger schwitzt.", "Weil er weniger Haare hat.", "Weil seine Talgdrüsen fehlen."], "Fett ist ein Kälteschutz – Wale haben deshalb eine dicke Fettschicht."],
+  ],
+};
+
+// Begriffe selbst schreiben (Fachbegriffe). [Frage, [akzeptierte Antworten], Erklärung]
+const FREI = {
+  "leben.bio": [["Biologie heißt übersetzt „Lehre vom …“?", ["Leben"], "bios = Leben, logos = Lehre."]],
+  "leben.wirbel": [["Tiere ohne Wirbelsäule nennt man …", ["Wirbellose", "wirbellose Tiere", "Wirbellose Tiere"], "Wirbelsäule vorhanden → Wirbeltier, nicht vorhanden → Wirbelloses Tier."],
+    ["Wie viel Prozent der Tierarten sind <b>Wirbellose</b>? (Zahl)", ["93", "93 %", "93%", "97", "97 %", "97%"], "Arbeitsblatt: 93 % (im Buch S. 12: nur 3 % sind Wirbeltiere, also 97 % Wirbellose)."]],
+  "leben.kennz": [["Nenne das Kennzeichen: Ein Lebewesen bekommt Nachkommen.", ["Fortpflanzung"], "Fortpflanzung = Nachkommen erzeugen."],
+    ["Nenne das Kennzeichen: Ein Lebewesen nimmt Stoffe auf, baut sie um und gibt Stoffe ab.", ["Stoffwechsel"], "Zum Stoffwechsel gehören Ernährung, Verdauung, Atmung und Ausscheidung."],
+    ["Nenne das Kennzeichen: Ein Lebewesen nimmt die Umwelt wahr und reagiert auf Reize.", ["Reizbarkeit", "Reaktion auf die Umwelt", "Reaktionen auf die Umwelt"], "Reizbarkeit = Reaktion auf die Umwelt."]],
+  "kl.namen": [["Wie heißt die Wirbeltierklasse der Frösche und Molche?", ["Amphibien", "Lurche"], "Amphibien = Lurche."],
+    ["Wie heißt die Wirbeltierklasse der Eidechsen und Schlangen?", ["Reptilien", "Kriechtiere"], "Reptilien = Kriechtiere."],
+    ["Zu welcher Fischgruppe gehören Haie und Rochen?", ["Knorpelfische"], "Ihr Skelett besteht aus Knorpel."]],
+  "kl.merkmale": [["Wie heißt die Verwandlung von der Kaulquappe zum Frosch?", ["Metamorphose"], "Metamorphose = Umwandlung vom Jungtier zum erwachsenen Tier."],
+    ["Womit atmen Fische?", ["Kiemen", "mit Kiemen"], "Fische atmen immer mit Kiemen."]],
+  "t.begriffe": [["Tiere, deren Körpertemperatur sich mit der Außentemperatur ändert, nennt man …", ["wechselwarm", "wechselwarme Tiere", "Wechselwarme"], "Fische, Amphibien, Reptilien."],
+    ["Tiere, die ihre Körpertemperatur selbst gleich halten, nennt man …", ["gleichwarm", "gleichwarme Tiere", "Gleichwarme", "eigenwarm"], "Vögel und Säugetiere."]],
+  "o.systeme": [["Das Organsystem aus Gehirn, Rückenmark und Nerven heißt …", ["Nervensystem"], "Es nimmt Informationen auf und verarbeitet sie."],
+    ["Das Organsystem aus Nieren, Harnleiter, Harnblase und Harnröhre heißt …", ["Ausscheidungssystem"], "Es filtert Abfallstoffe aus dem Blut."],
+    ["Der flache Muskel zwischen Brusthöhle und Bauchhöhle heißt …", ["Zwerchfell"], "Buch S. 21."]],
+  "s.aufbau": [["Die Verbindung von Muskel und Knochen heißt …", ["Sehne", "Sehnen"], "Sehne = Muskel ↔ Knochen."],
+    ["Die Verbindung von Knochen und Knochen heißt …", ["Band", "Bänder"], "Band = Knochen ↔ Knochen."]],
+  "s.roehre": [["Im roten … werden Blutzellen gebildet.", ["Knochenmark"], "Rotes Knochenmark bildet Blutzellen."],
+    ["Die Haut um den Knochen mit Nerven und Blutgefäßen heißt …", ["Beinhaut", "Knochenhaut"], "Sie ernährt den Knochen."]],
+  "s.wirbel": [["Wie viele Halswirbel hat der Mensch? (Zahl)", ["7", "sieben"], "7 – 12 – 5."], ["Wie viele Brustwirbel hat der Mensch? (Zahl)", ["12", "zwölf"], "7 – 12 – 5."], ["Wie viele Lendenwirbel hat der Mensch? (Zahl)", ["5", "fünf"], "7 – 12 – 5."],
+    ["Die Knorpelscheiben zwischen den Wirbeln heißen …", ["Bandscheiben", "Bandscheibe"], "Sie federn Stöße ab."]],
+  "g.gegen": [["Der Armbeuger heißt mit Fachwort …", ["Bizeps"], "Armbeuger = Bizeps."], ["Der Armstrecker heißt mit Fachwort …", ["Trizeps"], "Armstrecker = Trizeps."]],
+  "g.arten": [["Ein Gelenk, das sich in viele Richtungen drehen lässt, heißt …", ["Kugelgelenk"], "z. B. Schulter, Hüfte."], ["Ein Gelenk, das sich nur auf und ab bewegen lässt, heißt …", ["Scharniergelenk"], "z. B. Ellbogen, Knie."]],
+  "h.aufbau": [["Die mittlere Hautschicht heißt …", ["Lederhaut"], "Oberhaut – Lederhaut – Unterhaut."], ["Die innerste Hautschicht heißt …", ["Unterhaut"], "Hier wird Fett gespeichert."]],
+  "h.fett": [["Den fettartigen Stoff, der Haut und Haare geschmeidig macht, nennt man …", ["Talg"], "Er kommt aus den Talgdrüsen."]],
+};
+
+// Reihenfolge-Aufgaben
+const REIHEN = {
+  "kl.alter": [["Ordne die Wirbeltierklassen von der <b>ältesten</b> zur <b>jüngsten</b>.", ["Fische", "Amphibien", "Reptilien", "Säugetiere", "Vögel"], "Fische (500 Mio.) – Amphibien (400) – Reptilien (300) – Säugetiere (200) – Vögel (150)."]],
+  "kl.arten": [["Ordne nach der Zahl der Arten – von den <b>meisten</b> zu den <b>wenigsten</b>.", ["Knochenfische", "Reptilien", "Vögel", "Amphibien", "Säugetiere", "Knorpelfische"], "33 600 – 11 700 – 11 000 – 8 500 – 6 500 – 1 200."]],
+  "s.wirbel": [["Ordne die Abschnitte der Wirbelsäule von <b>oben</b> nach <b>unten</b>.", ["Halswirbel", "Brustwirbel", "Lendenwirbel", "Kreuzbein", "Steißbein"], "Hals (7) – Brust (12) – Lende (5) – Kreuzbein – Steißbein."]],
+  "h.aufbau": [["Ordne die Hautschichten von <b>außen</b> nach <b>innen</b>.", ["Oberhaut", "Lederhaut", "Unterhaut"], "Oberhaut – Lederhaut – Unterhaut (darunter die Muskulatur)."]],
+};
+
+// Zuordnen: [Frage, Kategorien, [[Begriff, Kategorie]…]] – es kommen je Runde 5 Begriffe dran
+const SORT = {
+  "o.systeme": ["Zu welchem Organsystem gehört das Organ?", ["Verdauung", "Atmung", "Blutgefäße", "Ausscheidung", "Nerven", "Bewegung"],
+    [["Magen", "Verdauung"], ["Dünndarm", "Verdauung"], ["Dickdarm", "Verdauung"], ["Speiseröhre", "Verdauung"], ["Leber", "Verdauung"], ["Gallenblase", "Verdauung"], ["Bauchspeicheldrüse", "Verdauung"], ["Mastdarm", "Verdauung"],
+      ["Lunge", "Atmung"], ["Luftröhre", "Atmung"], ["Nasenhöhle", "Atmung"], ["Herz", "Blutgefäße"], ["Arterien", "Blutgefäße"], ["Venen", "Blutgefäße"], ["Kapillaren", "Blutgefäße"],
+      ["Nieren", "Ausscheidung"], ["Harnleiter", "Ausscheidung"], ["Harnblase", "Ausscheidung"], ["Harnröhre", "Ausscheidung"], ["Gehirn", "Nerven"], ["Rückenmark", "Nerven"], ["Nerven", "Nerven"],
+      ["Knochen", "Bewegung"], ["Muskeln", "Bewegung"], ["Sehnen", "Bewegung"], ["Gelenke", "Bewegung"]]],
+  "kl.namen": ["Zu welcher Wirbeltierklasse gehört das Tier?", ["Fische", "Amphibien", "Reptilien", "Vögel", "Säugetiere"],
+    [["Hecht", "Fische"], ["Hai", "Fische"], ["Forelle", "Fische"], ["Seepferdchen", "Fische"], ["Frosch", "Amphibien"], ["Kröte", "Amphibien"], ["Molch", "Amphibien"], ["Feuersalamander", "Amphibien"],
+      ["Kreuzotter", "Reptilien"], ["Eidechse", "Reptilien"], ["Schildkröte", "Reptilien"], ["Krokodil", "Reptilien"], ["Blindschleiche", "Reptilien"], ["Elster", "Vögel"], ["Pinguin", "Vögel"], ["Strauß", "Vögel"], ["Amsel", "Vögel"],
+      ["Eichhörnchen", "Säugetiere"], ["Wal", "Säugetiere"], ["Fledermaus", "Säugetiere"], ["Delfin", "Säugetiere"], ["Mensch", "Säugetiere"], ["Igel", "Säugetiere"]]],
+  "kl.merkmale": ["Zu welcher Klasse passt das Merkmal?", ["Fische", "Amphibien", "Reptilien", "Vögel", "Säugetiere"],
+    [["atmen immer mit Kiemen", "Fische"], ["leben immer im Wasser", "Fische"], ["stromlinienförmiger Körper", "Fische"], ["feuchte, drüsenreiche Haut", "Amphibien"], ["müssen zur Fortpflanzung ins Wasser", "Amphibien"], ["leben zeitweise an Land, zeitweise im Wasser", "Amphibien"],
+      ["trockene Haut aus Hornschuppen", "Reptilien"], ["legen meist Eier mit Schale an Land ab", "Reptilien"], ["leben meist in wärmeren Regionen", "Reptilien"], ["haben Federn", "Vögel"], ["leichte, lufthaltige Knochen", "Vögel"], ["legen Eier mit Kalkschale", "Vögel"], ["gehen immer auf zwei Beinen", "Vögel"],
+      ["säugen die Jungen mit Milch", "Säugetiere"], ["haben meist ein Fell", "Säugetiere"], ["bringen lebende Junge zur Welt", "Säugetiere"]]],
+  "t.begriffe": ["Gleichwarm oder wechselwarm?", ["gleichwarm", "wechselwarm"],
+    [["Hund", "gleichwarm"], ["Amsel", "gleichwarm"], ["Mensch", "gleichwarm"], ["Pinguin", "gleichwarm"], ["Wal", "gleichwarm"], ["Fledermaus", "gleichwarm"], ["Frosch", "wechselwarm"], ["Eidechse", "wechselwarm"], ["Forelle", "wechselwarm"], ["Krokodil", "wechselwarm"], ["Hai", "wechselwarm"], ["Molch", "wechselwarm"]]],
+  "s.formen": ["Welche Knochenart ist das?", ["lang", "platt", "kurz"],
+    [["Oberschenkelknochen", "lang"], ["Oberarmknochen", "lang"], ["Schienbein", "lang"], ["Elle", "lang"], ["Schädelknochen", "platt"], ["Schulterblatt", "platt"], ["Brustbein", "platt"], ["Becken", "platt"], ["Rippen", "platt"],
+      ["Wirbel", "kurz"], ["Fingerknochen", "kurz"], ["Zehenknochen", "kurz"], ["Handwurzelknochen", "kurz"], ["Fußwurzelknochen", "kurz"]]],
+  "h.aufbau": ["In welcher Hautschicht liegt das?", ["Oberhaut", "Lederhaut", "Unterhaut"],
+    [["Hornschicht", "Oberhaut"], ["Keimschicht", "Oberhaut"], ["Farbstoffe der Haut", "Oberhaut"], ["Schweißdrüse", "Lederhaut"], ["Talgdrüse", "Lederhaut"], ["Sinneskörperchen", "Lederhaut"], ["Haarwurzel", "Lederhaut"], ["Fettgewebe", "Unterhaut"]]],
+  "leben.kennz": ["Welches Kennzeichen des Lebens ist das?", ["Fortpflanzung", "Stoffwechsel", "Wachstum und Entwicklung", "Reizbarkeit", "Bewegung"],
+    [["Die Katze bekommt Junge.", "Fortpflanzung"], ["Der Baum bildet Samen.", "Fortpflanzung"], ["Das Reh frisst Gras.", "Stoffwechsel"], ["Wir atmen.", "Stoffwechsel"], ["Der Hund scheidet Harn aus.", "Stoffwechsel"], ["Aus der Raupe wird ein Schmetterling.", "Wachstum und Entwicklung"], ["Das Baby wird größer.", "Wachstum und Entwicklung"],
+      ["Die Katze erschrickt bei einem lauten Knall.", "Reizbarkeit"], ["Die Pupille wird im Hellen kleiner.", "Reizbarkeit"], ["Die Blüte öffnet sich am Morgen.", "Bewegung"], ["Der Fisch schwimmt davon.", "Bewegung"]]],
+  "g.arten": ["Kugelgelenk oder Scharniergelenk?", ["Kugelgelenk", "Scharniergelenk"],
+    [["Schultergelenk", "Kugelgelenk"], ["Hüftgelenk", "Kugelgelenk"], ["Ellbogengelenk", "Scharniergelenk"], ["Kniegelenk", "Scharniergelenk"], ["Fingergelenk", "Scharniergelenk"]]],
+};
+
+// =====================================================================
+// FRAGENKATALOG der Lehrerin – Musterantwort + Punkte, die in der Antwort vorkommen sollen
+// punkte: [Text, [Suchwörter …]] – ein Punkt zählt, wenn eines der Suchwörter vorkommt
+// =====================================================================
+const FRAGEN = [
+  { nr: 1, karte: "leben.bio", f: "Mit was beschäftigt sich die Biologie?",
+    muster: "Biologie ist die Lehre vom Leben. Sie beschäftigt sich mit allen Lebewesen (Menschen, Tieren und Pflanzen) und ihren Beziehungen zueinander und zur Natur.",
+    punkte: [["Lehre vom Leben", ["lehre vom leben", "leben"]], ["Lebewesen (Menschen, Tiere, Pflanzen)", ["lebewesen", "tiere", "pflanzen", "menschen"]], ["Beziehungen zueinander und zur Natur", ["beziehung", "zueinander", "natur", "umwelt"]]] },
+  { nr: 2, karte: "leben.wirbel", f: "Wie viele % der Tiere sind Wirbeltiere, wie viele Wirbellose?",
+    muster: "Nur ca. 7 % der Tierarten sind Wirbeltiere, ca. 93 % sind Wirbellose (Arbeitsblatt). Im Buch steht: nur 3 % sind Wirbeltiere.",
+    punkte: [["Wirbeltiere: ca. 7 % (Buch: 3 %)", ["7", "3"]], ["Wirbellose: ca. 93 % (Buch: 97 %)", ["93", "97"]]] },
+  { nr: 3, karte: "leben.schluessel", f: "Was ist ein Bestimmungsschlüssel und wozu braucht man ihn in der Biologie?",
+    muster: "Mit einem Bestimmungsschlüssel kann man ein Lebewesen Schritt für Schritt anhand seiner Merkmale bestimmen. Bei jeder Abzweigung entscheidet man zwischen zwei Merkmalen (ja/nein). So findet man heraus, zu welcher Gruppe ein unbekanntes Tier oder eine Pflanze gehört.",
+    punkte: [["nach Merkmalen", ["merkmal"]], ["Schritt für Schritt / ja-nein-Entscheidungen", ["schritt", "ja", "nein", "entscheid", "abzweig", "frage"]], ["um Lebewesen zu bestimmen / einzuordnen", ["bestimm", "einordn", "zuordn", "gruppe", "erkenn"]]] },
+  { nr: 4, karte: "leben.kennz", f: "Welche 5 Kennzeichen des Lebens gibt es?",
+    muster: "Fortpflanzung, Stoffwechsel, Wachstum und Entwicklung, Reizbarkeit (Reaktion auf die Umwelt) und selbstständige Bewegung. Nur wenn alle 5 zutreffen, ist etwas ein Lebewesen.",
+    punkte: [["Fortpflanzung", ["fortpflanz"]], ["Stoffwechsel", ["stoffwechsel"]], ["Wachstum und Entwicklung", ["wachstum", "entwicklung", "wachsen"]], ["Reizbarkeit", ["reizbarkeit", "reizbar", "reiz", "reaktion", "reagier"]], ["selbstständige Bewegung", ["bewegung", "beweg"]]] },
+  { nr: 5, karte: "kl.namen", f: "Welche 5 (6) Wirbeltierklassen gibt es? Nenne zu jeder eine Art.",
+    muster: "Fische (Knorpelfische: z. B. Hai; Knochenfische: z. B. Hecht), Amphibien (z. B. Frosch), Reptilien (z. B. Eidechse), Vögel (z. B. Elster), Säugetiere (z. B. Eichhörnchen).",
+    punkte: [["Fische (Knorpel- und Knochenfische)", ["fisch"]], ["Amphibien", ["amphibi", "lurch"]], ["Reptilien", ["reptil", "kriechtier"]], ["Vögel", ["vögel", "vogel", "voegel"]], ["Säugetiere", ["säuge", "saeuge"]],
+      ["je eine Art genannt", ["hai", "rochen", "hecht", "karpfen", "forelle", "frosch", "kröte", "molch", "salamander", "eidechse", "schlange", "otter", "schildkröte", "krokodil", "elster", "amsel", "meise", "pinguin", "strauß", "adler", "eichhörnchen", "hund", "katze", "mensch", "fuchs", "wal", "maus"]]] },
+  { nr: 6, karte: "kl.alter", f: "Welche Wirbeltierklassen sind evolutionär älter, welche jünger?",
+    muster: "Am ältesten sind die Fische, dann folgen Amphibien, Reptilien und Säugetiere. Am jüngsten sind die Vögel.",
+    punkte: [["Fische sind am ältesten", ["fisch"]], ["dann Amphibien, Reptilien", ["amphibi", "reptil"]], ["Säugetiere vor den Vögeln", ["säuge", "saeuge"]], ["Vögel sind am jüngsten", ["vögel", "vogel", "voegel", "jüngst"]]] },
+  { nr: 7, karte: "kl.merkmale", f: "Wie lauten die wichtigsten Merkmale jeder Wirbeltierklasse?",
+    muster: "Fische: leben im Wasser, atmen mit Kiemen, stromlinienförmig, wechselwarm. Amphibien: zeitweise an Land und im Wasser, feuchte Haut, müssen zur Fortpflanzung ins Wasser, wechselwarm. Reptilien: trockene Haut mit Hornschuppen, legen Eier an Land, wechselwarm. Vögel: Federn, leichte Knochen, Eier mit Kalkschale, gleichwarm. Säugetiere: Fell, lebende Junge, säugen mit Milch, gleichwarm.",
+    punkte: [["Fische: Kiemen, Wasser", ["kiemen"]], ["Amphibien: feuchte Haut / Fortpflanzung im Wasser", ["feucht", "drüsen"]], ["Reptilien: Hornschuppen", ["hornschupp", "schuppen", "trockene haut"]], ["Vögel: Federn", ["feder"]], ["Säugetiere: säugen mit Milch / Fell", ["milch", "säug", "fell"]], ["gleich- bzw. wechselwarm", ["wechselwarm", "gleichwarm"]]] },
+  { nr: 8, karte: "kl.arten", f: "Wie viele Arten umfassen die Wirbeltierklassen jeweils ungefähr? Ordne sie nach den Artenzahlen.",
+    muster: "Knochenfische 33 600 > Reptilien 11 700 > Vögel 11 000 > Amphibien 8 500 > Säugetiere 6 500 > Knorpelfische 1 200. Zusammen fast 72 500 Arten.",
+    punkte: [["Knochenfische ca. 33 600 (die meisten)", ["33"]], ["Reptilien ca. 11 700", ["11 700", "11700", "11.700"]], ["Vögel ca. 11 000", ["11 000", "11000", "11.000"]], ["Amphibien ca. 8 500", ["8 500", "8500", "8.500"]], ["Säugetiere ca. 6 500", ["6 500", "6500", "6.500"]], ["Knorpelfische ca. 1 200 (die wenigsten)", ["1 200", "1200", "1.200"]]] },
+  { nr: 9, karte: "t.begriffe", f: "Was bedeutet gleichwarm und wechselwarm, und welche Wirbeltierklassen sind jeweils gleichwarm / wechselwarm?",
+    muster: "Gleichwarm: Die Körpertemperatur bleibt immer ungefähr gleich, das Tier regelt sie selbst – Vögel und Säugetiere. Wechselwarm: Die Körpertemperatur steigt und sinkt mit der Außentemperatur – Fische, Amphibien und Reptilien.",
+    punkte: [["gleichwarm = Temperatur bleibt gleich / selbst geregelt", ["immer gleich", "bleibt gleich", "gleich bleibt", "selbe temperatur", "gleiche temperatur", "selbst", "regel", "konstant"]], ["wechselwarm = ändert sich mit der Außentemperatur", ["außen", "aussen", "umgebung", "umwelt"]], ["gleichwarm: Vögel und Säugetiere", ["vögel", "vogel", "voegel", "säuge", "saeuge"]], ["wechselwarm: Fische, Amphibien, Reptilien", ["fisch", "amphibi", "reptil"]]] },
+  { nr: 10, karte: "t.vornach", f: "Welche Vor- und Nachteile hat es für ein Tier, gleichwarm bzw. wechselwarm zu sein? Welche Anpassungen haben Säugetiere, um sich aufzuwärmen oder abzukühlen?",
+    muster: "Gleichwarm: Vorteil – immer aktiv, fast alle Lebensräume möglich. Nachteil – braucht viel Energie, also viel Nahrung. Wechselwarm: Vorteil – spart Energie, wenig Nahrung. Nachteil – bei Kälte träge (Kältestarre), nicht alle Lebensräume. Säugetiere wärmen sich mit Fell und Fettschicht; sie kühlen sich durch Schwitzen, Hecheln, Lecken und weite Blutgefäße in der Haut.",
+    punkte: [["gleichwarm – Vorteil: immer aktiv / fast alle Lebensräume", ["aktiv", "lebensr", "überall", "regionen"]],
+      ["gleichwarm – Nachteil: braucht viel Energie / viel Nahrung", ["viel energie", "mehr energie", "viel nahrung", "mehr nahrung", "viel futter", "viel essen", "energieaufw", "aufwendig", "aufwändig", "fressen viel", "essen viel"]],
+      ["wechselwarm – Vorteil: spart Energie / wenig Nahrung", ["wenig energie", "weniger energie", "spart energie", "energie sparen", "energiesparend", "sparen", "wenig nahrung", "weniger nahrung", "wenig futter"]],
+      ["wechselwarm – Nachteil: bei Kälte langsam / Kältestarre", ["träge", "traege", "langsam", "starr", "nicht alle lebensr", "nur in warmen"]],
+      ["Säugetiere wärmen sich: Fell / Fettschicht", ["fell", "fett"]], ["Säugetiere kühlen sich: Schwitzen / Hecheln", ["schwitz", "schweiß", "schweiss", "hecheln", "leck"]]] },
+  { nr: 11, karte: "o.systeme", f: "Welche Organsysteme besitzt der Mensch? Ordne die Organe zu.",
+    muster: "Bewegungssystem (Knochen, Muskeln), Verdauungssystem (Magen, Darm, Leber …), Atmungssystem (Luftröhre, Lunge), Blutgefäßsystem (Herz, Blutgefäße), Ausscheidungssystem (Nieren, Harnblase …) und Nervensystem (Gehirn, Rückenmark, Nerven).",
+    punkte: [["Bewegungssystem", ["bewegung"]], ["Verdauungssystem", ["verdauung"]], ["Atmungssystem", ["atmung"]], ["Blutgefäßsystem / Herz-Kreislauf", ["blut", "kreislauf", "herz"]], ["Ausscheidungssystem", ["ausscheid"]], ["Nervensystem", ["nerven"]]] },
+  { nr: 12, karte: "o.aufgaben", f: "Welche Aufgaben erfüllen die Organsysteme jeweils?",
+    muster: "Bewegungssystem: stützt, schützt, ermöglicht Bewegung. Verdauungssystem: zerlegt die Nahrung, Stoffe gehen ins Blut. Atmungssystem: nimmt Sauerstoff auf, gibt Kohlenstoffdioxid ab. Blutgefäßsystem: verteilt Stoffe und Wärme, bringt Abfallstoffe weg. Ausscheidungssystem: filtert Abfallstoffe aus dem Blut. Nervensystem: nimmt Informationen auf, verarbeitet sie, lässt uns reagieren.",
+    punkte: [["Bewegung: stützen / schützen / bewegen", ["stütz", "schütz", "beweg"]], ["Verdauung: Nahrung zerlegen", ["nahrung", "zerleg", "zerkleiner"]], ["Atmung: Sauerstoff / Kohlenstoffdioxid", ["sauerstoff", "kohlenstoffdioxid", "co2", "kohlendioxid"]], ["Blutgefäße: verteilen / transportieren", ["verteil", "transport", "wärme"]], ["Ausscheidung: Abfallstoffe filtern", ["abfall", "filter", "harn", "giftstoff"]], ["Nerven: Informationen verarbeiten / reagieren", ["information", "reagier", "verarbeit", "reiz"]]] },
+  { nr: 13, karte: "s.aufbau", f: "Wie ist der menschliche Bewegungsapparat aufgebaut, und wo finden sich Knochen / wo Knorpel?",
+    muster: "Der Bewegungsapparat besteht aus dem Skelett (Knochen und Knorpel) und den Muskeln. Sehnen verbinden Muskeln mit Knochen, Bänder verbinden Knochen. Skelett: Schädel, Wirbelsäule, Brustkorb (Rippen, Brustbein), Schultergürtel, Becken, Arme und Beine. Knorpel findet man in den Gelenken, in den Bandscheiben, zwischen Rippen und Brustbein, in Ohrmuschel und Nasenspitze.",
+    punkte: [["Skelett und Muskeln", ["skelett", "muskel"]], ["Sehnen / Bänder", ["sehne", "bänder", "band"]], ["Teile des Skeletts (Schädel, Wirbelsäule, Brustkorb …)", ["schädel", "wirbelsäule", "brustkorb", "becken", "rippe"]], ["Knorpel in den Gelenken", ["gelenk"]], ["Knorpel in Bandscheiben / Ohr / Nase", ["bandscheib", "ohr", "nase"]]] },
+  { nr: 14, karte: "s.roehre", f: "Wie ist ein Röhrenknochen aufgebaut, und welche Funktionen erfüllen die jeweiligen Teile?",
+    muster: "Gelenkknorpel (federt Stöße ab), Knochenbälkchen (gitterartig – leicht und stabil) mit rotem Knochenmark (bildet Blutzellen), Wachstumsfuge (Längenwachstum), Knochenrinde (dichte, harte Außenschicht), Markhöhle mit gelbem Knochenmark (Fett), Beinhaut (Nerven und Blutgefäße, ernährt den Knochen).",
+    punkte: [["Gelenkknorpel – federt ab", ["knorpel"]], ["Knochenbälkchen – leicht und stabil", ["bälkchen", "balkchen", "baelkchen"]], ["rotes Knochenmark – bildet Blutzellen", ["knochenmark", "blutzellen", "blut"]], ["Knochenrinde – hart", ["rinde"]], ["Markhöhle", ["markhöhle", "markhoehle", "höhle"]], ["Beinhaut / Knochenhaut – ernährt den Knochen", ["beinhaut", "knochenhaut"]], ["Wachstumsfuge", ["wachstumsfuge", "fuge"]]] },
+  { nr: 15, karte: "s.formen", f: "Was sind die Funktionen von langen, platten und kurzen Knochen? Nenne Beispiele.",
+    muster: "Lange Knochen (Röhrenknochen) stützen den Körper und bilden Blutzellen, z. B. Oberschenkelknochen, Oberarmknochen. Platte Knochen schützen Organe, z. B. Schädel, Schulterblatt, Brustbein, Rippen. Kurze Knochen machen beweglich und schützen das Rückenmark, z. B. Wirbel, Finger- und Zehenknochen.",
+    punkte: [["lange Knochen stützen", ["stütz"]], ["platte Knochen schützen Organe", ["schütz", "schuetz"]], ["kurze Knochen: Wirbel / beweglich", ["wirbel", "beweglich"]], ["Beispiel lang: Oberschenkel / Oberarm", ["oberschenkel", "oberarm", "schienbein", "röhren"]], ["Beispiel platt: Schädel / Schulterblatt / Brustbein", ["schädel", "schulterblatt", "brustbein", "rippe", "becken"]], ["Beispiel kurz: Finger / Zehen / Handwurzel", ["finger", "zehe", "wurzel"]]] },
+  { nr: 16, karte: "g.gegen", f: "Was ist das Gegenspielerprinzip der Skelettmuskeln? Nenne ein Beispiel.",
+    muster: "Ein Muskel kann sich nur zusammenziehen (verkürzen), aber nicht selbst strecken. Deshalb braucht er einen Gegenspieler, der ihn wieder dehnt. Beispiel: Beim Beugen des Arms zieht sich der Armbeuger (Bizeps) zusammen und der Armstrecker (Trizeps) wird gedehnt – beim Strecken umgekehrt.",
+    punkte: [["Muskel kann sich nur zusammenziehen / verkürzen", ["zusammen", "verkürz", "verkuerz", "kürzer"]], ["nicht selbst strecken / verlängern", ["nicht selbst", "nicht streck", "nicht dehn", "nicht verläng", "nicht länger", "nie verläng", "nicht ausdehn", "gedehnt"]], ["braucht einen Gegenspieler", ["gegenspieler"]], ["Beispiel Bizeps / Armbeuger", ["bizeps", "beuger"]], ["Beispiel Trizeps / Armstrecker", ["trizeps", "strecker"]]] },
+  { nr: 17, karte: "s.wirbel", f: "Wie ist die menschliche Wirbelsäule aufgebaut, und wie viele Wirbel umfasst jeder Bereich?",
+    muster: "Die Wirbelsäule hat die Form eines Doppel-S. Von oben: 7 Halswirbel, 12 Brustwirbel, 5 Lendenwirbel, dann das Kreuzbein und das Steißbein (zusammengewachsene Wirbel). Zwischen den Wirbeln liegen Bandscheiben, durch die Wirbel läuft das Rückenmark.",
+    punkte: [["7 Halswirbel", ["7", "sieben"]], ["12 Brustwirbel", ["12", "zwölf"]], ["5 Lendenwirbel", ["5", "fünf"]], ["Kreuzbein und Steißbein", ["kreuzbein", "steißbein", "steissbein"]], ["Bandscheiben / Rückenmark / Doppel-S", ["bandscheib", "rückenmark", "doppel"]]] },
+  { nr: 18, karte: "g.aufbau", f: "Wie ist ein Gelenk aufgebaut, und welche Funktionen erfüllen die Teile? Welche 2 Arten von Gelenken gibt es, und wie unterscheiden sie sich?",
+    muster: "Gelenkkopf und Gelenkpfanne passen ineinander. Der Gelenkknorpel überzieht die Enden und federt Stöße ab. Die Gelenkschmiere verhindert, dass die Knochen reiben. Die Gelenkkapsel umschließt das Gelenk, die Bänder halten die Knochen zusammen. Kugelgelenk (z. B. Schulter): in viele Richtungen beweglich. Scharniergelenk (z. B. Ellbogen): nur auf und ab.",
+    punkte: [["Gelenkkopf und Gelenkpfanne", ["kopf", "pfanne"]], ["Gelenkknorpel", ["knorpel"]], ["Gelenkschmiere – kein Reiben", ["schmiere"]], ["Gelenkkapsel / Bänder", ["kapsel", "bänder", "band"]], ["Kugelgelenk – viele Richtungen", ["kugel"]], ["Scharniergelenk – nur auf und ab", ["scharnier"]]] },
+  { nr: 19, karte: "h.aufbau", f: "Wie ist die menschliche Haut aufgebaut, und was kann durch die Haut wahrgenommen werden?",
+    muster: "Die Haut hat drei Schichten: Oberhaut (Hornschicht und Keimschicht mit Farbstoffen), Lederhaut (Blutgefäße, Nerven, Sinneskörperchen, Talg- und Schweißdrüsen, Haarwurzeln) und Unterhaut (Fett). Mit den Sinneskörperchen spüren wir Berührung (Druck), Schmerz, Wärme und Kälte.",
+    punkte: [["Oberhaut", ["oberhaut"]], ["Lederhaut", ["lederhaut"]], ["Unterhaut", ["unterhaut"]], ["Drüsen / Sinneskörperchen in der Lederhaut", ["drüse", "druese", "sinnesk", "nerv"]], ["Berührung / Druck", ["berühr", "beruehr", "druck", "tast"]], ["Schmerz, Wärme, Kälte", ["schmerz", "wärme", "waerme", "kälte", "kaelte", "warm", "kalt"]]] },
+  { nr: 20, karte: "h.fett", f: "Welche Funktionen erfüllt die Fettschicht der Unterhaut, welche erfüllen die Talgdrüsen?",
+    muster: "Die Fettschicht der Unterhaut ist eine Energiereserve, schützt vor Kälte und dämpft Stöße. Die Talgdrüsen bilden Talg, der Haut und Haare geschmeidig macht.",
+    punkte: [["Energiereserve / Energiespeicher", ["energie", "reserve", "speicher"]], ["Kälteschutz / hält warm", ["kälte", "kaelte", "warm", "wärme"]], ["Stoßdämpfer / Polster", ["stoß", "stoss", "dämpf", "polster", "schutz"]], ["Talg macht Haut und Haare geschmeidig", ["geschmeidig", "weich", "talg"]]] },
+];
+
+// ===================== Bio-Test 1C – eigene Zeichnungen zum Beschriften =====================
+// Jede Zeichnung: svg(nrSichtbar) liefert das Bild mit nummerierten Markern; teile = Nummer → Name (+ akzeptierte Schreibweisen, Aufgabe).
+// m(nr, px, py, lx, ly): Linie vom Teil (px,py) zum Nummernkreis (lx,ly).
+function m(nr, px, py, lx, ly) {
+  return `<line x1="${px}" y1="${py}" x2="${lx}" y2="${ly}" class="ml"/><circle cx="${px}" cy="${py}" r="2.6" class="mp"/>` +
+    `<g class="mk" data-nr="${nr}"><circle cx="${lx}" cy="${ly}" r="12"/><text x="${lx}" y="${ly + 4.5}" text-anchor="middle">${nr}</text></g>`;
+}
+const svgRahmen = (vb, inhalt) => `<svg viewBox="${vb}" class="dia" xmlns="http://www.w3.org/2000/svg">${inhalt}</svg>`;
+
+const DIAGRAMME = {
+  // ---------------- Röhrenknochen ----------------
+  roehre: { titel: "Röhrenknochen", karte: "s.roehre",
+    svg() {
+      const dots = []; for (let y = 40; y <= 160; y += 11) for (let x = 85; x <= 215; x += 11) { const dx = x - 150, dy = y - 95; if (dx * dx + dy * dy < 62 * 62 && y < 150) dots.push(`<circle cx="${x + ((y / 11) % 2) * 5}" cy="${y}" r="3.2" fill="#d9725f"/>`); }
+      return svgRahmen("0 0 380 430", `
+        <defs><clipPath id="rkKopf"><circle cx="150" cy="95" r="68"/></clipPath></defs>
+        <rect x="102" y="128" width="96" height="282" rx="6" fill="#f3d3c6" stroke="#d99b8a" stroke-width="2"/>
+        <circle cx="150" cy="95" r="72" fill="#f3d3c6" stroke="#d99b8a" stroke-width="2"/>
+        <circle cx="150" cy="95" r="68" fill="#f6e7c8"/>
+        <rect x="106" y="128" width="88" height="280" fill="#f6e7c8"/>
+        <g clip-path="url(#rkKopf)">${dots.join("")}</g>
+        <path d="M 92 60 A 68 68 0 0 1 208 60" fill="none" stroke="#8fd0e6" stroke-width="13" stroke-linecap="round"/>
+        <path d="M 96 148 Q 123 140 150 148 T 204 148" fill="none" stroke="#7a5a40" stroke-width="3.5" stroke-dasharray="6 3"/>
+        <rect x="124" y="178" width="52" height="228" rx="20" fill="#f7d66b" stroke="#d9b13f" stroke-width="1.5"/>
+        <path d="M 260 250 C 230 250 215 262 200 270 L 176 282" fill="none" stroke="#d23b3b" stroke-width="4"/>
+        <path d="M 260 262 C 232 262 216 274 200 282 L 176 292" fill="none" stroke="#3b62d2" stroke-width="3"/>
+        ${m(1, 150, 30, 300, 26)}${m(2, 170, 92, 300, 78)}${m(3, 196, 148, 300, 130)}${m(4, 187, 225, 300, 182)}${m(5, 150, 300, 300, 290)}${m(6, 102, 330, 40, 330)}${m(7, 230, 256, 300, 236)}${m(8, 110, 380, 40, 390)}`);
+    },
+    teile: {
+      1: ["Gelenkknorpel", ["Gelenkknorpel", "Knorpel"], "Er ist glatt und elastisch und federt Stöße ab."],
+      2: ["Knochenbälkchen", ["Knochenbälkchen", "Bälkchen", "Knochenbälkchen mit rotem Knochenmark", "rotes Knochenmark"], "Gitterartig wie ein Schwamm: leicht und stabil. Dazwischen bildet rotes Knochenmark Blutzellen."],
+      3: ["Wachstumsfuge", ["Wachstumsfuge", "Wachstumszone"], "Hier wächst der Knochen in die Länge."],
+      4: ["Knochenrinde", ["Knochenrinde", "Rinde"], "Die äußere, dichte und harte Schicht."],
+      5: ["Markhöhle", ["Markhöhle", "Markhöhle mit gelbem Knochenmark", "gelbes Knochenmark", "Knochenmark"], "Der Hohlraum im Schaft – bei Erwachsenen mit gelbem Knochenmark (Fett)."],
+      6: ["Beinhaut", ["Beinhaut", "Knochenhaut"], "Sie enthält Nerven und Blutgefäße und ernährt den Knochen."],
+      7: ["Blutgefäße", ["Blutgefäße", "Blutgefäß", "Ader", "Adern"], "Sie versorgen den Knochen mit Nährstoffen."],
+      8: ["Knochenschaft", ["Knochenschaft", "Schaft"], "Der lange Mittelteil des Röhrenknochens."],
+    } },
+
+  // ---------------- Gelenk ----------------
+  gelenk: { titel: "Gelenk", karte: "g.aufbau",
+    svg() {
+      return svgRahmen("0 0 380 400", `
+        <path d="M 95 150 C 80 210 80 250 95 300 L 205 300 C 220 250 220 210 205 150 Z" fill="#e3c6ef" stroke="#9b59b6" stroke-width="3"/>
+        <path d="M 112 20 L 112 170 C 112 232 188 232 188 170 L 188 20 Z" fill="#f6e7c8" stroke="#c8a77a" stroke-width="2"/>
+        <path d="M 116 176 C 120 226 180 226 184 176" fill="none" stroke="#8fd0e6" stroke-width="9"/>
+        <path d="M 102 380 L 102 250 C 102 196 198 196 198 250 L 198 380 Z" fill="#f6e7c8" stroke="#c8a77a" stroke-width="2"/>
+        <path d="M 112 238 C 118 204 182 204 188 238" fill="none" stroke="#8fd0e6" stroke-width="9"/>
+        <path d="M 106 226 C 116 200 184 200 194 226" fill="none" stroke="#f2c14e" stroke-width="5" opacity=".9"/>
+        <path d="M 84 160 l 8 12 l -8 12 l 8 12 l -8 12 l 8 12 l -8 12 l 8 12 l -8 12 l 8 12 l -8 12 l 8 12" fill="none" stroke="#3a9a4a" stroke-width="4"/>
+        <path d="M 216 160 l -8 12 l 8 12 l -8 12 l 8 12 l -8 12 l 8 12 l -8 12 l 8 12 l -8 12 l 8 12 l -8 12" fill="none" stroke="#3a9a4a" stroke-width="4"/>
+        <rect x="128" y="60" width="44" height="80" rx="18" fill="#f7d66b" opacity=".55"/>
+        <rect x="128" y="270" width="44" height="100" rx="18" fill="#f7d66b" opacity=".55"/>
+        ${m(1, 150, 150, 300, 120)}${m(2, 150, 270, 300, 300)}${m(3, 170, 214, 300, 180)}${m(4, 184, 218, 300, 240)}${m(5, 98, 280, 40, 300)}${m(6, 87, 190, 40, 160)}`);
+    },
+    teile: {
+      1: ["Gelenkkopf", ["Gelenkkopf", "Gelenkskopf"], "Das nach außen gewölbte Knochenende."],
+      2: ["Gelenkpfanne", ["Gelenkpfanne", "Gelenkspfanne"], "Das nach innen gewölbte Knochenende – der Kopf passt hinein."],
+      3: ["Gelenkknorpel", ["Gelenkknorpel", "Gelenksknorpel", "Knorpel"], "Weich und glatt, federt Stöße ab."],
+      4: ["Gelenkschmiere", ["Gelenkschmiere", "Gelenksschmiere", "Gelenkspalt", "Gelenksspalt", "Gelenkspalt mit Gelenkschmiere"], "Sie verhindert, dass die Knochen aneinander reiben."],
+      5: ["Gelenkkapsel", ["Gelenkkapsel", "Gelenkskapsel", "Kapsel"], "Sie umschließt das ganze Gelenk."],
+      6: ["Band", ["Band", "Bänder"], "Bänder halten die Knochen fest zusammen."],
+    } },
+
+  // ---------------- Wirbelsäule ----------------
+  wirbel: { titel: "Wirbelsäule (von der Seite)", karte: "s.wirbel",
+    svg() {
+      // Doppel-S: x-Verlauf über die Höhe
+      const xAt = (y) => 170 + 26 * Math.sin((y - 20) / 380 * 2 * Math.PI) - 10 * Math.sin((y - 20) / 380 * Math.PI);
+      const teile = []; let y = 24;
+      const abschnitt = [[7, "#f2d14e", 11], [12, "#e86a5c", 13], [5, "#5fb56a", 16]];
+      for (const [n, farbe, h] of abschnitt) for (let i = 0; i < n; i++) {
+        const x = xAt(y + h / 2), w = h + 18;
+        teile.push(`<rect x="${(x - w / 2).toFixed(1)}" y="${y}" width="${w}" height="${h}" rx="3" fill="${farbe}" stroke="#7a5a40" stroke-width="1"/>`);
+        teile.push(`<rect x="${(x - w / 2 + 3).toFixed(1)}" y="${y + h}" width="${w - 6}" height="3.4" rx="1.5" fill="#8fd0e6"/>`);
+        y += h + 3.4;
+      }
+      const kx = xAt(y + 30);
+      teile.push(`<path d="M ${kx - 22} ${y} L ${kx + 24} ${y} L ${kx + 14} ${y + 62} L ${kx - 6} ${y + 70} Z" fill="#6aa6e0" stroke="#3b6ea5" stroke-width="1.5"/>`);
+      const sy = y + 72, sx = kx - 2;
+      teile.push(`<path d="M ${sx - 8} ${sy} L ${sx + 12} ${sy} L ${sx - 2} ${sy + 26} Z" fill="#b9d7f3" stroke="#3b6ea5" stroke-width="1.5"/>`);
+      this._y = { hals: 60, brust: 190, lende: 345, kreuz: y + 30, steiss: sy + 12, bs: 148 };
+      const Y = this._y;
+      return svgRahmen("0 0 380 560", teile.join("") +
+        m(1, xAt(Y.hals) + 10, Y.hals, 300, 60) + m(2, xAt(Y.brust) + 14, Y.brust, 300, 190) + m(3, xAt(Y.lende) + 18, Y.lende, 300, 330) +
+        m(4, kx + 10, Y.kreuz, 300, Y.kreuz + 10) + m(5, sx + 2, Y.steiss, 300, Y.steiss + 20) + m(6, xAt(124) - 12, 124.5, 60, 140));
+    },
+    teile: {
+      1: ["Halswirbel", ["Halswirbel", "Halswirbelsäule"], "7 Halswirbel."],
+      2: ["Brustwirbel", ["Brustwirbel", "Brustwirbelsäule"], "12 Brustwirbel – an ihnen hängen die Rippen."],
+      3: ["Lendenwirbel", ["Lendenwirbel", "Lendenwirbelsäule"], "5 Lendenwirbel."],
+      4: ["Kreuzbein", ["Kreuzbein"], "Aus zusammengewachsenen Wirbeln."],
+      5: ["Steißbein", ["Steißbein", "Steissbein"], "Das unterste Stück der Wirbelsäule."],
+      6: ["Bandscheibe", ["Bandscheibe", "Bandscheiben"], "Aus Knorpel – federt Stöße zwischen den Wirbeln ab."],
+    } },
+
+  // ---------------- Haut ----------------
+  haut: { titel: "Aufbau der Haut", karte: "h.aufbau",
+    svg() {
+      const fett = []; for (let y = 236; y <= 276; y += 20) for (let x = 70; x <= 370; x += 26) fett.push(`<ellipse cx="${x + (y % 40 ? 13 : 0)}" cy="${y}" rx="12" ry="9" fill="#fbe7a1" stroke="#e1c464"/>`);
+      return svgRahmen("0 0 440 340", `
+        <rect x="60" y="40" width="320" height="10" fill="#e8d2b5"/>
+        <rect x="60" y="50" width="320" height="14" fill="#b98b62"/>
+        <rect x="60" y="64" width="320" height="156" fill="#f6c6c0"/>
+        <rect x="60" y="220" width="320" height="70" fill="#fff1c9"/>${fett.join("")}
+        <rect x="60" y="290" width="320" height="34" fill="#c9524a"/>
+        <path d="M 60 150 C 140 140 220 165 380 150" fill="none" stroke="#d23b3b" stroke-width="4"/>
+        <path d="M 60 165 C 150 156 230 180 380 166" fill="none" stroke="#3b62d2" stroke-width="3.5"/>
+        <path d="M 160 2 L 172 64 L 182 172" fill="none" stroke="#3b2a20" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="182" cy="180" rx="11" ry="14" fill="#5a3b2a"/>
+        <path d="M 192 120 L 232 92" stroke="#b84a4a" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="160" cy="112" rx="15" ry="11" fill="#f2c14e" stroke="#c99a1f"/>
+        <path d="M 300 40 L 302 120 C 330 120 330 150 302 150 C 280 150 285 128 304 130" fill="none" stroke="#3b9ad2" stroke-width="3"/>
+        <circle cx="300" cy="40" r="3.5" fill="#3b9ad2"/>
+        <path d="M 380 200 C 300 200 260 150 250 92" fill="none" stroke="#e1b12c" stroke-width="3"/>
+        <ellipse cx="250" cy="84" rx="6" ry="10" fill="#e1b12c"/>
+        <path d="M 56 40 L 50 40 L 50 64 L 56 64 M 56 66 L 50 66 L 50 218 L 56 218 M 56 222 L 50 222 L 50 288 L 56 288" fill="none" stroke="#555" stroke-width="2"/>
+        ${m(1, 50, 52, 20, 40)}${m(2, 50, 140, 20, 140)}${m(3, 50, 255, 20, 255)}${m(4, 120, 45, 120, 16)}${m(5, 164, 20, 210, 16)}
+        ${m(6, 160, 112, 96, 100)}${m(7, 212, 106, 238, 186)}${m(8, 318, 136, 410, 150)}${m(9, 300, 40, 300, 14)}${m(10, 340, 157, 410, 110)}${m(11, 330, 196, 410, 210)}${m(12, 250, 84, 410, 60)}`);
+    },
+    teile: {
+      1: ["Oberhaut", ["Oberhaut"], "Hornschicht und Keimschicht mit den Farbstoffen."],
+      2: ["Lederhaut", ["Lederhaut"], "Mit Blutgefäßen, Nerven, Sinneskörperchen, Talg- und Schweißdrüsen."],
+      3: ["Unterhaut", ["Unterhaut", "Unterhaut mit Fett", "Fettschicht"], "Speichert Fett: Energiereserve, Kälteschutz, Stoßdämpfer."],
+      4: ["Hornschicht", ["Hornschicht"], "Alte Hautzellen, die als Schuppen abgestoßen werden."],
+      5: ["Haar", ["Haar", "Haare"], "Wächst aus der Haarwurzel in der Lederhaut."],
+      6: ["Talgdrüse", ["Talgdrüse", "Talgdrüsen"], "Bildet Talg – macht Haut und Haare geschmeidig."],
+      7: ["Haarmuskel", ["Haarmuskel"], "Er stellt das Haar auf (Gänsehaut)."],
+      8: ["Schweißdrüse", ["Schweißdrüse", "Schweissdrüse", "Schweißdrüsen"], "Bildet Schweiß – kühlt den Körper."],
+      9: ["Schweißpore", ["Schweißpore", "Schweisspore", "Pore"], "Hier kommt der Schweiß heraus."],
+      10: ["Blutgefäße", ["Blutgefäße", "Blutgefäß", "Ader", "Adern"], "Versorgen die Haut, helfen bei der Temperaturregelung."],
+      11: ["Nerv", ["Nerv", "Nerven"], "Leitet die Signale zum Gehirn."],
+      12: ["Sinneskörperchen", ["Sinneskörperchen", "Sinneskörper", "Tastkörperchen"], "Spüren Berührung, Druck, Wärme, Kälte, Schmerz."],
+    } },
+
+  // ---------------- Skelett ----------------
+  skelett: { titel: "Das Skelett des Menschen", karte: "s.knochen",
+    svg() {
+      const K = `fill="#f6ecd8" stroke="#8a7458" stroke-width="1.6"`;
+      const rippen = []; for (let i = 0; i < 7; i++) { const y = 118 + i * 11, w = 44 - Math.abs(i - 3) * 2; rippen.push(`<path d="M 180 ${y} C ${180 - w} ${y - 4} ${180 - w - 6} ${y + 12} ${180 - w + 6} ${y + 18}" fill="none" stroke="#8a7458" stroke-width="3.2"/><path d="M 180 ${y} C ${180 + w} ${y - 4} ${180 + w + 6} ${y + 12} ${180 + w - 6} ${y + 18}" fill="none" stroke="#8a7458" stroke-width="3.2"/>`); }
+      const wirbel = []; for (let y = 82; y <= 250; y += 8) wirbel.push(`<rect x="175" y="${y}" width="10" height="6" rx="1.5" ${K}/>`);
+      const finger = (x, y, dir) => [0, 1, 2, 3, 4].map((i) => `<line x1="${x + (i - 2) * 4.5 * dir}" y1="${y}" x2="${x + (i - 2) * 6 * dir}" y2="${y + 26}" stroke="#8a7458" stroke-width="2.6" stroke-linecap="round"/>`).join("");
+      const zehen = (x, y, dir) => [0, 1, 2, 3, 4].map((i) => `<line x1="${x + i * 4 * dir}" y1="${y}" x2="${x + i * 5 * dir + 4 * dir}" y2="${y + 14}" stroke="#8a7458" stroke-width="2.6" stroke-linecap="round"/>`).join("");
+      return svgRahmen("0 0 360 600", `
+        <path d="M 140 112 L 116 150 L 134 146 Z" fill="#efe1c4" stroke="#8a7458" stroke-width="1.4"/><path d="M 220 112 L 244 150 L 226 146 Z" fill="#efe1c4" stroke="#8a7458" stroke-width="1.4"/>
+        <ellipse cx="180" cy="40" rx="27" ry="31" ${K}/><path d="M 162 58 Q 180 82 198 58" ${K}/><circle cx="170" cy="38" r="6" fill="#8a7458"/><circle cx="190" cy="38" r="6" fill="#8a7458"/>
+        ${wirbel.join("")}${rippen.join("")}
+        <rect x="174" y="112" width="12" height="62" rx="4" ${K}/>
+        <path d="M 178 104 L 132 112" stroke="#8a7458" stroke-width="5" stroke-linecap="round"/><path d="M 182 104 L 228 112" stroke="#8a7458" stroke-width="5" stroke-linecap="round"/>
+        <path d="M 140 250 C 128 230 150 226 168 244 L 180 256 L 192 244 C 210 226 232 230 220 250 C 216 270 196 286 180 284 C 164 286 144 270 140 250 Z" ${K}/>
+        <rect x="117" y="114" width="11" height="96" rx="5" ${K} transform="rotate(8 122 114)"/><rect x="232" y="114" width="11" height="96" rx="5" ${K} transform="rotate(-8 238 114)"/>
+        <line x1="106" y1="212" x2="96" y2="292" stroke="#8a7458" stroke-width="5" stroke-linecap="round"/><line x1="116" y1="212" x2="110" y2="294" stroke="#8a7458" stroke-width="4" stroke-linecap="round"/>
+        <line x1="254" y1="212" x2="264" y2="292" stroke="#8a7458" stroke-width="5" stroke-linecap="round"/><line x1="244" y1="212" x2="250" y2="294" stroke="#8a7458" stroke-width="4" stroke-linecap="round"/>
+        <rect x="94" y="296" width="20" height="12" rx="4" ${K}/><rect x="246" y="296" width="20" height="12" rx="4" ${K}/>
+        <g transform="translate(0,0)">${[0, 1, 2, 3, 4].map((i) => `<line x1="${96 + i * 4}" y1="310" x2="${94 + i * 5}" y2="328" stroke="#8a7458" stroke-width="2.4"/><line x1="${250 + i * 4}" y1="310" x2="${248 + i * 5}" y2="328" stroke="#8a7458" stroke-width="2.4"/>`).join("")}</g>
+        ${finger(103, 332, 1)}${finger(257, 332, 1)}
+        <rect x="146" y="278" width="14" height="118" rx="6" ${K} transform="rotate(4 153 278)"/><rect x="200" y="278" width="14" height="118" rx="6" ${K} transform="rotate(-4 207 278)"/>
+        <circle cx="149" cy="404" r="7.5" ${K}/><circle cx="211" cy="404" r="7.5" ${K}/>
+        <rect x="149" y="414" width="11" height="112" rx="4" ${K}/><rect x="138" y="416" width="5" height="106" rx="2" ${K}/>
+        <rect x="200" y="414" width="11" height="112" rx="4" ${K}/><rect x="217" y="416" width="5" height="106" rx="2" ${K}/>
+        <rect x="138" y="530" width="24" height="12" rx="4" ${K}/><rect x="198" y="530" width="24" height="12" rx="4" ${K}/>
+        ${[0, 1, 2, 3, 4].map((i) => `<line x1="${139 + i * 5}" y1="544" x2="${132 + i * 5}" y2="560" stroke="#8a7458" stroke-width="2.4"/><line x1="${201 + i * 5}" y1="544" x2="${208 + i * 5}" y2="560" stroke="#8a7458" stroke-width="2.4"/>`).join("")}
+        ${zehen(128, 562, 1)}${zehen(206, 562, 1)}
+        ${m(1, 205, 30, 300, 24)}${m(2, 212, 109, 300, 70)}${m(3, 227, 132, 300, 112)}${m(4, 180, 160, 300, 152)}${m(5, 242, 175, 330, 190)}
+        ${m(6, 140, 142, 50, 120)}${m(7, 180, 230, 50, 220)}${m(8, 258, 242, 330, 236)}${m(9, 249, 284, 330, 276)}${m(10, 148, 262, 50, 276)}
+        ${m(11, 256, 302, 330, 312)}${m(12, 256, 320, 330, 344)}${m(13, 262, 350, 330, 376)}${m(14, 152, 340, 50, 330)}${m(15, 149, 404, 50, 404)}
+        ${m(16, 220, 470, 300, 450)}${m(17, 205, 480, 300, 486)}${m(18, 210, 536, 300, 526)}${m(19, 214, 552, 300, 556)}${m(20, 218, 570, 300, 586)}`);
+    },
+    teile: {
+      1: ["Schädel", ["Schädel", "Schädelknochen"], "Schützt das Gehirn – platter Knochen."],
+      2: ["Schlüsselbein", ["Schlüsselbein"], "Bildet mit dem Schulterblatt den Schultergürtel."],
+      3: ["Schulterblatt", ["Schulterblatt"], "Platter Knochen am Rücken – Teil des Schultergürtels."],
+      4: ["Brustbein", ["Brustbein"], "Bildet mit den Rippen den Brustkorb."],
+      5: ["Oberarmknochen", ["Oberarmknochen", "Oberarm"], "Ein langer Knochen (Röhrenknochen)."],
+      6: ["Rippen", ["Rippen", "Rippe"], "Schützen Herz und Lunge."],
+      7: ["Wirbel", ["Wirbel", "Wirbelsäule", "Wirbelkörper"], "Kurze Knochen – schützen das Rückenmark."],
+      8: ["Speiche", ["Speiche"], "Unterarmknochen auf der Daumenseite."],
+      9: ["Elle", ["Elle"], "Unterarmknochen auf der Seite des kleinen Fingers."],
+      10: ["Becken", ["Becken"], "Verbindet die Beine mit dem Rumpf."],
+      11: ["Handwurzelknochen", ["Handwurzelknochen", "Handwurzel"], "8 kleine Knochen."],
+      12: ["Mittelhandknochen", ["Mittelhandknochen", "Mittelhand"], "5 Knochen."],
+      13: ["Fingerknochen", ["Fingerknochen", "Finger"], "14 Knochen."],
+      14: ["Oberschenkelknochen", ["Oberschenkelknochen", "Oberschenkel"], "Der längste Knochen – ein Röhrenknochen."],
+      15: ["Kniescheibe", ["Kniescheibe"], "Liegt vorne am Knie."],
+      16: ["Wadenbein", ["Wadenbein"], "Der dünne Unterschenkelknochen außen."],
+      17: ["Schienbein", ["Schienbein"], "Der dicke Unterschenkelknochen vorne."],
+      18: ["Fußwurzelknochen", ["Fußwurzelknochen", "Fusswurzelknochen", "Fußwurzel"], "7 Knochen, dazu gehört das Fersenbein."],
+      19: ["Mittelfußknochen", ["Mittelfußknochen", "Mittelfussknochen", "Mittelfuß"], "5 Knochen."],
+      20: ["Zehenknochen", ["Zehenknochen", "Zehen"], "14 Knochen."],
+    } },
+
+  // ---------------- Innere Organe ----------------
+  organe: { titel: "Innere Organe", karte: "o.systeme",
+    svg() {
+      return svgRahmen("0 0 380 520", `
+        <path d="M 150 92 C 150 110 140 116 112 124 C 92 130 86 150 86 180 L 90 420 C 90 450 110 470 140 470 L 240 470 C 270 470 290 450 290 420 L 294 180 C 294 150 288 130 268 124 C 240 116 230 110 230 92 Z" fill="#fbe3d0" stroke="#c49a7a" stroke-width="2"/>
+        <ellipse cx="190" cy="52" rx="40" ry="46" fill="#fbe3d0" stroke="#c49a7a" stroke-width="2"/>
+        <path d="M 160 40 C 160 16 220 16 220 40 C 230 50 222 66 210 64 C 200 72 180 72 170 64 C 158 66 152 52 160 40 Z" fill="#f2c4cf" stroke="#c4808f" stroke-width="1.5"/>
+        <rect x="185" y="96" width="10" height="56" rx="4" fill="#9fd3e6" stroke="#5c9bb3"/>
+        <path d="M 182 150 C 140 140 112 170 116 230 C 120 252 150 252 172 236 Z" fill="#8fb4e8" stroke="#4d78b8" stroke-width="1.5"/>
+        <path d="M 198 150 C 240 140 268 170 264 230 C 260 252 230 252 208 236 Z" fill="#8fb4e8" stroke="#4d78b8" stroke-width="1.5"/>
+        <path d="M 190 196 C 176 182 160 196 172 214 L 196 238 L 214 212 C 222 196 204 186 196 198 Z" fill="#e05050" stroke="#a83232" stroke-width="1.5"/>
+        <path d="M 104 258 C 150 246 230 246 276 258" fill="none" stroke="#a0522d" stroke-width="5"/>
+        <path d="M 104 264 C 140 260 186 262 196 280 C 196 300 160 312 120 304 C 104 296 100 280 104 264 Z" fill="#8b4a3a" stroke="#5e2f24" stroke-width="1.5"/>
+        <path d="M 210 268 C 250 260 274 276 268 300 C 262 322 236 324 224 312 C 214 300 206 286 210 268 Z" fill="#c9e08a" stroke="#8aa24a" stroke-width="1.5"/>
+        <path d="M 110 410 L 110 320 L 270 320 L 270 420" fill="none" stroke="#6ea84a" stroke-width="16" stroke-linejoin="round"/>
+        <path d="M 150 340 C 170 330 210 330 230 340 C 240 352 220 360 190 356 C 160 360 140 372 160 380 C 180 388 220 380 232 392 C 236 404 206 410 180 404 C 156 400 148 412 166 418" fill="none" stroke="#a6d07a" stroke-width="11" stroke-linecap="round"/>
+        <path d="M 134 354 L 180 432 M 246 354 L 200 432" stroke="#d8a7c4" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="132" cy="340" rx="11" ry="18" fill="#b55a8f" stroke="#7d3a62" stroke-width="1.5"/><ellipse cx="248" cy="340" rx="11" ry="18" fill="#b55a8f" stroke="#7d3a62" stroke-width="1.5"/>
+        <ellipse cx="190" cy="440" rx="24" ry="17" fill="#c58ad6" stroke="#874c9c" stroke-width="1.5"/>
+        ${m(1, 190, 34, 300, 30)}${m(2, 190, 118, 300, 100)}${m(3, 250, 190, 330, 160)}${m(4, 196, 214, 330, 214)}${m(5, 270, 258, 330, 252)}${m(6, 120, 286, 40, 270)}
+        ${m(7, 246, 292, 330, 292)}${m(8, 128, 340, 40, 330)}${m(9, 196, 372, 40, 384)}${m(10, 260, 400, 330, 390)}${m(11, 190, 440, 300, 470)}`);
+    },
+    teile: {
+      1: ["Gehirn", ["Gehirn", "Hirn"], "Nervensystem."],
+      2: ["Luftröhre", ["Luftröhre"], "Atmungssystem."],
+      3: ["Lunge", ["Lunge", "Lungen", "Lungenflügel"], "Atmungssystem."],
+      4: ["Herz", ["Herz"], "Blutgefäßsystem (Herz-Kreislauf)."],
+      5: ["Zwerchfell", ["Zwerchfell"], "Flacher Muskel zwischen Brust- und Bauchhöhle."],
+      6: ["Leber", ["Leber"], "Verdauungssystem."],
+      7: ["Magen", ["Magen"], "Verdauungssystem."],
+      8: ["Niere", ["Niere", "Nieren"], "Ausscheidungssystem."],
+      9: ["Dünndarm", ["Dünndarm", "Duenndarm"], "Verdauungssystem."],
+      10: ["Dickdarm", ["Dickdarm"], "Verdauungssystem."],
+      11: ["Harnblase", ["Harnblase", "Blase"], "Ausscheidungssystem."],
+    },
+    system: { 1: "Nervensystem", 2: "Atmungssystem", 3: "Atmungssystem", 4: "Blutgefäßsystem", 6: "Verdauungssystem", 7: "Verdauungssystem", 8: "Ausscheidungssystem", 9: "Verdauungssystem", 10: "Verdauungssystem", 11: "Ausscheidungssystem" } },
+};
+
+"use strict";
+// ===================== Bio-Test 1C – App =====================
+const TESTTAG = new Date(2026, 11, 16); // Bio-Test: Mittwoch, 16. Dezember 2026
+const KEY = "bio1c_v1";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+function anzahl(n, ein, mehr) { return n + " " + (n === 1 ? ein : mehr); }
+const REGELN = KARTEN; // Lernkarten
+
+// ---------- Speicher ----------
+let S = { r: {}, log: [], ton: true, fk: {} };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) { }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+function rec(id, ok) { const it = S.r[id] || (S.r[id] = { s: 0, ok: 0, w: 0 }); if (ok) { it.s++; it.ok++; } else { it.s = 0; it.w++; } it.t = Date.now(); save(); }
+// Eine Lernkarte sitzt nach 3 richtigen Aufgaben in Folge (immer andere Aufgaben). Eine Testfrage sitzt, wenn sie einmal gut beantwortet wurde.
+const schwelle = (id) => (id.startsWith("f:") ? 1 : 3);
+const sitzt = (id) => (S.r[id]?.s || 0) >= schwelle(id);
+function prio(id) { const it = S.r[id]; if (!it) return 1; if (it.s === 0) return 0; return it.s >= schwelle(id) ? 3 + it.s : 2; }
+const regelnVon = (thema) => Object.keys(REGELN).filter((k) => REGELN[k].thema === thema);
+
+// ---------- Ton & Konfetti ----------
+let AC = null;
+function ton(ok) {
+  if (!S.ton) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    (ok ? [660, 880] : [300, 220]).forEach((f, i) => {
+      const o = AC.createOscillator(), g = AC.createGain(); o.type = "sine"; o.frequency.value = f; o.connect(g); g.connect(AC.destination);
+      const t = AC.currentTime + i * 0.11; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18); o.start(t); o.stop(t + 0.2);
+    });
+  } catch (e) { }
+}
+function konfetti() {
+  const cols = ["#2e7d32", "#81c784", "#f2c14e", "#e8822a", "#3949ab"];
+  for (let i = 0; i < 60; i++) { const d = document.createElement("div"); d.className = "konf"; d.style.left = Math.random() * 100 + "vw"; d.style.background = pick(cols); d.style.animationDelay = Math.random() * 0.6 + "s"; document.body.appendChild(d); setTimeout(() => d.remove(), 3200); }
+}
+
+// ---------- Text prüfen ----------
+function norm(s) { return String(s).normalize("NFC").replace(/[’‘´`]/g, "'").replace(/\s+/g, " ").replace(/[.!?\s]+$/, "").trim(); }
+function levM(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d;
+}
+const lev = (a, b) => levM(a, b)[a.length][b.length];
+function diffHTML(eingabe, richtig) {
+  const a = eingabe, b = richtig, d = levM(a.toLowerCase(), b.toLowerCase());
+  let i = a.length, j = b.length; const mark = Array(b.length).fill(false);
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && d[i][j] === d[i - 1][j - 1] + (a[i - 1].toLowerCase() === b[j - 1].toLowerCase() ? 0 : 1)) { if (a[i - 1].toLowerCase() !== b[j - 1].toLowerCase()) mark[j - 1] = true; i--; j--; }
+    else if (j > 0 && d[i][j] === d[i][j - 1] + 1) { mark[j - 1] = true; j--; }
+    else { i--; if (j > 0) mark[Math.min(j, b.length - 1)] = true; }
+  }
+  return [...b].map((c, k) => mark[k] ? `<span class="falschbst">${esc(c)}</span>` : esc(c)).join("");
+}
+const ohneUml = (x) => x.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
+// Fachbegriffe: Groß/klein egal; ein kleiner Schreibfehler zählt als richtig, wird aber gezeigt.
+function pruefe(eingabe, accepts) {
+  const e = norm(eingabe).toLowerCase(); const acc = accepts.map(norm);
+  if (!e) return { res: "falsch", best: acc[0] };
+  for (const a of acc) if (e === a.toLowerCase()) return { res: "ok", best: a };
+  for (const a of acc) if (ohneUml(e) === ohneUml(a)) return { res: "fast", best: a, eingabe: norm(eingabe), grund: "Achte auf die Umlaute (ä, ö, ü) und das ß." };
+  let best = null, bd = 99;
+  for (const a of acc) { const v = lev(e, a.toLowerCase()); if (v < bd) { bd = v; best = a; } }
+  const grenze = best.length <= 4 ? 0 : best.length <= 7 ? 1 : 2;
+  if (bd <= grenze) return { res: "fast", best, eingabe: norm(eingabe), grund: "Achte genau auf die Schreibweise." };
+  return { res: "falsch", best: acc[0], eingabe: norm(eingabe) };
+}
+
+// ---------- Freie Antworten (Fragenkatalog) auswerten ----------
+const fnorm = (s) => ohneUml(String(s)).replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+// Kommt das Suchwort in der Antwort vor? Zahlen genau, Wörter mit kleinen Tippfehlern, auch in zusammengesetzten Wörtern.
+function treffer(text, kw) {
+  const t = " " + fnorm(text) + " ", k = fnorm(kw);
+  if (!k) return false;
+  if (/^[0-9 ]+$/.test(k)) return new RegExp("(^|[^0-9])" + k.replace(/ /g, " ?") + "([^0-9]|$)").test(t.replace(/(\d)[ .](\d{3})/g, "$1$2").replace(/ /g, " ")) || t.includes(" " + k + " ");
+  if (k.includes(" ")) return t.includes(k);
+  if (k.length <= 3) return new RegExp(" " + k + " ").test(t);
+  const zus = t.replace(/ /g, "");
+  if (t.includes(k) || zus.includes(k)) return true;
+  if (k.length < 5) return false;
+  const grenze = k.length >= 8 ? 2 : 1;
+  for (const w of t.split(" ")) {
+    if (w.length < k.length - 1) continue;
+    // Tippfehler nur am Wortanfang (sonst wäre „Knochen“ ein „Rochen“)
+    for (const L of [k.length - 1, k.length, k.length + 1]) if (L <= w.length && lev(w.slice(0, L), k) <= grenze) return true;
+  }
+  return false;
+}
+// Reihenfolge: in welcher Reihenfolge werden die Gruppen zum ersten Mal genannt? (vorwärts oder rückwärts gilt)
+function reihenfolgeOk(text, gruppen) {
+  const t = fnorm(text); const pos = gruppen.map((g) => { let p = -1; for (const k of g) { const i = t.indexOf(fnorm(k)); if (i >= 0 && (p < 0 || i < p)) p = i; } return p; });
+  if (pos.some((p) => p < 0)) return null;
+  const auf = pos.every((p, i) => i === 0 || p > pos[i - 1]), ab = pos.every((p, i) => i === 0 || p < pos[i - 1]);
+  return auf || ab;
+}
+const REIHE_FRAGE = { 6: [["fisch"], ["amphibi", "lurch"], ["reptil", "kriechtier"], ["säuge"], ["vögel", "vogel"]],
+  8: [["knochenfisch", "knochen fisch"], ["reptil"], ["vögel", "vogel"], ["amphibi"], ["säuge"], ["knorpelfisch", "knorpel fisch"]] };
+function bewerteFrage(F, text) {
+  const pkte = F.punkte.map(([label, kws]) => ({ label, ok: kws.some((k) => treffer(text, k)) }));
+  if (REIHE_FRAGE[F.nr]) { const r = reihenfolgeOk(text, REIHE_FRAGE[F.nr]); pkte.push({ label: "Reihenfolge stimmt", ok: r === true, reihe: true, fehlt: r === null }); }
+  return pkte;
+}
+
+// =====================================================
+// AUFGABEN ERZEUGEN
+// =====================================================
+function aufgabenVon(k) {
+  const L = [];
+  (WAHL[k] || []).forEach((w, i) => L.push({ typ: "wahl", regel: k, key: `w${i}`, frage: w[0], opts: shuffle([[w[1], true], ...w[2].map((f) => [f, false])]), richtig: w[1], erklaer: w[3] }));
+  (FREI[k] || []).forEach((f, i) => L.push({ typ: "frei", regel: k, key: `f${i}`, frage: f[0], accept: f[1], erklaer: f[2] }));
+  (REIHEN[k] || []).forEach((r, i) => L.push({ typ: "reihe", regel: k, key: `r${i}`, frage: r[0], ziel: r[1], erklaer: r[2] }));
+  if (SORT[k]) for (let i = 0; i < 2; i++) L.push({ typ: "sort", regel: k, key: `s${i}` });
+  for (const [id, D] of Object.entries(DIAGRAMME)) if (D.karte === k) for (const nr of Object.keys(D.teile)) { L.push({ typ: "dnenne", regel: k, key: `dn${id}${nr}`, dia: id, nr: +nr }); L.push({ typ: "dzeige", regel: k, key: `dz${id}${nr}`, dia: id, nr: +nr }); }
+  if (k === "o.systeme") for (const nr of Object.keys(DIAGRAMME.organe.system)) L.push({ typ: "dsystem", regel: k, key: `dsorg${nr}`, dia: "organe", nr: +nr });
+  return L;
+}
+// Eine neue Aufgabe zur Lernkarte – möglichst eine, die in dieser Runde noch nicht dran war
+function neueAufgabe(k) {
+  if (k.startsWith("f:")) return frageAufgabe(+k.slice(2));
+  const benutzt = (SES && SES.benutzt) || new Set();
+  const alle = aufgabenVon(k), frei = alle.filter((a) => !benutzt.has(k + a.key));
+  // Bilder nicht übermäßig oft: höchstens jede dritte Aufgabe einer Karte ist ein Bild, wenn es andere gibt
+  const nichtBild = frei.filter((a) => !a.typ.startsWith("d")), bild = frei.filter((a) => a.typ.startsWith("d"));
+  const pool = nichtBild.length && (Math.random() < 0.65 || !bild.length) ? nichtBild : bild.length ? bild : alle;
+  const a = pick(pool); if (SES) (SES.benutzt = benutzt).add(k + a.key);
+  if (a.typ === "sort") return sortAufgabe(k);
+  if (a.typ === "wahl") return { ...a, opts: shuffle(a.opts) };
+  return { ...a };
+}
+function sortAufgabe(k) {
+  const [frage, kat, items] = SORT[k];
+  // 5 Begriffe, möglichst aus verschiedenen Gruppen
+  const nachKat = kat.map((c) => shuffle(items.filter((x) => x[1] === c)));
+  const wahl = []; let i = 0; while (wahl.length < Math.min(5, items.length)) { const g = nachKat[i % kat.length]; if (g.length) wahl.push(g.pop()); i++; if (i > 200) break; }
+  return { typ: "sort", regel: k, frage, kat, items: shuffle(wahl) };
+}
+const frageAufgabe = (nr) => ({ typ: "frage", regel: "f:" + nr, F: FRAGEN.find((f) => f.nr === nr) });
+
+// =====================================================
+// BILDSCHIRME
+// =====================================================
+const main = () => $("#main");
+function zeige(html) { main().innerHTML = html; window.scrollTo(0, 0); }
+function tageBis() { const h = new Date(); h.setHours(0, 0, 0, 0); return Math.round((TESTTAG - h) / 86400000); }
+function balken(ids, wort = ["Lernkarte", "Lernkarten"]) { const n = ids.filter(sitzt).length; return `<div class="fbar"><div style="width:${100 * n / Math.max(1, ids.length)}%"></div></div><div class="fzahl">${n} von ${anzahl(ids.length, wort[0], wort[1])} ${n === 1 ? "sitzt" : "sitzen"}</div>`; }
+function regelKarte(id) {
+  const r = REGELN[id];
+  return `<div class="regel"><div class="rt">${esc(r.name)}</div>${r.text ? `<div>${r.text}</div>` : ""}${r.tab ? `<table class="tab">${r.tab.map(([a, b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</table>` : ""}${r.bsp ? `<ul>${r.bsp.map((b) => `<li>${b}</li>`).join("")}</ul>` : ""}${r.falle ? `<div class="falle">⚠️ ${r.falle}</div>` : ""}</div>`;
+}
+// Lernbild: Zeichnung mit allen Namen
+function lernbild(id) {
+  const D = DIAGRAMME[id];
+  return `<div class="lernbild"><div class="diabox">${D.svg()}</div><ol class="teile">${Object.entries(D.teile).map(([nr, [n, , f]]) => `<li value="${nr}"><b>${esc(n)}</b>${f ? ` – ${esc(f)}` : ""}</li>`).join("")}</ol></div>`;
+}
+function themaStart(id) {
+  const th = THEMEN.find((x) => x.id === id), bilder = Object.entries(DIAGRAMME).filter(([, D]) => REGELN[D.karte].thema === id);
+  zeige(`<div class="leiste"><button class="zurueck" data-go="home">← Übersicht</button><h2>${th.icon} ${esc(th.name)}</h2></div>
+   <p class="hinweis">Lies dir die Lernkarten durch – dann geht's los. (${esc(th.sub)} aus dem Fragenkatalog)</p>
+   <div class="regeln">${regelnVon(id).map(regelKarte).join("")}</div>
+   ${bilder.map(([bid, D]) => `<h3>${esc(D.titel)}</h3>${lernbild(bid)}`).join("")}
+   <div class="btns gross"><button class="pri" data-go="los:${id}">Los geht's →</button></div>`);
+}
+function themaAufgaben(id, n = 12) {
+  const rs = regelnVon(id).map((r) => [r, prio(r) + Math.random() * 0.9]).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+  const plan = []; for (let i = 0; plan.length < n; i++) plan.push(rs[i % rs.length]);
+  return shuffle(plan).map(neueAufgabe);
+}
+function mixAufgaben(n = 12, nurSchwach) {
+  let rs = Object.keys(REGELN).map((r) => [r, prio(r) + Math.random() * 1.5]).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+  if (nurSchwach) rs = rs.filter((r) => !sitzt(r)).slice(0, 5);
+  if (!rs.length) rs = Object.keys(REGELN);
+  const plan = []; for (let i = 0; plan.length < n; i++) plan.push(rs[i % rs.length]);
+  return shuffle(plan).map(neueAufgabe);
+}
+function bildAufgaben(id) {
+  const D = DIAGRAMME[id], nrs = shuffle(Object.keys(D.teile).map(Number));
+  // erst zeigen (leichter), dann selbst benennen
+  return [...nrs.map((nr) => ({ typ: "dzeige", regel: D.karte, dia: id, nr })), ...shuffle(nrs).map((nr) => ({ typ: "dnenne", regel: D.karte, dia: id, nr }))];
+}
+function lernzettel() {
+  zeige(`<div class="leiste"><button class="zurueck" data-go="home">← Übersicht</button><h2>Lernzettel</h2></div>
+   ${THEMEN.map((th) => `<h2>${th.icon} ${esc(th.name)}</h2><div class="regeln">${regelnVon(th.id).map(regelKarte).join("")}</div>
+     ${Object.entries(DIAGRAMME).filter(([, D]) => REGELN[D.karte].thema === th.id).map(([bid, D]) => `<h3>${esc(D.titel)}</h3>${lernbild(bid)}`).join("")}`).join("")}
+   <div class="btns"><button class="pri" data-go="home">Zur Übersicht</button></div>`);
+}
+function bilderListe() {
+  zeige(`<div class="leiste"><button class="zurueck" data-go="home">← Übersicht</button><h2>✏️ Beschriften</h2></div>
+   <p class="hinweis">Im Test musst du Zeichnungen beschriften können. Zuerst klickst du die richtige Nummer an, dann schreibst du die Namen selbst.</p>
+   <div class="grid3">${Object.entries(DIAGRAMME).map(([id, D]) => `<div class="karte-box"><div class="kopf"><div class="mini">${D.svg()}</div><div><div class="kt">${esc(D.titel)}</div><div class="ks">${anzahl(Object.keys(D.teile).length, "Teil", "Teile")}${S.bild && S.bild[id] ? ` · bestes Ergebnis: ${S.bild[id]} %` : ""}</div></div></div>
+     <div class="btns"><button data-go="lernbild:${id}">Ansehen</button><button class="pri" data-go="bild:${id}">Üben</button></div></div>`).join("")}</div>`);
+}
+function lernbildSeite(id) {
+  const D = DIAGRAMME[id];
+  zeige(`<div class="leiste"><button class="zurueck" data-go="bilder">← Beschriften</button><h2>${esc(D.titel)}</h2></div>
+   <p class="hinweis">Präg dir die Namen ein. Tipp: Deck die Liste mit der Hand ab und sag die Namen laut.</p>${lernbild(id)}
+   <div class="btns"><button class="pri" data-go="bild:${id}">Jetzt üben</button></div>`);
+}
+function fragenListe() {
+  zeige(`<div class="leiste"><button class="zurueck" data-go="home">← Übersicht</button><h2>❓ Fragenkatalog</h2></div>
+   <p class="hinweis">Das sind die 20 Fragen eurer Lehrerin. Schreib die Antwort hinein (oder sag sie laut) – danach siehst du, welche Punkte du schon hattest, und eine Musterantwort.</p>
+   <div class="btns"><button class="pri" data-go="fragen:neu">5 Fragen, die noch nicht sitzen</button><button data-go="fragen:alle">Alle 20 der Reihe nach</button></div>
+   <ol class="fliste">${FRAGEN.map((F) => { const b = S.fk[F.nr]; return `<li value="${F.nr}"><button class="link" data-go="frage:${F.nr}">${esc(F.f)}</button> ${sitzt("f:" + F.nr) ? "✅" : b !== undefined ? `<span class="klein">(zuletzt ${b} %)</span>` : ""}</li>`; }).join("")}</ol>`);
+}
+
+// =====================================================
+// SITZUNG
+// =====================================================
+let SES = null;
+function starte(titel, tasks, opt = {}) {
+  SES = { titel, tasks: tasks.map((t) => ({ ...t, versuch: 0 })), gesamt: tasks.length, fertig: 0, erstRichtig: 0, fehler: [], test: !!opt.test, pg: 0, pm: 0, nochmal: opt.nochmal, mod: opt.mod || titel, bild: opt.bild, benutzt: new Set() };
+  zeige(`<div class="leiste"><button class="zurueck" id="abbruch">✕ Beenden</button><h2>${esc(titel)}</h2><div class="stand" id="stand"></div></div>
+   <div class="pbar"><div id="pb"></div></div><div id="aufgabe"></div><div id="fb"></div>`);
+  $("#abbruch").onclick = () => { if (SES && SES.fertig > 0) { S.log.push({ t: Date.now(), mod: SES.mod, r: SES.erstRichtig, g: SES.fertig }); save(); } home(); };
+  weiter();
+}
+function weiter() {
+  $("#fb").innerHTML = "";
+  if (!SES.tasks.length) return ende();
+  SES.cur = SES.tasks.shift();
+  $("#pb").style.width = (100 * SES.fertig / SES.gesamt) + "%";
+  $("#stand").textContent = `${Math.min(SES.fertig + 1, SES.gesamt)} / ${SES.gesamt}`;
+  const a = $("#aufgabe"); a.innerHTML = ""; a.className = "aufgabe";
+  if (SES.cur.versuch > 0) a.insertAdjacentHTML("beforeend", `<div class="nochmal">🔁 Gleiche Lernkarte, neue Aufgabe</div>`);
+  RENDER[SES.cur.typ](a, SES.cur);
+}
+function antwort(res, html, hinweis, pkt) {
+  const t = SES.cur, ok = pkt ? pkt.g / pkt.m >= 0.8 : res === "ok" || res === "fast";
+  if (!(ok && t.versuch > 0 && t.typ.startsWith("d"))) rec(t.regel, ok);
+  if (t.versuch === 0) { SES.fertig++; if (ok) SES.erstRichtig++; else SES.fehler.push(t.regel); SES.pg += pkt ? pkt.g : ok ? 1 : 0; SES.pm += pkt ? pkt.m : 1; }
+  if (!ok && !SES.test && t.versuch < 2 && !SES.bild && t.typ !== "frage") SES.tasks.splice(Math.min(3, SES.tasks.length), 0, { ...neueAufgabe(t.regel), versuch: t.versuch + 1 });
+  if (!ok && SES.bild && t.versuch < 1) SES.tasks.splice(Math.min(3, SES.tasks.length), 0, { ...t, versuch: t.versuch + 1 });
+  ton(ok);
+  const kopf = pkt ? (pkt.g === pkt.m ? "Super – alles drin!" : ok ? "Sehr gut!" : pkt.g / pkt.m >= 0.5 ? "Schon gut – da fehlt noch etwas." : "Da fehlt noch einiges.") : res === "ok" ? pick(["Richtig!", "Super!", "Genau!", "Sehr gut!", "Toll!"]) : res === "fast" ? "Richtig – aber achte auf die Schreibweise." : "Leider falsch.";
+  const kl = pkt ? (pkt.g === pkt.m ? "ok" : ok ? "ok" : "fast") : res;
+  $("#fb").innerHTML = `<div class="feedback ${kl}"><div class="fk">${kl === "ok" ? "✓" : kl === "fast" ? "≈" : "✗"} ${kopf}</div><div class="ft">${hinweis ? `<div class="hinw">💡 ${hinweis}</div>` : ""}${html || ""}</div>
+    <div class="fbtns">${ok || !REGELN[t.regel] ? "" : `<button id="rbtn">Lernkarte ansehen</button>`}<button class="pri" id="wbtn">Weiter →</button></div><div id="rbox"></div></div>`;
+  $("#pb").style.width = (100 * SES.fertig / SES.gesamt) + "%";
+  $$("#aufgabe input, #aufgabe button, #aufgabe textarea").forEach((e) => e.disabled = true);
+  $("#aufgabe").classList.add("beantwortet");
+  const b = $("#wbtn"); b.onclick = weiter; setTimeout(() => b.isConnected && b.focus(), 30);
+  const rb = $("#rbtn"); if (rb) rb.onclick = () => { $("#rbox").innerHTML = regelKarte(t.regel); rb.remove(); };
+  $("#fb").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function ende() {
+  const s = SES; S.log.push({ t: Date.now(), mod: s.mod, r: s.erstRichtig, g: s.gesamt }); save();
+  const q = s.pg / Math.max(1, s.pm); if (q >= 0.8) konfetti();
+  if (s.bild) { S.bild = S.bild || {}; S.bild[s.bild] = Math.max(S.bild[s.bild] || 0, Math.round(100 * q)); save(); }
+  const satz = q === 1 ? "Alles richtig – großartig!" : q >= 0.8 ? "Sehr gut!" : q >= 0.5 ? "Gut! Was noch nicht sitzt, kommt in der nächsten Runde wieder." : "Dranbleiben – mit jeder Runde wird es leichter.";
+  const fehl = [...new Set(s.fehler)].filter((id) => REGELN[id]);
+  const fehlF = [...new Set(s.fehler)].filter((id) => id.startsWith("f:")).map((id) => FRAGEN.find((F) => "f:" + F.nr === id));
+  $("#pb").style.width = "100%"; $("#fb").innerHTML = "";
+  $("#aufgabe").innerHTML = `<div class="ende"><div class="gross">${s.pg} von ${anzahl(s.pm, "Punkt", "Punkten")}</div><div>${Math.round(100 * q)} %</div><p>${satz}</p>
+   ${fehlF.length ? `<h3>Diese Fragen übst du noch:</h3><ul class="links">${fehlF.map((F) => `<li>${F.nr}. ${esc(F.f)}</li>`).join("")}</ul>` : ""}
+   ${fehl.length ? `<h3>Diese Lernkarten schaust du dir noch einmal an:</h3><div class="regeln links">${fehl.map(regelKarte).join("")}</div>` : ""}
+   <div class="btns mitte"><button id="nochR">Noch eine Runde</button><button class="pri" id="zurR">Zur Übersicht</button></div></div>`;
+  $("#nochR").onclick = () => s.nochmal ? s.nochmal() : home();
+  $("#zurR").onclick = home; setTimeout(() => $("#zurR")?.focus(), 30);
+}
+
+// ---------- Renderer ----------
+const RENDER = {};
+function feld(platz, breite) { return `<input class="luecke lang" type="text" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" style="width:${breite}ch" placeholder="${esc(platz || "")}">`; }
+function mitPruefen(a, input, onSubmit) {
+  a.insertAdjacentHTML("beforeend", `<div class="btns"><button class="pri" id="pruef">Prüfen</button></div>`);
+  const los = () => { if (!input.value.trim()) { input.classList.add("wackel"); setTimeout(() => input.classList.remove("wackel"), 400); return; } onSubmit(input.value); };
+  $("#pruef", a).onclick = los; input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); los(); } });
+  setTimeout(() => input.focus(), 30);
+}
+function ergebnisText(r, erklaer) {
+  if (r.res === "fast") return `${r.grund || ""} Richtig: <span class="wort">${diffHTML(r.eingabe, r.best)}</span><br>${erklaer}`;
+  if (r.res === "falsch") return `Richtig: <b>${esc(r.best)}</b><br>${erklaer}`;
+  return erklaer;
+}
+RENDER.wahl = (a, t) => {
+  a.insertAdjacentHTML("beforeend", `<div class="frage">${t.frage}</div><div class="wahl ${t.opts.length <= 3 ? "drei" : ""}">${t.opts.map(([o, r], i) => `<button data-r="${r ? 1 : 0}"><span class="nr">${i + 1}</span>${esc(o)}</button>`).join("")}</div>`);
+  $$(".wahl button", a).forEach((b) => b.onclick = () => {
+    const ok = b.dataset.r === "1"; b.classList.add(ok ? "ok" : "bad"); if (!ok) $(".wahl button[data-r='1']", a).classList.add("ok");
+    antwort(ok ? "ok" : "falsch", (ok ? "" : `Richtig: <b>${esc(t.richtig)}</b><br>`) + t.erklaer);
+  });
+};
+RENDER.frei = (a, t) => {
+  a.insertAdjacentHTML("beforeend", `<div class="frage">${t.frage}</div><div class="satzfeld">${feld("Fachbegriff …", 26)}</div>`);
+  const i = $("input", a);
+  mitPruefen(a, i, (v) => { const r = pruefe(v, t.accept); i.classList.add(r.res === "falsch" ? "bad" : "ok"); antwort(r.res, ergebnisText(r, t.erklaer)); });
+};
+RENDER.reihe = (a, t) => {
+  const teile = shuffle(t.ziel); let gew = [];
+  a.insertAdjacentHTML("beforeend", `<div class="frage">${t.frage}</div><div class="beispiel">Klick die Begriffe in der richtigen Reihenfolge an.</div>
+   <ol class="reihe" id="rz"></ol><div class="kacheln">${teile.map((w, i) => `<button data-i="${i}">${esc(w)}</button>`).join("")}</div>
+   <div class="btns"><button id="rzur">↺ Neu anfangen</button><button class="pri" id="pruef" disabled>Prüfen</button></div>`);
+  const zeichne = () => { $("#rz", a).innerHTML = gew.map((i) => `<li>${esc(teile[i])}</li>`).join(""); $$(".kacheln button", a).forEach((b) => b.disabled = gew.includes(+b.dataset.i)); $("#pruef", a).disabled = gew.length < teile.length; };
+  $$(".kacheln button", a).forEach((b) => b.onclick = () => { gew.push(+b.dataset.i); zeichne(); });
+  $("#rzur", a).onclick = () => { gew = []; zeichne(); };
+  $("#pruef", a).onclick = () => {
+    const ist = gew.map((i) => teile[i]), ok = ist.every((w, i) => w === t.ziel[i]);
+    $$("#rz li", a).forEach((li, i) => li.classList.add(ist[i] === t.ziel[i] ? "ok" : "bad"));
+    antwort(ok ? "ok" : "falsch", (ok ? "" : `Richtig: <b>${t.ziel.map(esc).join(" → ")}</b><br>`) + t.erklaer);
+  };
+};
+RENDER.sort = (a, t) => {
+  a.insertAdjacentHTML("beforeend", `<div class="frage">${t.frage}</div><div class="beispiel">Wähle bei jedem Begriff die passende Gruppe.</div>
+   <div class="sortliste">${t.items.map(([w], i) => `<div class="sortzeile" data-i="${i}"><span class="sw">${esc(w)}</span><span class="sk">${t.kat.map((k) => `<button data-k="${esc(k)}">${esc(k)}</button>`).join("")}</span></div>`).join("")}</div>
+   <div class="btns"><button class="pri" id="pruef" disabled>Prüfen</button></div>`);
+  const wahl = {};
+  $$(".sortzeile", a).forEach((z) => $$("button", z).forEach((b) => b.onclick = () => { $$("button", z).forEach((x) => x.classList.remove("gew")); b.classList.add("gew"); wahl[z.dataset.i] = b.dataset.k; $("#pruef", a).disabled = Object.keys(wahl).length < t.items.length; }));
+  $("#pruef", a).onclick = () => {
+    let g = 0; t.items.forEach(([w, k], i) => { const z = $(`.sortzeile[data-i="${i}"]`, a), ok = wahl[i] === k; if (ok) g++; z.classList.add(ok ? "ok" : "bad"); if (!ok) z.insertAdjacentHTML("beforeend", `<div class="lsg">Richtig: <b>${esc(k)}</b></div>`); });
+    antwort(g === t.items.length ? "ok" : "falsch", `${g} von ${t.items.length} richtig zugeordnet.`, "", { g, m: t.items.length });
+  };
+};
+function diaHTML(t, markiert) {
+  const D = DIAGRAMME[t.dia];
+  return `<div class="diabox gross" data-mark="${markiert || ""}">${D.svg()}</div>`;
+}
+RENDER.dnenne = (a, t) => {
+  const D = DIAGRAMME[t.dia], [name, acc, fkt] = D.teile[t.nr];
+  a.insertAdjacentHTML("beforeend", `<div class="frage">${esc(D.titel)}: Wie heißt <b>Nummer ${t.nr}</b>?</div>${diaHTML(t, t.nr)}<div class="satzfeld">${feld("Name …", 26)}</div>`);
+  $$(".mk", a).forEach((g) => g.classList.toggle("aktiv", +g.dataset.nr === t.nr));
+  const i = $("input", a);
+  mitPruefen(a, i, (v) => { const r = pruefe(v, acc); i.classList.add(r.res === "falsch" ? "bad" : "ok"); antwort(r.res, ergebnisText({ ...r, best: r.res === "falsch" ? name : r.best }, `<b>${t.nr} = ${esc(name)}</b>${fkt ? " – " + esc(fkt) : ""}`)); });
+};
+RENDER.dzeige = (a, t) => {
+  const D = DIAGRAMME[t.dia], [name, , fkt] = D.teile[t.nr];
+  a.insertAdjacentHTML("beforeend", `<div class="frage">${esc(D.titel)}: Wo ist <b>${esc(name)}</b>? Klick auf die richtige Nummer.</div>${diaHTML(t)}`);
+  $$(".mk", a).forEach((g) => { g.classList.add("klickbar"); g.onclick = () => {
+    if ($("#aufgabe").classList.contains("beantwortet")) return;
+    const ok = +g.dataset.nr === t.nr; g.classList.add(ok ? "ok" : "bad"); $$(".mk", a).find((x) => +x.dataset.nr === t.nr).classList.add("ok");
+    antwort(ok ? "ok" : "falsch", `<b>${esc(name)}</b> ist Nummer ${t.nr}.${fkt ? " " + esc(fkt) : ""}`);
+  }; });
+};
+RENDER.dsystem = (a, t) => {
+  const D = DIAGRAMME[t.dia], name = D.teile[t.nr][0], sys = D.system[t.nr];
+  const opts = shuffle(["Nervensystem", "Atmungssystem", "Blutgefäßsystem", "Verdauungssystem", "Ausscheidungssystem"]);
+  a.insertAdjacentHTML("beforeend", `<div class="frage">Zu welchem Organsystem gehört <b>Nummer ${t.nr}</b>?</div>${diaHTML(t, t.nr)}
+   <div class="wahl">${opts.map((o, i) => `<button data-r="${o === sys ? 1 : 0}"><span class="nr">${i + 1}</span>${o}</button>`).join("")}</div>`);
+  $$(".mk", a).forEach((g) => g.classList.toggle("aktiv", +g.dataset.nr === t.nr));
+  $$(".wahl button", a).forEach((b) => b.onclick = () => {
+    const ok = b.dataset.r === "1"; b.classList.add(ok ? "ok" : "bad"); if (!ok) $(".wahl button[data-r='1']", a).classList.add("ok");
+    antwort(ok ? "ok" : "falsch", `Nummer ${t.nr} ist <b>${esc(name)}</b> – sie gehört zum <b>${sys}</b>.`);
+  });
+};
+RENDER.frage = (a, t) => {
+  const F = t.F;
+  a.insertAdjacentHTML("beforeend", `<div class="fnr">Frage ${F.nr} von 20</div><div class="frage gross">${esc(F.f)}</div>
+   <textarea class="antwort" id="ant" placeholder="Schreib deine Antwort so, wie du sie im Test schreiben würdest …"></textarea>
+   <div class="btns"><button class="pri" id="pruef">Antwort prüfen</button><button id="laut">Ich hab's laut gesagt – Lösung zeigen</button></div><div id="auswertung"></div>`);
+  const ta = $("#ant", a); setTimeout(() => ta.focus(), 30);
+  const zeigeAuswertung = (text, laut) => {
+    const p = laut ? F.punkte.map(([label]) => ({ label, ok: false })).concat(REIHE_FRAGE[F.nr] ? [{ label: "Reihenfolge stimmt", ok: false, reihe: true }] : []) : bewerteFrage(F, text);
+    $("#pruef", a).disabled = true; $("#laut", a).disabled = true; ta.readOnly = true;
+    $("#auswertung", a).innerHTML = `<div class="auswertung"><h3>${laut ? "Welche Punkte hattest du?" : "Diese Punkte gehören in die Antwort:"}</h3>
+      <ul class="punkte">${p.map((x, i) => `<li class="${x.ok ? "ok" : ""}"><label><input type="checkbox" data-i="${i}" ${x.ok ? "checked disabled" : ""}> ${esc(x.label)}${!x.ok && !laut ? ` <span class="klein">– ${x.reihe ? (x.fehlt ? "nicht alle Gruppen genannt" : "Reihenfolge prüfen!") : "fehlt noch"}</span>` : ""}</label></li>`).join("")}</ul>
+      <p class="klein">${laut ? "Hak ehrlich ab, was du gesagt hast." : "Hattest du einen Punkt mit anderen Worten? Dann darfst du ihn selbst abhaken – aber ehrlich!"}</p>
+      <div class="muster"><b>So könnte die Antwort lauten:</b><br>${esc(F.muster)}</div>
+      <div class="btns"><button class="pri" id="fertig">Fertig</button></div></div>`;
+    $("#fertig", a).onclick = () => {
+      const g = $$(".punkte input", a).filter((x) => x.checked).length, m = p.length;
+      S.fk[F.nr] = Math.round(100 * g / m); save();
+      antwort(g === m ? "ok" : "falsch", `${g} von ${m} Punkten.`, "", { g, m });
+    };
+    $("#auswertung", a).scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $("#pruef", a).onclick = () => { if (!ta.value.trim()) { ta.classList.add("wackel"); setTimeout(() => ta.classList.remove("wackel"), 400); return; } zeigeAuswertung(ta.value, false); };
+  $("#laut", a).onclick = () => zeigeAuswertung("", true);
+};
+document.addEventListener("keydown", (e) => {
+  if (!SES || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (/^[1-9]$/.test(e.key)) { const b = $$("#aufgabe .wahl button:not(:disabled)")[+e.key - 1]; if (b) b.click(); }
+});
+
+// =====================================================
+// PROBETEST · LERNPLAN · ÜBERSICHT
+// =====================================================
+function probetest() {
+  // wie der echte Test: offene Fragen aus dem Katalog + Beschriften + Ankreuzen/Zuordnen
+  const fragen = shuffle(FRAGEN).slice(0, 6).sort((x, y) => x.nr - y.nr).map((F) => frageAufgabe(F.nr));
+  const bilder = shuffle(Object.keys(DIAGRAMME)).slice(0, 3).map((id) => { const D = DIAGRAMME[id]; return { typ: "dnenne", regel: D.karte, dia: id, nr: +pick(Object.keys(D.teile)) }; });
+  const ohneBild = (k) => { for (let i = 0; i < 20; i++) { const t = neueAufgabe(k); if (!t.typ.startsWith("d")) return t; } return neueAufgabe(k); };
+  const rest = THEMEN.flatMap((th) => shuffle(regelnVon(th.id)).slice(0, 2)).map(ohneBild);
+  return [...fragen, ...shuffle([...bilder, ...rest])];
+}
+const LERNPLAN = [
+  ["2026-12-11", "Freitag", "Lernzettel „Biologie & Kennzeichen des Lebens“ und „Wirbeltierklassen“ lesen, je eine Runde üben. Fragen 1–8."],
+  ["2026-12-12", "Samstag", "„Gleichwarm & wechselwarm“ und „Organsysteme“. Beschriften: Innere Organe. Fragen 9–12."],
+  ["2026-12-13", "Sonntag", "„Skelett & Knochen“. Beschriften: Skelett, Röhrenknochen, Wirbelsäule. Fragen 13–15 und 17."],
+  ["2026-12-14", "Montag", "„Muskeln & Gelenke“ und „Die Haut“. Beschriften: Gelenk, Haut. Fragen 16, 18–20."],
+  ["2026-12-15", "Dienstag", "Probetest. Danach „Das übst du noch“. Am Abend alle 20 Fragen einmal laut beantworten."],
+  ["2026-12-16", "Mittwoch früh", "Nur 10 Minuten „Das übst du noch“. Viel Erfolg! 🍀"],
+];
+function home() {
+  SES = null;
+  const t = tageBis(), tt = t > 1 ? `Noch <b>${t} Tage</b> bis zum Test` : t === 1 ? `<b>Morgen</b> ist der Bio-Test!` : t === 0 ? `<b>Heute</b> ist der Bio-Test – viel Erfolg!` : `Der Test ist vorbei.`;
+  const heute = new Date(), iso = `${heute.getFullYear()}-${String(heute.getMonth() + 1).padStart(2, "0")}-${String(heute.getDate()).padStart(2, "0")}`;
+  const runden = S.log.filter((l) => new Date(l.t).toDateString() === heute.toDateString()).length;
+  const schwach = Object.keys(REGELN).filter((id) => S.r[id] && S.r[id].w > 0 && !sitzt(id)).sort((a, b) => (S.r[b].w - S.r[b].ok) - (S.r[a].w - S.r[a].ok)).slice(0, 3);
+  const fragenOk = FRAGEN.filter((F) => sitzt("f:" + F.nr)).length;
+  zeige(`
+  <section class="hero"><div><h1>Bio-Test 1C</h1><p class="datum">Mittwoch, 16. Dezember 2026</p></div>
+   <div class="count">${tt}${runden ? `<div class="heute">Heute schon ${anzahl(runden, "Runde", "Runden")} geübt</div>` : ""}</div></section>
+  <details class="plan" ${LERNPLAN.some((z) => z[0] === iso) ? "open" : ""}><summary>📅 Lernplan bis zum Test</summary><table class="tab">
+   ${LERNPLAN.map(([d, tag, was]) => `<tr class="${d === iso ? "heute" : ""}"><td><b>${tag}</b>${d === iso ? " ← heute" : ""}</td><td>${was}</td></tr>`).join("")}</table></details>
+  ${schwach.length ? `<div class="schwach"><b>Das übst du am besten noch:</b> ${schwach.map((id) => esc(REGELN[id].name)).join(" · ")} <button class="pri klein" data-go="schwach">Üben</button></div>` : ""}
+  <h2>Die Themen</h2>
+  <div class="grid3">${THEMEN.map((th) => `<button class="karte-btn" data-go="thema:${th.id}"><span class="ico">${th.icon}</span><span class="kt">${esc(th.name)}</span><span class="ks">${esc(th.sub)}</span>${balken(regelnVon(th.id))}</button>`).join("")}
+   <button class="karte-btn gemischt" data-go="mix"><span class="ico">🔀</span><span class="kt">Alles gemischt</span><span class="ks">12 Aufgaben aus allen Themen</span>${balken(Object.keys(REGELN))}</button></div>
+  <h2>So kommt es im Test</h2>
+  <div class="grid3">
+   <button class="karte-btn" data-go="fragen"><span class="ico">❓</span><span class="kt">Fragenkatalog</span><span class="ks">Die 20 Fragen der Lehrerin – mit Musterantworten</span><div class="fbar"><div style="width:${100 * fragenOk / 20}%"></div></div><div class="fzahl">${fragenOk} von 20 Fragen sitzen</div></button>
+   <button class="karte-btn" data-go="bilder"><span class="ico">✏️</span><span class="kt">Beschriften</span><span class="ks">Skelett, Röhrenknochen, Wirbelsäule, Gelenk, Haut, Organe</span></button>
+   <button class="karte-btn test" data-go="probetest"><span class="ico">🎯</span><span class="kt">Probetest</span><span class="ks">6 Fragen aus dem Katalog, Beschriften, Ankreuzen – etwa 30 Minuten</span></button>
+  </div>
+  <h2>Extra</h2>
+  <div class="grid2"><div class="karte-box"><div class="kopf"><span class="ico">📒</span><div><div class="kt">Lernzettel</div><div class="ks">Alle Lernkarten und Zeichnungen mit Namen</div></div></div><div class="btns"><button class="pri" data-go="zettel">Ansehen</button></div></div></div>
+  <footer><button class="link" data-go="ton">${S.ton ? "🔊 Ton an" : "🔈 Ton aus"}</button> · <button class="link" data-go="reset">Fortschritt löschen</button></footer>`);
+}
+
+// ---------- Navigation ----------
+function geh(z) {
+  const [a, b] = z.split(":");
+  if (a === "home") return home();
+  if (a === "thema") return themaStart(b);
+  if (a === "los") { const th = THEMEN.find((x) => x.id === b); const f = () => starte(th.name, themaAufgaben(b), { nochmal: f }); return f(); }
+  if (a === "mix") { const f = () => starte("Alles gemischt", mixAufgaben(12), { nochmal: f }); return f(); }
+  if (a === "schwach") { const f = () => starte("Das übst du noch", mixAufgaben(10, true), { nochmal: f }); return f(); }
+  if (a === "bilder") return bilderListe();
+  if (a === "lernbild") return lernbildSeite(b);
+  if (a === "bild") { const f = () => starte("Beschriften: " + DIAGRAMME[b].titel, bildAufgaben(b), { nochmal: f, bild: b }); return f(); }
+  if (a === "fragen") {
+    if (b === "alle") { const f = () => starte("Fragenkatalog", FRAGEN.map((F) => frageAufgabe(F.nr)), { nochmal: f }); return f(); }
+    if (b === "neu") { const f = () => { const L = FRAGEN.map((F) => [F.nr, prio("f:" + F.nr) + Math.random()]).sort((x, y) => x[1] - y[1]).slice(0, 5).map((x) => x[0]).sort((x, y) => x - y); starte("5 Fragen", L.map(frageAufgabe), { nochmal: f }); }; return f(); }
+    return fragenListe();
+  }
+  if (a === "frage") { const nr = +b; const f = () => starte("Frage " + nr, [frageAufgabe(nr)], { nochmal: f }); return f(); }
+  if (a === "probetest") { const f = () => starte("Probetest", probetest(), { test: true, nochmal: f }); return f(); }
+  if (a === "zettel") return lernzettel();
+  if (a === "ton") { S.ton = !S.ton; save(); return home(); }
+  if (a === "reset") { if (confirm("Wirklich den ganzen Fortschritt löschen?")) { S = { r: {}, log: [], ton: S.ton, fk: {} }; save(); } return home(); }
+}
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) { e.preventDefault(); geh(b.dataset.go); } });
+
+home();
+
+</script>
+</body>
+</html>
