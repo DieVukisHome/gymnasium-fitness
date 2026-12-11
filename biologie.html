@@ -20,7 +20,7 @@ button:hover:not(:disabled){border-color:var(--teal)}
 button:active:not(:disabled){transform:scale(.97)}
 button:disabled{cursor:default}
 button.pri{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
-button.pri:hover:not(:disabled){background:#2c3a8f}
+button.pri:hover:not(:disabled){background:#1b5e20}
 button.link{border:0;background:none;padding:2px 4px;color:var(--leise);text-decoration:underline}
 .hero{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,#2e7d32,#558b2f);color:#fff;border-radius:22px;padding:24px 26px}
 .hero .datum{margin:4px 0 0;opacity:.9}
@@ -269,6 +269,21 @@ textarea.antwort{min-height:150px;margin-top:10px}
 .plan tr.heute td{background:var(--orange2)}
 .regeln{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))!important}
 .regel .tab{table-layout:fixed;width:100%}.regel .tab td{word-wrap:break-word;overflow-wrap:anywhere;vertical-align:top}.regel .tab td:first-child{width:40%}
+.heute-box{background:var(--karte);border:2px solid var(--teal);border-radius:20px;padding:6px 20px 16px;margin:18px 0 8px}
+.hb-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hb-kopf h2{margin:14px 0 4px}.hb-zahl{color:var(--leise);font-size:.9rem}
+.hb-hinweis{margin:2px 0 12px;color:var(--leise)}
+.schritte{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.schritte li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--linie);border-radius:14px;background:#fff}
+.schritte li.next{border:2px solid var(--orange);background:var(--orange2);box-shadow:0 2px 10px rgba(232,130,42,.18)}
+.schritte li.done{background:var(--gruen2);border-color:#bfe3cc}.schritte li.done .stxt b{text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+.snr{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--papier);color:var(--leise)}
+.schritte li.next .snr{background:var(--orange);color:#fff}.schritte li.done .snr{background:var(--gruen);color:#fff}
+.sico{font-size:1.4rem;flex:none}.stxt{flex:1;min-width:0}.swie{display:block;color:var(--leise);font-size:.88rem}
+.alt{font-size:.78rem;background:var(--rot2);color:var(--rot);border-radius:6px;padding:1px 6px;font-weight:600}
+.schritte li button{flex:none}.schritte li.next button{font-size:1.05rem;padding:10px 20px}
+.plan-ok{background:var(--gruen2);border-radius:12px;padding:10px 14px;color:#1e6b40}
+@media(max-width:560px){.sico{display:none}.schritte li{gap:8px;padding:9px}}
 </style>
 </head>
 <body>
@@ -1235,7 +1250,8 @@ function antwort(res, html, hinweis, pkt) {
   $("#fb").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 function ende() {
-  const s = SES; S.log.push({ t: Date.now(), mod: s.mod, r: s.erstRichtig, g: s.gesamt }); save();
+  const s = SES; const T0 = tagesSchritte(), offenVorher = T0 ? T0.schritte.filter((st) => !st.fertig).map((st) => st.mod) : []; S.log.push({ t: Date.now(), mod: s.mod, r: s.erstRichtig, g: s.gesamt, voll: 1 }); save();
+  const nst = naechsterSchritt(), planFertig = offenVorher.includes(s.mod);
   const q = s.pg / Math.max(1, s.pm); if (q >= 0.8) konfetti();
   if (s.bild) { S.bild = S.bild || {}; S.bild[s.bild] = Math.max(S.bild[s.bild] || 0, Math.round(100 * q)); save(); }
   const satz = q === 1 ? "Alles richtig – großartig!" : q >= 0.8 ? "Sehr gut!" : q >= 0.5 ? "Gut! Was noch nicht sitzt, kommt in der nächsten Runde wieder." : "Dranbleiben – mit jeder Runde wird es leichter.";
@@ -1245,7 +1261,8 @@ function ende() {
   $("#aufgabe").innerHTML = `<div class="ende"><div class="gross">${s.pg} von ${anzahl(s.pm, "Punkt", "Punkten")}</div><div>${Math.round(100 * q)} %</div><p>${satz}</p>
    ${fehlF.length ? `<h3>Diese Fragen übst du noch:</h3><ul class="links">${fehlF.map((F) => `<li>${F.nr}. ${esc(F.f)}</li>`).join("")}</ul>` : ""}
    ${fehl.length ? `<h3>Diese Lernkarten schaust du dir noch einmal an:</h3><div class="regeln links">${fehl.map(regelKarte).join("")}</div>` : ""}
-   <div class="btns mitte"><button id="nochR">Noch eine Runde</button><button class="pri" id="zurR">Zur Übersicht</button></div></div>`;
+   ${planFertig ? `<p class="plan-ok">✓ Schritt erledigt!${nst ? ` Als Nächstes: <b>${esc(nst.was)}</b>` : " Das war alles für heute. 🎉"}</p>` : ""}
+   <div class="btns mitte"><button id="nochR">Noch eine Runde</button>${planFertig && nst ? `<button id="zurR">Zur Übersicht</button><button class="pri" data-go="${nst.go}">Weiter: ${esc(nst.was)} →</button>` : `<button class="pri" id="zurR">Zur Übersicht</button>`}</div></div>`;
   $("#nochR").onclick = () => s.nochmal ? s.nochmal() : home();
   $("#zurR").onclick = home; setTimeout(() => $("#zurR")?.focus(), 30);
 }
@@ -1372,14 +1389,52 @@ function probetest() {
   const rest = THEMEN.flatMap((th) => shuffle(regelnVon(th.id)).slice(0, 2)).map(ohneBild);
   return [...fragen, ...shuffle([...bilder, ...rest])];
 }
+// Lernplan: konkrete Schritte, die sich selbst abhaken, sobald die Runde fertig ist
+const ST = {
+  thema: (id) => { const th = THEMEN.find((x) => x.id === id); return { ico: th.icon, was: th.name, wie: "Lernkarten lesen, dann eine Runde üben", go: "thema:" + id, mod: th.name }; },
+  bild: (id) => ({ ico: "✏️", was: "Beschriften: " + DIAGRAMME[id].titel, wie: "erst Nummern anklicken, dann Namen schreiben", go: "bild:" + id, mod: "Beschriften: " + DIAGRAMME[id].titel }),
+  fragen: (nrs, wie) => { const t = "Fragen " + fragenText(nrs); return { ico: "❓", was: t, wie: wie || "aus dem Fragenkatalog – schreiben oder laut sagen", go: "fliste:" + nrs.join("."), mod: t }; },
+};
+function fragenText(nrs) {
+  const g = []; nrs.forEach((n) => { const l = g[g.length - 1]; if (l && l[1] === n - 1) l[1] = n; else g.push([n, n]); });
+  return g.map(([a, b]) => a === b ? a : b === a + 1 ? a + ", " + b : a + "–" + b).join(", ");
+}
 const LERNPLAN = [
-  ["2026-12-11", "Freitag", "Lernzettel „Biologie & Kennzeichen des Lebens“ und „Wirbeltierklassen“ lesen, je eine Runde üben. Fragen 1–8."],
-  ["2026-12-12", "Samstag", "„Gleichwarm & wechselwarm“ und „Organsysteme“. Beschriften: Innere Organe. Fragen 9–12."],
-  ["2026-12-13", "Sonntag", "„Skelett & Knochen“. Beschriften: Skelett, Röhrenknochen, Wirbelsäule. Fragen 13–15 und 17."],
-  ["2026-12-14", "Montag", "„Muskeln & Gelenke“ und „Die Haut“. Beschriften: Gelenk, Haut. Fragen 16, 18–20."],
-  ["2026-12-15", "Dienstag", "Probetest. Danach „Das übst du noch“. Am Abend alle 20 Fragen einmal laut beantworten."],
-  ["2026-12-16", "Mittwoch früh", "Nur 10 Minuten „Das übst du noch“. Viel Erfolg! 🍀"],
+  ["2026-12-11", "Freitag", () => [ST.thema("leben"), ST.thema("klassen"), ST.fragen([1, 2, 3, 4, 5, 6, 7, 8])]],
+  ["2026-12-12", "Samstag", () => [ST.thema("temp"), ST.thema("organe"), ST.bild("organe"), ST.fragen([9, 10, 11, 12])]],
+  ["2026-12-13", "Sonntag", () => [ST.thema("skelett"), ST.bild("roehre"), ST.bild("wirbel"), ST.bild("skelett"), ST.fragen([13, 14, 15, 17])]],
+  ["2026-12-14", "Montag", () => [ST.thema("gelenk"), ST.thema("haut"), ST.bild("gelenk"), ST.bild("haut"), ST.fragen([16, 18, 19, 20])]],
+  ["2026-12-15", "Dienstag", () => [{ ico: "🎯", was: "Probetest", wie: "wie im echten Test, etwa 30 Minuten", go: "probetest", mod: "Probetest" },
+    { ico: "💪", was: "Das übst du noch", wie: "genau das, was im Probetest nicht gesessen hat", go: "schwach", mod: "Das übst du noch" },
+    { ico: "🗣️", was: "Alle 20 Fragen", wie: "am Abend – jede Antwort einmal laut sagen", go: "fragen:alle", mod: "Fragenkatalog" }]],
+  ["2026-12-16", "Mittwoch früh", () => [{ ico: "🍀", was: "Das übst du noch", wie: "nur 10 Minuten – dann viel Erfolg!", go: "schwach", mod: "Das übst du noch" }]],
 ];
+function tagBeginn(iso) { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).getTime(); }
+function erledigt(schritt, iso) { return S.log.some((l) => l.voll && l.mod === schritt.mod && l.t >= tagBeginn(iso)); }
+function heuteIso() { const h = new Date(); return `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, "0")}-${String(h.getDate()).padStart(2, "0")}`; }
+// Welche Schritte stehen heute an? (inkl. Offenem von früheren Tagen – aber nicht mehr kurz vor dem Test)
+function tagesSchritte() {
+  let iso = heuteIso();
+  if (iso < LERNPLAN[0][0]) iso = LERNPLAN[0][0];
+  const i = LERNPLAN.findIndex((z) => z[0] === iso);
+  if (i < 0) return null;
+  const [, tag, f] = LERNPLAN[i];
+  const liste = f().map((st) => ({ ...st, tag: null, fertig: erledigt(st, iso) }));
+  const offen = [];
+  if (iso < "2026-12-15") LERNPLAN.slice(0, i).forEach(([d, t, g]) => g().forEach((st) => { if (!erledigt(st, d) && !liste.some((x) => x.go === st.go)) offen.push({ ...st, tag: t, fertig: false }); }));
+  return { tag, iso, schritte: [...offen, ...liste] };
+}
+function naechsterSchritt() { const T = tagesSchritte(); return T ? T.schritte.find((st) => !st.fertig) : null; }
+function tagesBox() {
+  const T = tagesSchritte(); if (!T) return "";
+  const naechst = T.schritte.findIndex((st) => !st.fertig), fertig = T.schritte.filter((st) => st.fertig).length;
+  return `<section class="heute-box"><div class="hb-kopf"><h2>📅 Heute dran · ${T.tag}</h2><span class="hb-zahl">${fertig} von ${T.schritte.length} erledigt</span></div>
+   <p class="hb-hinweis">${naechst < 0 ? "<b>Für heute geschafft! 🎉</b> Wenn du magst, kannst du unten noch frei üben." : "Mach die Schritte <b>der Reihe nach</b>. Fertige Schritte werden automatisch abgehakt."}</p>
+   <ol class="schritte">${T.schritte.map((st, i) => `<li class="${st.fertig ? "done" : i === naechst ? "next" : ""}">
+     <span class="snr">${st.fertig ? "✓" : i + 1}</span><span class="sico">${st.ico}</span>
+     <span class="stxt"><b>${esc(st.was)}</b>${st.tag ? ` <span class="alt">von ${st.tag}</span>` : ""}<span class="swie">${esc(st.wie)}</span></span>
+     <button class="${i === naechst ? "pri" : ""}" data-go="${st.go}">${st.fertig ? "Nochmal" : i === naechst ? "Los →" : "Starten"}</button></li>`).join("")}</ol></section>`;
+}
 function home() {
   SES = null;
   const t = tageBis(), tt = t > 1 ? `Noch <b>${t} Tage</b> bis zum Test` : t === 1 ? `<b>Morgen</b> ist der Bio-Test!` : t === 0 ? `<b>Heute</b> ist der Bio-Test – viel Erfolg!` : `Der Test ist vorbei.`;
@@ -1390,10 +1445,11 @@ function home() {
   zeige(`
   <section class="hero"><div><h1>Bio-Test 1C</h1><p class="datum">Mittwoch, 16. Dezember 2026</p></div>
    <div class="count">${tt}${runden ? `<div class="heute">Heute schon ${anzahl(runden, "Runde", "Runden")} geübt</div>` : ""}</div></section>
-  <details class="plan" ${LERNPLAN.some((z) => z[0] === iso) ? "open" : ""}><summary>📅 Lernplan bis zum Test</summary><table class="tab">
-   ${LERNPLAN.map(([d, tag, was]) => `<tr class="${d === iso ? "heute" : ""}"><td><b>${tag}</b>${d === iso ? " ← heute" : ""}</td><td>${was}</td></tr>`).join("")}</table></details>
+  ${tagesBox()}
+  <details class="plan"><summary>Ganzer Lernplan bis zum Test</summary><table class="tab">
+   ${LERNPLAN.map(([d, tag, f]) => `<tr class="${d === iso ? "heute" : ""}"><td><b>${tag}</b>${d === iso ? " ← heute" : ""}</td><td>${f().map((st) => esc(st.was)).join(" · ")}</td></tr>`).join("")}</table></details>
   ${schwach.length ? `<div class="schwach"><b>Das übst du am besten noch:</b> ${schwach.map((id) => esc(REGELN[id].name)).join(" · ")} <button class="pri klein" data-go="schwach">Üben</button></div>` : ""}
-  <h2>Die Themen</h2>
+  <h2>${tagesSchritte() ? "Frei üben" : "Die Themen"}</h2>
   <div class="grid3">${THEMEN.map((th) => `<button class="karte-btn" data-go="thema:${th.id}"><span class="ico">${th.icon}</span><span class="kt">${esc(th.name)}</span><span class="ks">${esc(th.sub)}</span>${balken(regelnVon(th.id))}</button>`).join("")}
    <button class="karte-btn gemischt" data-go="mix"><span class="ico">🔀</span><span class="kt">Alles gemischt</span><span class="ks">12 Aufgaben aus allen Themen</span>${balken(Object.keys(REGELN))}</button></div>
   <h2>So kommt es im Test</h2>
@@ -1423,6 +1479,7 @@ function geh(z) {
     if (b === "neu") { const f = () => { const L = FRAGEN.map((F) => [F.nr, prio("f:" + F.nr) + Math.random()]).sort((x, y) => x[1] - y[1]).slice(0, 5).map((x) => x[0]).sort((x, y) => x - y); starte("5 Fragen", L.map(frageAufgabe), { nochmal: f }); }; return f(); }
     return fragenListe();
   }
+  if (a === "fliste") { const nrs = b.split(".").map(Number), t = "Fragen " + fragenText(nrs); const f = () => starte(t, nrs.map(frageAufgabe), { nochmal: f }); return f(); }
   if (a === "frage") { const nr = +b; const f = () => starte("Frage " + nr, [frageAufgabe(nr)], { nochmal: f }); return f(); }
   if (a === "probetest") { const f = () => starte("Probetest", probetest(), { test: true, nochmal: f }); return f(); }
   if (a === "zettel") return lernzettel();
